@@ -11,7 +11,7 @@ working chatbot but a measured one.
 
 - [x] Phase 1 — gather (corpus incomplete; see notes)
 - [x] Phase 2 — chunk
-- [ ] Phase 3 — embed and index
+- [x] Phase 3 — embed and index
 - [ ] Phase 4 — retrieve
 - [ ] Phase 5 — generate
 - [ ] Phase 6 — evaluate
@@ -25,6 +25,8 @@ source venv/bin/activate
 pip install -r requirements.txt
 python crawl.py sitemap.xml
 python chunk.py
+python embed.py
+python search.py "documents required for a home loan"
 ```
 
 In VS Code, point the Python extension at `./venv/bin/python`
@@ -107,3 +109,51 @@ the extractor leaves navigation residue in the text ("Learn More",
 label and value, which reads fine to a human and badly to an embedding
 model. Both are extraction problems in [crawl.py](crawl.py), not
 chunking ones. Measure first.
+
+## Phase 3 — embed and index
+
+[embed.py](embed.py) embeds `data/chunks.jsonl`; [search.py](search.py)
+queries it from the command line.
+
+| | |
+|---|---|
+| Model | `all-MiniLM-L6-v2` (sentence-transformers) |
+| Dimension | 384 |
+| Array | `data/embeddings.npy`, float32, shape (532, 384), 0.8 MB |
+| Metadata | `data/chunk_meta.jsonl`, 0.4 MB, row-aligned with the array |
+| Embedding time | 5.4s for 532 chunks (99/sec), plus 3.0s to load the model |
+
+**No vector database, deliberately.** 532 vectors is 0.8 MB; the whole
+index loads into a numpy array and a query is one dot product against
+all of it. Vectors are L2-normalised on save, so the dot product *is*
+cosine similarity and there is no library between the question and the
+ranking. Revisit at ~100x this size.
+
+Row order is the contract between the two files: row `i` of the array
+is line `i` of the metadata. `search.py` refuses to run if the counts
+disagree.
+
+### First look at retrieval quality
+
+Three probe queries, before any evaluation harness exists:
+
+| Query | Top score | Verdict |
+|---|---:|---|
+| documents required for a home loan | 0.63 | good — right page, right section |
+| prepayment charges on housing loan | 0.70 | **wrong page first** — education loan outranks housing loan |
+| minimum age for a credit card | 0.42 | miss — no result answers it |
+
+Two failures worth keeping in mind:
+
+**Near-duplicate loan products confuse ranking.** Housing, education,
+auto and the two Ghar Karja products share near-identical fee tables,
+so "prepayment charges on housing loan" scores education loan highest.
+The embedding sees the fee-table language, not which product it belongs
+to. A chunk that doesn't say what product it describes can't be ranked
+against a product name — a case for prepending page title to chunk text.
+
+**The credit card question has no answer in the corpus.** Top score
+0.42 with nothing relevant is the index saying so. `/faqs/card` is one
+of the 12 FAQ pages lost to the WAF block in Phase 1 — this is that gap
+showing up as a retrieval failure, and an argument for finishing the
+crawl before tuning anything.
