@@ -25,9 +25,18 @@ OUT_DIR = "data"
 PAGES_FILE = os.path.join(OUT_DIR, "pages.jsonl")
 URLS_FILE = os.path.join(OUT_DIR, "urls_kept.txt")
 
-DELAY_SECONDS = 1.0          # pause between requests — be a polite guest
+DELAY_SECONDS = 4.0          # pause between requests — be a polite guest
+                             # (1.0 tripped the site's WAF; see README)
 TIMEOUT = 20
 HEADERS = {"User-Agent": "Mozilla/5.0 (research crawler; contact: you@example.com)"}
+
+# The WAF answers a block with HTTP 200 and a rejection page, so a block is
+# indistinguishable from a real page by status code alone. These strings are
+# what it actually serves.
+BLOCK_MARKERS = ("Request Rejected", "Your support ID is")
+MAX_CONSECUTIVE_BLOCKS = 3   # three in a row means stop, not retry harder
+
+BLOCKED = object()           # sentinel: fetch() returns this, not HTML
 
 # --- 1. Curation rules -------------------------------------------------------
 # This is the keep/drop decision, written down as code so it's auditable.
@@ -39,7 +48,7 @@ KEEP = [
     r"/faqs",
     r"/nabilbank/products/",
     r"/content/",
-    r"/(interest-rate|loan-eligibility|calculator|branches|atms|currency"
+    r"/(interest-rate|loan-eligibility|calculator|currency"
     r"|downloads|grievance-handling|contactus|branchless|individual"
     r"|business|services-payments|document-verification)$",
 ]
@@ -51,6 +60,10 @@ DROP = [
     r"/offers",                   # expiring promotions
     r"/csr",                      # corporate social responsibility
     r"/content/csr",              # ditto
+    r"/(branches|atms)$",         # address lists: a structured-lookup problem,
+                                  # not a retrieval one. Excluded here rather
+                                  # than deleted downstream, so a resume can't
+                                  # quietly put them back in the corpus.
 ]
 
 
@@ -80,12 +93,22 @@ def select_urls(sitemap_path):
 # --- 2. Fetch ----------------------------------------------------------------
 
 def fetch(url):
-    """Download a page. Returns HTML string, or None if it failed."""
+    """Download a page.
+
+    Returns the HTML, or BLOCKED if the WAF rejected us, or None on a
+    plain failure. Distinguishing the middle case matters: a block with
+    HTTP 200 used to fall through to the short-page check and get counted
+    as a bad page, which hid the real reason the crawl was failing.
+    """
     try:
         r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
         if r.status_code != 200:
             print(f"  !! HTTP {r.status_code}")
             return None
+        if any(marker in r.text for marker in BLOCK_MARKERS):
+            print(f"  ** blocked by WAF (HTTP {r.status_code}, "
+                  f"{len(r.text)} bytes)")
+            return BLOCKED
         return r.text
     except requests.RequestException as e:
         print(f"  !! {type(e).__name__}: {e}")
@@ -162,7 +185,10 @@ def main(sitemap_path):
     if done:
         print(f"resuming — {len(done)} pages already saved")
 
-    saved = failed = 0
+    saved = failed = blocked = 0
+    consecutive_blocks = 0
+    stopped_early = False
+
     with open(PAGES_FILE, "a", encoding="utf-8") as out:
         for i, url in enumerate(urls, 1):
             if url in done:
@@ -170,6 +196,21 @@ def main(sitemap_path):
 
             print(f"[{i}/{len(urls)}] {url}")
             html = fetch(url)
+
+            if html is BLOCKED:
+                blocked += 1
+                consecutive_blocks += 1
+                if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                    # The site is telling us no. Take the answer.
+                    print(f"\n!! {consecutive_blocks} consecutive blocks — "
+                          f"stopping. Try again later, or slow down further.")
+                    stopped_early = True
+                    break
+                time.sleep(DELAY_SECONDS)
+                continue
+
+            consecutive_blocks = 0
+
             if html is None:
                 failed += 1
                 time.sleep(DELAY_SECONDS)
@@ -191,12 +232,16 @@ def main(sitemap_path):
 
             time.sleep(DELAY_SECONDS)
 
-    print(f"\ndone — saved {saved}, failed or skipped {failed}")
+    verb = "stopped early" if stopped_early else "done"
+    print(f"\n{verb} — saved {saved}, blocked {blocked}, "
+          f"failed or skipped {failed}")
     print(f"pages in {PAGES_FILE}")
+    return not stopped_early
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
-    main(sys.argv[1])
+    # non-zero exit if we stopped on a block, so a caller can tell
+    sys.exit(0 if main(sys.argv[1]) else 1)

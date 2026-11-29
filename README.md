@@ -48,33 +48,66 @@ Excluded by pattern (`DROP` in [crawl.py](crawl.py)), applied in this order:
 | `/csr/*` | 66 | Corporate content, not customer questions |
 | `/offers/*` | 44 | Expiring promotions |
 
-That leaves 205. An allowlist (`KEEP`) then narrows it to **190** — the
+Plus `/branches` and `/atms` — address lists are a structured-lookup
+problem, not a retrieval one, and together they were 81k chars, 23% of
+everything gathered. They live in `DROP` rather than being deleted
+after the fact, because a resumed crawl happily re-fetches anything the
+curation rules still accept. (It did, once. Hence the rule.)
+
+That leaves 203. An allowlist (`KEEP`) then narrows it to **188** — the
 product, service, FAQ and content paths — dropping 15 more that are
 either section indexes (`/product`, `/service`) or corporate pages
 nobody asks a banking question about (board of directors, careers,
 investor disclosures).
 
-**Retrieved so far: 156 of 190 pages, 358k characters**, median page
-1,126 characters.
+**Usable corpus: 154 of 188 pages, 277k characters**, median page
+1,106 characters. The other 34 are explained below.
 
 ## Notes from the build
 
 **WAF block during crawling.** At 1 request/second the site's firewall
-began returning a "Request Rejected" page with HTTP 200 — so failures
-looked like short pages rather than errors. The crawler's
-`len(text) < 200` guard caught them, which is the only reason the
-corpus isn't quietly full of rejection notices. 156 of 190 pages
-retrieved before the block.
+returns a "Request Rejected" page with HTTP 200 — so a block looks like
+a short page rather than an error. `fetch()` now checks the body for
+`Request Rejected` / `Your support ID is` and stops the whole run after
+3 consecutive blocks. We respect the block rather than work around it.
 
-**34 pages are still missing.** `crawl.py` is resumable (it reads back
-`data/pages.jsonl` and skips what's there), so the fix is to raise
-`DELAY_SECONDS` to 4 and re-run. Not done yet.
+**The 34 missing pages were never a WAF problem.** This was the
+working theory and it was wrong. Re-running at 4 s/request with block
+detection in place: **0 blocks, 0 pages recovered.** The pages come
+back HTTP 200 and clean, and the text genuinely isn't in the HTML the
+server sends — the site renders content client-side from a JSON payload
+embedded in `<script>` tags. `/faqs/card` ships 1.18 MB of HTML whose
+extractable text is 126 characters of "We're Listening!" footer.
 
-**The 12 FAQ subpages are among the losses.** Worth noting because FAQ
-pages are the highest-value documents in a corpus like this — the bank
-has already written out the real customer questions. `/faqs` itself did
-come back, but at 295 characters it's an index stub, so the answers
-live entirely in the 12 missing children.
+Stripping `<script>` is correct for prose extraction, so this isn't a
+bug in `extract()` either. It's a different class of page needing a
+different reader.
+
+Breakdown of the 34:
+
+| | Count | What it is |
+|---|---:|---|
+| FAQ payload pages | 11 | Content is there, as JSON in a script tag |
+| Genuinely thin | 21 | Server HTML has nothing; several say "Tobe updated" |
+| HTTP 404 | 2 | Dead sitemap entries |
+
+**The FAQ pages are recoverable, and the payload is a gift.** All 11
+`/faqs/<category>` pages ship an *identical* payload containing the
+bank's entire FAQ database — 258 `question`/`answer` records, 219 of
+them unique, ~46k chars of answers, mean answer 209 chars. The site
+filters by category in the browser. So one fetch yields every FAQ the
+bank has written, already structured as question/answer pairs, which is
+the best-shaped document a retrieval corpus can get.
+
+Not yet implemented. Two things to settle first: the payload is a
+Next.js flight blob, so regex parsing is brittle and locating the JSON
+array properly is better; and since all 11 pages carry the same data,
+there's no reliable category field to decide *which* URL a recovered
+pair should cite. `/faqs` is the honest fallback.
+
+**Correction to an earlier note in this file:** it said 12 FAQ pages
+were lost to the WAF. It's 11 subpages, lost to client-side rendering;
+`/faqs` itself was retrieved but is a 295-char stub.
 
 **`branches` and `atms` were dropped before chunking.** Address lists
 are a structured lookup problem, not a retrieval one, and between them
@@ -154,6 +187,7 @@ against a product name — a case for prepending page title to chunk text.
 
 **The credit card question has no answer in the corpus.** Top score
 0.42 with nothing relevant is the index saying so. `/faqs/card` is one
-of the 12 FAQ pages lost to the WAF block in Phase 1 — this is that gap
-showing up as a retrieval failure, and an argument for finishing the
-crawl before tuning anything.
+of the 11 pages whose content never reached the corpus — see the
+client-side-rendering note above. Worth knowing that recovering the FAQ
+payload may *still* not answer this one: the only age-related answer in
+all 219 pairs is about an SSE certificate course, not cards.
