@@ -15,7 +15,8 @@ working chatbot but a measured one.
 - [x] Phase 3 — embed and index
 - [ ] Phase 4 — retrieve
 - [ ] Phase 5 — generate
-- [ ] Phase 6 — evaluate
+- [x] Phase 6a/b/c — evaluation set, baseline, experiment 1
+- [ ] Phase 6 — evaluate (continuing)
 - [ ] Phase 7 — ship
 
 ## Setup
@@ -307,3 +308,77 @@ ignored at embed time. The 800-char page target sits safely inside the
 window — about 200 tokens — but unchunked FAQ pairs are not bounded by
 it. Small enough to accept for a v1, and worth remembering before
 concluding anything from a failed retrieval on a long answer.
+
+## Phase 6c — experiment 1: prepending the title before embedding
+
+One change: [embed.py](embed.py) prepends the chunk's title to the text it
+sends to the model — the page title for page chunks, the category name for
+FAQ chunks. **The stored text is unchanged**, so nothing that gets shown or
+cited carries a bolted-on title; only the vector moves. Verified by
+diffing `chunk_meta.jsonl` against the baseline: byte-identical.
+
+Same chunks, same model, same k, same frozen eval set, same `evaluate.py`.
+
+### Overall, 45 answerable questions
+
+| | baseline | prepended | delta |
+|---|---:|---:|---:|
+| recall@1 | 0.667 | 0.733 | +0.067 |
+| recall@3 | 0.822 | 0.889 | +0.067 |
+| recall@5 | 0.867 | **0.956** | +0.089 |
+| MRR@5 | 0.751 | 0.819 | +0.068 |
+
+### By category
+
+| category | n | R@1 base → prep | R@5 base → prep | MRR@5 base → prep |
+|---|---:|---|---|---|
+| fees | 12 | 0.67 → **0.58** | 0.92 → 1.00 | 0.767 → 0.753 |
+| documents | 5 | 0.60 → 0.80 | 0.60 → **1.00** | 0.600 → 0.850 |
+| features | 7 | 0.57 → 0.71 | 0.86 → 0.86 | 0.714 → 0.750 |
+| eligibility | 6 | 0.83 → 0.83 | 1.00 → 1.00 | 0.875 → 0.889 |
+| process | 15 | 0.67 → 0.80 | 0.87 → 0.93 | 0.756 → 0.867 |
+
+`documents` — the worst category at baseline and the one that didn't
+improve with k — goes from 0.60 to 1.00 at R@5. `fees` is the only
+category to get *worse* at rank 1.
+
+### Fixed, and broken
+
+Counting both directions, per k, on paired questions:
+
+| | fixed | broken | net | exact two-sided p |
+|---|---:|---:|---:|---:|
+| recall@1 | 4 | 1 | +3 | 0.375 |
+| recall@3 | 5 | 2 | +3 | 0.453 |
+| recall@5 | 4 | 0 | +4 | 0.125 |
+
+Of the 6 baseline failures, **4 are fixed** (q10, q38, q44, q45) and 2 still
+fail (q23 "which acounts dont need a branch visit", q27 "sending money home
+… from overseas" — still answered with *domestic* remittance).
+
+Regressions are real and would have been invisible in a fixes-only report:
+q36 (home-loan prepayment) fell from rank 2 to 5, q41 (safe deposit locker)
+from 2 to 4, q08 from 1 to 2. All three are cases where a *generic* title
+now competes with the specific chunk content.
+
+### Score distributions — no change in separation
+
+| | answerable median | unanswerable median | unanswerable max | answerable below that max |
+|---|---:|---:|---:|---:|
+| baseline | 0.5123 | 0.5213 | 0.6128 | 35/45 |
+| prepended | 0.5325 | 0.5243 | 0.6196 | 36/45 |
+
+Still fully overlapping, and the unanswerable median is still *above* the
+answerable median. Prepending does nothing for the ability to say "I don't
+know", which is a separate problem from ranking.
+
+### Verdict: keep — but the gain is not established
+
+**The deltas are within noise on n=45.** No k reaches significance
+(p = 0.375 / 0.453 / 0.125), and recall@1 moves by three questions, which
+one unlucky label would erase. What makes it worth keeping is the shape
+rather than the size: **4 fixed and 0 broken at R@5**, improvement in four
+of five categories, and no cost — the same 743 chunks, the same 5.8s embed,
+no change to what gets cited. Kept as the new default on those grounds, not
+because it was shown to work. A larger eval set is the prerequisite for
+claiming it does.

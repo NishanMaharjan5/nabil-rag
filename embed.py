@@ -31,10 +31,26 @@ META_FILE = os.path.join("data", "chunk_meta.jsonl")
 
 META_FIELDS = ("chunk_id", "url", "title", "text", "source")
 
+# Experiment (Phase 6c): the chunk's title is prepended before embedding, so
+# the vector carries what the chunk is *about* — fee tables, in particular,
+# are near-identical across products and never name the product themselves.
+# The STORED text stays unprefixed: this changes the vector, not the citation.
+PREPEND_TITLE = True
+
 
 def load_model():
     """The one place the model is named, so search.py can't drift from it."""
     return SentenceTransformer(MODEL_NAME)
+
+
+def text_for_embedding(chunk):
+    """What the model sees. Not what we store, show or cite."""
+    if not PREPEND_TITLE:
+        return chunk["text"]
+    title = (chunk.get("title") or "").strip()
+    if chunk.get("source") == "faq" and title.upper().startswith("FAQ:"):
+        title = title[4:].strip()          # the category name alone
+    return f"{title}\n\n{chunk['text']}" if title else chunk["text"]
 
 
 def human(n_bytes):
@@ -49,10 +65,12 @@ def main():
     model = load_model()
     load_seconds = time.perf_counter() - t0
     print(f"loaded {MODEL_NAME} in {load_seconds:.1f}s")
+    print(f"title prepended before embedding: {PREPEND_TITLE} "
+          f"(stored text is unaffected)")
 
     t0 = time.perf_counter()
     vectors = model.encode(
-        [c["text"] for c in chunks],
+        [text_for_embedding(c) for c in chunks],
         batch_size=BATCH_SIZE,
         convert_to_numpy=True,
         normalize_embeddings=True,   # cosine similarity becomes a dot product
