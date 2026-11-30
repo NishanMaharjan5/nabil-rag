@@ -1,3 +1,4 @@
 venv/
-data/
+data/*
+!data/eval_set.jsonl
 __pycache__/
