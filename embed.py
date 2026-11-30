@@ -38,9 +38,17 @@ META_FIELDS = ("chunk_id", "url", "title", "text", "source")
 PREPEND_TITLE = True
 
 
-def load_model():
-    """The one place the model is named, so search.py can't drift from it."""
-    return SentenceTransformer(MODEL_NAME)
+def load_model(device=None):
+    """The one place the model is named, so search.py can't drift from it.
+
+    `device` ("cpu"/"mps") or the EMBED_DEVICE env var forces placement. Needed
+    because a local 7B model in Ollama occupies the GPU: on an 8 GB machine
+    loading this alongside it raises torch.OutOfMemoryError. Default stays
+    None, i.e. whatever sentence-transformers picks, so the embedding runs
+    behind the committed index are unchanged.
+    """
+    device = device or os.environ.get("EMBED_DEVICE") or None
+    return SentenceTransformer(MODEL_NAME, device=device)
 
 
 def text_for_embedding(chunk):

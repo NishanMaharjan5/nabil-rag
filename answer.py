@@ -1,0 +1,421 @@
+"""
+Answer a question from Nabil's website, or decline to.
+
+Usage:
+    python answer.py "how do i set up viber banking"
+    python answer.py --eval          # run the frozen eval set, report gate behaviour
+
+Pipeline:
+    retrieve top 5 chunks  ->  abstention gate  ->  answer, or decline
+
+The gate exists because Phase 6b proved a similarity threshold cannot do this
+job: the best-match scores for answerable and unanswerable questions overlap
+completely (unanswerable median 0.5213 sat ABOVE answerable median 0.5123).
+So a model reads the retrieved passages and judges whether they contain the
+answer, and that verdict comes back as a schema-constrained JSON object rather
+than free text we parse hopefully.
+"""
+
+import argparse
+import json
+import os
+import statistics
+import sys
+import time
+
+# --- The one config value ----------------------------------------------------
+# "<provider>:<model>" — switch providers by editing this line, nothing else.
+#   anthropic:claude-opus-5-5     the Anthropic API (needs a credential)
+#   anthropic:claude-haiku-5-5    cheapest Anthropic model, for cost comparison
+#   ollama:qwen2.5:7b             a local model, no API key, no per-token cost
+MODEL = "ollama:qwen2.5:7b"
+
+TOP_K = 5
+MAX_TOKENS = 1024
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+
+
+def load_local_key():
+    """Read ANTHROPIC_API_KEY from a gitignored .env if it isn't in the env.
+
+    Needed because an `export` in one terminal doesn't reach another process.
+    The SDK also reads ~/.config/anthropic (via `ant auth login`), which is the
+    better place for a key — this is the low-friction alternative, and .env is
+    in .gitignore so the key cannot be committed by accident.
+    """
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if not os.path.exists(path):
+        return
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        if key.strip() == "ANTHROPIC_API_KEY":
+            os.environ["ANTHROPIC_API_KEY"] = value.strip().strip("\"'")
+
+
+load_local_key()
+
+# USD per million tokens, for the cost column. Local models cost nothing per
+# token, which is not the same as being free — see the README.
+PRICING = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+}
+
+DECLINE = "I don't have information on that on Nabil's website."
+
+GATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answers_question": {
+            "type": "boolean",
+            "description": "True only if the passages contain the information "
+                           "needed to answer the question.",
+        },
+        "reason": {
+            "type": "string",
+            "description": "One short sentence explaining the verdict.",
+        },
+    },
+    "required": ["answers_question", "reason"],
+    "additionalProperties": False,
+}
+
+GATE_SYSTEM = """You judge whether retrieved passages from a bank's website \
+contain the answer to a customer's question.
+
+Answer true only if the passages state the answer. Judge the passages in front \
+of you, not what a bank's website probably says.
+
+Say false when:
+- the passages are about a related but different product or topic
+- the passages mention the subject but not the specific fact asked for
+- answering would need information the passages do not contain
+
+Being wrong in the direction of false costs the customer one unanswered \
+question. Being wrong in the direction of true produces a confident answer to \
+a question the bank never answered, which is worse."""
+
+ANSWER_SYSTEM = """You answer customer questions about Nabil Bank using ONLY \
+the passages provided.
+
+Rules:
+- Use only what the passages say. You have no other knowledge of Nabil Bank, \
+of Nepali banking, or of banking in general. Do not supply figures, fees, \
+eligibility rules or procedures from outside the passages, even if you are \
+confident they are correct and standard.
+- Cite the source URL for each claim, as a bare URL in brackets.
+- If the passages only partly answer the question, answer that part and say \
+plainly what they do not cover.
+- Be brief. Two or three sentences is usually right.
+- Do not open with pleasantries or restate the question."""
+
+
+# --- Model backends ----------------------------------------------------------
+# Two providers, one shape: each takes a system prompt, a user prompt and an
+# optional JSON schema, and returns (text, usage, seconds).
+
+class Usage:
+    def __init__(self, input_tokens=0, output_tokens=0):
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+
+    def cost_usd(self, model):
+        prices = PRICING.get(model)
+        if not prices:
+            return 0.0                      # local model: no per-token price
+        in_price, out_price = prices
+        return (self.input_tokens * in_price
+                + self.output_tokens * out_price) / 1_000_000
+
+
+def call_anthropic(model, system, prompt, schema=None, effort="medium"):
+    import anthropic                        # imported lazily: optional dep
+
+    client = anthropic.Anthropic()
+    output_config = {"effort": effort}
+    if schema:
+        output_config["format"] = {"type": "json_schema", "schema": schema}
+
+    t0 = time.perf_counter()
+    response = client.messages.create(
+        model=model,
+        max_tokens=MAX_TOKENS,
+        system=system,
+        output_config=output_config,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    seconds = time.perf_counter() - t0
+
+    # Always check stop_reason before reading content.
+    if response.stop_reason == "refusal":
+        raise RuntimeError(f"model refused: {response.stop_details}")
+
+    text = next((b.text for b in response.content if b.type == "text"), "")
+    usage = Usage(response.usage.input_tokens, response.usage.output_tokens)
+    return text, usage, seconds
+
+
+def call_ollama(model, system, prompt, schema=None, effort=None):
+    import requests
+
+    body = {
+        "model": model,
+        "stream": False,
+        "options": {"temperature": 0, "num_predict": MAX_TOKENS},
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": prompt}],
+    }
+    if schema:
+        body["format"] = schema             # Ollama's structured-output field
+
+    t0 = time.perf_counter()
+    r = requests.post(f"{OLLAMA_URL}/api/chat", json=body, timeout=300)
+    seconds = time.perf_counter() - t0
+    r.raise_for_status()
+    data = r.json()
+
+    usage = Usage(data.get("prompt_eval_count", 0), data.get("eval_count", 0))
+    return data["message"]["content"], usage, seconds
+
+
+def call_model(system, prompt, schema=None, effort="medium"):
+    provider, _, name = MODEL.partition(":")
+    if provider == "anthropic":
+        return call_anthropic(name, system, prompt, schema, effort), name
+    if provider == "ollama":
+        return call_ollama(name, system, prompt, schema), name
+    sys.exit(f"unknown provider {provider!r} in MODEL={MODEL!r}")
+
+
+# --- Pipeline ----------------------------------------------------------------
+
+def format_passages(hits):
+    blocks = []
+    for i, (score, m) in enumerate(hits, 1):
+        blocks.append(f"[passage {i}] source: {m['url']}\n"
+                      f"title: {m['title']}\n{m['text']}")
+    return "\n\n".join(blocks)
+
+
+def gate(question, passages):
+    prompt = (f"Customer question: {question}\n\n"
+              f"Retrieved passages:\n\n{passages}\n\n"
+              f"Do these passages contain the answer?")
+    (text, usage, seconds), name = call_model(
+        GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low")
+    try:
+        verdict = json.loads(text)
+    except json.JSONDecodeError as e:
+        # Schema-constrained output should make this unreachable. Small local
+        # models are less reliable at holding a schema, so this is counted and
+        # reported rather than retried: how often it fires is a finding.
+        # Abstain on failure — a gate that cannot be read is not one that said yes.
+        return ({"answers_question": False, "parse_failed": True,
+                 "raw": text[:300],
+                 "reason": f"gate output unparseable ({e})"}, usage, seconds)
+    if not isinstance(verdict, dict) or "answers_question" not in verdict:
+        return ({"answers_question": False, "parse_failed": True,
+                 "raw": text[:300],
+                 "reason": "gate output parsed but did not match the schema"},
+                usage, seconds)
+    verdict.setdefault("parse_failed", False)
+    verdict.setdefault("reason", "")
+    return verdict, usage, seconds
+
+
+def generate(question, passages):
+    prompt = (f"Passages:\n\n{passages}\n\n"
+              f"Customer question: {question}\n\nAnswer:")
+    (text, usage, seconds), name = call_model(ANSWER_SYSTEM, prompt,
+                                              effort="medium")
+    return text.strip(), usage, seconds
+
+
+def answer(question, vectors, meta, model, prefetched=None):
+    """Answer one question. `prefetched` supplies (hits, seconds) when
+    retrieval was done in an earlier pass — see run_eval for why."""
+    if prefetched is not None:
+        hits, retrieval_seconds = prefetched
+    else:
+        from search import search
+        t0 = time.perf_counter()
+        hits = search(question, vectors, meta, model, k=TOP_K)
+        retrieval_seconds = time.perf_counter() - t0
+    passages = format_passages(hits)
+
+    verdict, gate_usage, gate_seconds = gate(question, passages)
+
+    result = {
+        "question": question,
+        "best_score": hits[0][0],
+        "retrieved": [{"score": s, "url": m["url"], "chunk_id": m["chunk_id"],
+                       "source": m.get("source")} for s, m in hits],
+        "gate": verdict,
+        "retrieval_seconds": retrieval_seconds,
+        "gate_seconds": gate_seconds,
+        "gate_tokens": [gate_usage.input_tokens, gate_usage.output_tokens],
+        "answer_seconds": 0.0,
+        "answer_tokens": [0, 0],
+    }
+
+    if not verdict.get("answers_question"):
+        result["answer"] = DECLINE
+        result["abstained"] = True
+    else:
+        text, usage, seconds = generate(question, passages)
+        result["answer"] = text
+        result["abstained"] = False
+        result["answer_seconds"] = seconds
+        result["answer_tokens"] = [usage.input_tokens, usage.output_tokens]
+
+    name = MODEL.partition(":")[2]
+    total = Usage(result["gate_tokens"][0] + result["answer_tokens"][0],
+                  result["gate_tokens"][1] + result["answer_tokens"][1])
+    result["total_seconds"] = (result["retrieval_seconds"]
+                               + result["gate_seconds"]
+                               + result["answer_seconds"])
+    result["total_tokens"] = total.input_tokens + total.output_tokens
+    result["cost_usd"] = total.cost_usd(name)
+    return result
+
+
+# --- Entry points ------------------------------------------------------------
+
+def show(result):
+    print(f"\nQ: {result['question']}")
+    print(f"   best retrieval score: {result['best_score']:.4f}")
+    print(f"   gate: answers_question={result['gate']['answers_question']} "
+          f"— {result['gate']['reason']}")
+    print(f"\nA: {result['answer']}")
+    print(f"\n   [{result['total_seconds']:.2f}s, "
+          f"{result['total_tokens']} tokens, ${result['cost_usd']:.5f}]")
+    print("   retrieved:")
+    for r in result["retrieved"]:
+        print(f"     {r['score']:.4f} [{r['source']}] {r['url']}")
+
+
+def run_eval():
+    from embed import load_model
+    from search import load_index
+
+    questions = [json.loads(l) for l in
+                 open(os.path.join("data", "eval_set.jsonl"), encoding="utf-8")]
+    vectors, meta = load_index()
+    print(f"model: {MODEL}\n{len(questions)} questions\n")
+
+    # Two passes, deliberately. A 7B model resident in Ollama fills the GPU on
+    # an 8 GB machine, and loading the embedding model alongside it raises
+    # torch.OutOfMemoryError. So: embed every question first, release the
+    # embedder, then make the language-model calls with the GPU to itself.
+    from search import search
+    # CPU on purpose: the GPU belongs to the local language model, which may
+    # still be resident from a previous call (Ollama keeps it ~5 min).
+    model = load_model(device="cpu")
+    prefetched = []
+    t_retrieval = time.perf_counter()
+    for q in questions:
+        t0 = time.perf_counter()
+        hits = search(q["question"], vectors, meta, model, k=TOP_K)
+        prefetched.append((hits, time.perf_counter() - t0))
+    print(f"retrieved all {len(questions)} in "
+          f"{time.perf_counter() - t_retrieval:.1f}s; releasing the embedder")
+
+    del model
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+    except Exception:
+        pass
+
+    results = []
+    for q, pre in zip(questions, prefetched):
+        r = answer(q["question"], vectors, meta, None, prefetched=pre)
+        r["qid"] = q["qid"]
+        r["category"] = q["category"]
+        r["answerable"] = bool(q["expected_url"])
+        results.append(r)
+        flag = "ABSTAIN" if r["abstained"] else "answer "
+        print(f"  {q['qid']} [{flag}] {r['total_seconds']:>5.1f}s "
+              f"{r['total_tokens']:>5}tok  {q['question'][:46]}")
+
+    unanswerable = [r for r in results if not r["answerable"]]
+    answerable = [r for r in results if r["answerable"]]
+    correct_abstentions = [r for r in unanswerable if r["abstained"]]
+    false_abstentions = [r for r in answerable if r["abstained"]]
+    parse_failures = [r for r in results if r["gate"].get("parse_failed")]
+
+    print("\n" + "=" * 66)
+    print("ABSTENTION GATE")
+    print("=" * 66)
+    print(f"  unanswerable, correctly abstained: "
+          f"{len(correct_abstentions)}/{len(unanswerable)}")
+    print(f"  answerable, wrongly abstained:     "
+          f"{len(false_abstentions)}/{len(answerable)} "
+          f"({len(false_abstentions)/len(answerable):.1%} false abstention rate)")
+    print(f"  gate JSON unparseable:             "
+          f"{len(parse_failures)}/{len(results)}")
+    for r in parse_failures:
+        print(f"    {r['qid']}: {r['gate']['reason']}")
+        print(f"       raw: {r['gate'].get('raw', '')[:120]!r}")
+    if false_abstentions:
+        print("\n  false abstentions (a usable answer withheld):")
+        for r in false_abstentions:
+            print(f"    {r['qid']} [{r['category']}] {r['question']}")
+            print(f"       gate said: {r['gate']['reason']}")
+    if len(correct_abstentions) < len(unanswerable):
+        print("\n  answered an unanswerable question:")
+        for r in unanswerable:
+            if not r["abstained"]:
+                print(f"    {r['qid']} {r['question']}")
+                print(f"       gate said: {r['gate']['reason']}")
+                print(f"       answered:  {r['answer'][:150]}")
+
+    print("\n" + "=" * 66)
+    print("LATENCY AND COST PER QUESTION")
+    print("=" * 66)
+    for label, key in (("total seconds", "total_seconds"),
+                       ("gate seconds", "gate_seconds"),
+                       ("answer seconds", "answer_seconds"),
+                       ("total tokens", "total_tokens"),
+                       ("cost usd", "cost_usd")):
+        values = [r[key] for r in results]
+        fmt = ".5f" if key == "cost_usd" else ".2f"
+        print(f"  {label:16} median {statistics.median(values):{fmt}} / "
+              f"max {max(values):{fmt}}")
+    print(f"  {'total run cost':16} ${sum(r['cost_usd'] for r in results):.4f}")
+
+    out = os.path.join("data", "answer_results.json")
+    json.dump({"model": MODEL, "results": results}, open(out, "w"), indent=1)
+    print(f"\nper-question detail written to {out}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("question", nargs="?")
+    parser.add_argument("--eval", action="store_true",
+                        help="run the frozen evaluation set")
+    args = parser.parse_args()
+
+    if args.eval:
+        run_eval()
+        return
+    if not args.question:
+        parser.error("give a question, or --eval")
+
+    from embed import load_model
+    from search import load_index
+    vectors, meta = load_index()
+    show(answer(args.question, vectors, meta, load_model()))
+
+
+if __name__ == "__main__":
+    main()

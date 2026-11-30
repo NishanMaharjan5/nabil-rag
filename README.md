@@ -14,7 +14,7 @@ working chatbot but a measured one.
 - [x] Phase 2b — recover the client-rendered FAQs
 - [x] Phase 3 — embed and index
 - [ ] Phase 4 — retrieve
-- [ ] Phase 5 — generate
+- [x] Phase 5 — generate (baseline: local 7B, unusable — see below)
 - [x] Phase 6a/b/c — evaluation set, baseline, experiment 1
 - [ ] Phase 6 — evaluate (continuing)
 - [ ] Phase 7 — ship
@@ -382,3 +382,103 @@ of five categories, and no cost — the same 743 chunks, the same 5.8s embed,
 no change to what gets cited. Kept as the new default on those grounds, not
 because it was shown to work. A larger eval set is the prerequisite for
 claiming it does.
+
+## Phase 5 — generation with an abstention gate
+
+[answer.py](answer.py): retrieve 5 chunks, ask a model whether they actually
+contain the answer, and only then generate. The gate exists because Phase 6b
+proved a similarity threshold cannot do this job — answerable and unanswerable
+best-match scores overlap completely.
+
+**Model: `qwen2.5:7b` via Ollama, local.** No API credential was available, and
+a small local model is the right baseline anyway: the project's question is
+whether cheap retrieval plus a cheap model holds up. One config value
+([answer.py](answer.py) line 33, `MODEL = "provider:model"`) switches it.
+
+### Result: the schema held perfectly and the judgment did not
+
+| | |
+|---|---|
+| Gate JSON unparseable | **0 of 50** |
+| Correctly abstained on unanswerable | 5/5 as labelled (4/4 truly — see below) |
+| **Wrongly abstained on answerable** | **37 of 45 — a 82.2% false abstention rate** |
+| Questions actually answered | 8 of 45 |
+
+The thing I expected to break didn't. `qwen2.5:7b` produced valid
+schema-conforming JSON 50 times out of 50 under Ollama's `format` constraint.
+Structured output is not the problem with small models here.
+
+What broke is the judgment. The gate withheld a usable answer four times out of
+five. Retrieval had found an acceptable source for 95.6% of these questions
+(Phase 6c), so nearly every one of those 37 refusals sat on top of passages
+that contained the answer.
+
+Four of the refusals contradict themselves in their own stated reason:
+
+- q13: *"Passages 1 and 2 provide a list of features available on the Nabil
+  SmartBank app, **which directly answers the customer's question**. However,
+  passages 3, 4, and 5 are about different products"* → voted false.
+- q17: *"Passages 1 and 3 mention the loan amount range and tenure, but
+  passages 2, 3, 4, and 5 do not"* → voted false.
+- q22, q24: same shape.
+
+The model is grading each of the five passages separately and refusing unless
+all of them are relevant. The gate prompt invites this — it says "say false
+when the passages are about a related but different product or topic", which
+is meant to describe the set and reads naturally as a per-passage test. The
+prompt was **not** tuned after seeing these results; this run is the baseline.
+
+### Latency, which local inference makes a real constraint
+
+| | median | max |
+|---|---:|---:|
+| Total per question | **13.7s** | 43.8s |
+| Gate call alone | 12.3s | 43.8s |
+| Answered path (gate + generate) | 22.5s | 38.3s |
+| Retrieval | 9ms | — |
+
+Retrieval is 0.07% of the wall clock. Everything else is the 7B model. A
+13-second median for a banking FAQ lookup is not shippable, and the median
+flatters it: 42 of 50 questions took the cheap path of abstaining without
+generating anything.
+
+Token cost is $0.00 — but "free" is the wrong word. The real price is 4.6 GB
+of resident GPU memory on an 8 GB machine, which is why `run_eval` embeds all
+questions first, releases the embedder, and only then calls the model: loading
+both at once raises `torch.OutOfMemoryError`. The embedder is pinned to CPU for
+the same reason. The single-question path still loads both and may not fit.
+
+### Verdict
+
+**Not usable as a product, and the bottleneck is the gate, not retrieval.**
+Retrieval reaches 0.956 recall@5; the system answers 18% of the questions it
+has the material to answer. An abstention gate that withholds four of five
+good answers is worse than no gate — the Phase 6b distributions showed a
+threshold can't separate these two populations, and this shows a small model
+asked to judge in one pass doesn't either. Next experiment is the gate prompt
+(one change, same 50 questions, same measurement), then the same run against a
+frontier model so the model and the prompt are separable.
+
+### A labelling error this run exposed
+
+**q46 "whats the minimum age to get a credit card" is answerable, and the
+eval set has it marked out-of-scope.** Both domestic credit card pages state
+`Eligibility Nepali National Minimum age requirement: 21 years`. The gate found
+it, quoted it, and then refused on the grounds that it was "for a domestic
+credit card, not a general credit card".
+
+Two earlier notes in this README claimed that question had no answer in the
+corpus. They were wrong. The Phase 2b check used the regex
+`credit card.{0,200}(minimum age|18 years|21 years)`, and the page's wording
+puts 110 characters between the two, so it matched nothing — an absence of
+evidence read as evidence of absence.
+
+Consequences, not yet applied because the eval set is frozen and labels are
+the author's call:
+
+- q46 is a **false abstention**, not a correct one: 4/4 truly-unanswerable,
+  and 38 of 46 answerable withheld (82.6%).
+- The Phase 6b/6c retrieval baselines were computed over 45 answerable
+  questions, not 46. q46's baseline top-1 was
+  `/service/nabil-mastercard--domestic-credit-card` at 0.4746 — an acceptable
+  URL, so correcting the label would *raise* recall@1 slightly.
