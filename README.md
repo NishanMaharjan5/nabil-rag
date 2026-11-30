@@ -11,6 +11,7 @@ working chatbot but a measured one.
 
 - [x] Phase 1 — gather (corpus incomplete; see notes)
 - [x] Phase 2 — chunk
+- [x] Phase 2b — recover the client-rendered FAQs
 - [x] Phase 3 — embed and index
 - [ ] Phase 4 — retrieve
 - [ ] Phase 5 — generate
@@ -24,6 +25,7 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python crawl.py sitemap.xml
+python faq_extract.py
 python chunk.py
 python embed.py
 python search.py "documents required for a home loan"
@@ -152,11 +154,11 @@ queries it from the command line.
 |---|---|
 | Model | `all-MiniLM-L6-v2` (sentence-transformers) |
 | Dimension | 384 |
-| Array | `data/embeddings.npy`, float32, shape (532, 384), 0.8 MB |
-| Metadata | `data/chunk_meta.jsonl`, 0.4 MB, row-aligned with the array |
-| Embedding time | 5.4s for 532 chunks (99/sec), plus 3.0s to load the model |
+| Array | `data/embeddings.npy`, float32, shape (743, 384), 1.1 MB |
+| Metadata | `data/chunk_meta.jsonl`, 0.5 MB, row-aligned with the array |
+| Embedding time | 5.8s for 743 chunks (129/sec), plus 2.2s to load the model |
 
-**No vector database, deliberately.** 532 vectors is 0.8 MB; the whole
+**No vector database, deliberately.** 743 vectors is 1.1 MB; the whole
 index loads into a numpy array and a query is one dot product against
 all of it. Vectors are L2-normalised on save, so the dot product *is*
 cosine similarity and there is no library between the question and the
@@ -186,8 +188,122 @@ to. A chunk that doesn't say what product it describes can't be ranked
 against a product name — a case for prepending page title to chunk text.
 
 **The credit card question has no answer in the corpus.** Top score
-0.42 with nothing relevant is the index saying so. `/faqs/card` is one
-of the 11 pages whose content never reached the corpus — see the
-client-side-rendering note above. Worth knowing that recovering the FAQ
-payload may *still* not answer this one: the only age-related answer in
-all 219 pairs is about an SSE certificate course, not cards.
+0.42 with nothing relevant is the index saying so. This one turned out
+not to be a crawl failure at all: Phase 2b recovered the FAQ database
+and `/faqs/card`'s category contains **zero** questions. The bank
+publishes a card FAQ page with nothing in it. No amount of retrieval
+work will answer this question, and an evaluation set should keep it
+precisely for that reason — a system that invents a minimum age here is
+worse than one that says it doesn't know.
+
+## Phase 2b — recovering the client-rendered FAQs
+
+[faq_extract.py](faq_extract.py) pulls the bank's FAQ database out of
+the page's embedded JSON. **211 unique Q&A pairs**, from one request.
+
+### The discovery
+
+The 34 pages that produced no text were assumed WAF-blocked. They
+weren't. They return HTTP 200 with clean HTML, and the prose genuinely
+isn't in it — the site is a Next.js app that renders content in the
+browser from a flight payload inside `<script>` tags. Stripping
+`<script>` is right for prose extraction, so nothing in `crawl.py` was
+broken; these pages just need a different reader.
+
+All 11 `/faqs/<category>` pages ship the *same* 258 records — the whole
+FAQ database — and filter by category client-side. Verified by parsing
+each cached page and comparing question-id sets: union and intersection
+are both 258.
+
+### Why a parser and not a regex
+
+Three structures had to be handled, and missing any one silently
+halves the recovery:
+
+1. `allCategories[].parent[].questions[]` — 217 pairs under subcategories
+2. `allCategories[].faqQuestions.faqQuestion[]` — 41 pairs attached
+   directly to a category. Found only because a question I had seen in
+   the raw payload was missing from the parsed output.
+3. 20 answers stored as a reference like `"$2b"`, resolved from a flight
+   text chunk written `2b:T<hexlen>,<content>`. These are the
+   document-requirement lists — account opening, KYC, POS merchantship —
+   i.e. some of the most useful content in the set. A regex pass returns
+   the literal string `$2b` as the answer and looks like it worked.
+
+`faq_extract.py` raises `PayloadError` and exits non-zero if any
+expected key is absent or any reference fails to resolve. It never falls
+back to regex: on a blob like this, a half-matching regex produces
+plausible wrong answers, which is worse than a crash.
+
+258 pairs parsed, 47 questions repeated verbatim across categories,
+**211 unique**.
+
+| Category | Pairs |
+|---|---:|
+| `/faqs/merchant-acquiring` | 54 |
+| `/faqs/digital-solutions` | 45 |
+| `/faqs/account-opening` | 30 |
+| `/faqs/nabil-sse` | 26 |
+| `/faqs/share-loan` | 22 |
+| `/faqs/deposits` | 11 |
+| `/faqs/kyc-and-amlcft` | 11 |
+| `/faqs/payments-for-convera` | 9 |
+| `/faqs/login` | 3 |
+| `/faqs/card` | **0** |
+| `/faqs/loan-against-property-mortgage-loan` | **0** |
+
+Two published FAQ pages are empty on the bank's side. `/faqs/card`
+being one of them explains a retrieval failure recorded in Phase 3.
+
+### What we cite, and a correction
+
+Every pair is stored with `url` = `https://www.nabilbank.com/faqs`.
+
+The original reason for this was that no category could be attributed,
+so a per-category URL would be fabricated. **That reason was wrong.**
+Parsing properly revealed each category carries a `slug`, and all 11
+slugs match the real page URLs exactly — so `/faqs/<slug>` is derivable
+from the payload and verifiable against the sitemap, not invented. Each
+record therefore also carries `category_url`, and switching citations to
+it is a one-line change.
+
+`/faqs` remains the default for a different and weaker reason: it is the
+page a human would actually land on to find any of these, and it is true
+for all 211. The per-category URL is more precise and equally honest.
+This is a decision, not a constraint.
+
+### FAQ pairs bypass the chunker
+
+Each pair becomes exactly one chunk, whatever its length — median 272
+chars, max 2,252. They are already self-contained units of meaning;
+splitting or merging them would destroy the only property that makes
+them worth more than prose. Chunk text is `Q: ...\nA: ...`, because the
+user's query matches the *question*, and the question is metadata the
+crawled pages simply don't have.
+
+Every chunk now carries `source`: `"page"` or `"faq"`, and `source` is
+in `chunk_meta.jsonl`, so the two can be scored separately in Phase 6.
+
+| | Chunks | Chars |
+|---|---:|---:|
+| Crawled pages | 532 | 332,932 |
+| FAQ pairs | 211 | 78,775 |
+| **Total** | **743** | **411,707** |
+
+### Two things this creates
+
+**Evaluation questions must be rewritten, not copied.** The FAQ
+questions are now *in* the index, so an eval set that reuses their
+wording measures string matching, not retrieval, and the score will look
+excellent while meaning nothing. Probing "how do I register for
+ViberBanking" returns that exact pair at 0.80 — impressive and
+worthless as a measurement. Phase 6 questions must be in customer
+phrasing, and ideally written by someone who hasn't read the FAQ text.
+
+**11 of 743 chunks exceed the embedding model's input window.**
+`all-MiniLM-L6-v2` truncates at 256 tokens; 6 page chunks and 5 FAQ
+chunks are longer (worst: 391 tokens), so their tails are silently
+ignored at embed time. The 800-char page target sits safely inside the
+window — about 200 tokens — but unchunked FAQ pairs are not bounded by
+it. Small enough to accept for a v1, and worth remembering before
+concluding anything from a failed retrieval on a long answer.

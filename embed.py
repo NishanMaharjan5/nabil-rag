@@ -29,7 +29,7 @@ CHUNKS_FILE = os.path.join("data", "chunks.jsonl")
 VECTORS_FILE = os.path.join("data", "embeddings.npy")
 META_FILE = os.path.join("data", "chunk_meta.jsonl")
 
-META_FIELDS = ("chunk_id", "url", "title", "text")
+META_FIELDS = ("chunk_id", "url", "title", "text", "source")
 
 
 def load_model():

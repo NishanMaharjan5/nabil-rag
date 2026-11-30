@@ -6,8 +6,16 @@ Usage:
 
 Input:
     data/pages.jsonl    {url, title, text, n_chars} per page
+    data/faqs.jsonl     {faq_id, question, answer, url, ...} per FAQ pair (optional)
 Output:
-    data/chunks.jsonl   {chunk_id, url, title, text, position, n_chars} per chunk
+    data/chunks.jsonl   {chunk_id, url, title, text, position, n_chars, source}
+
+Crawled pages go through the chunker. FAQ pairs do not: each pair becomes
+exactly one chunk, question and answer together. They average ~300 chars and
+are already self-contained units of meaning — splitting or merging them would
+destroy the one property that makes them worth more than prose. The question
+is kept in the chunk text because a user's query matches the question, not
+the answer.
 
 This is a v1 meant to be measured, not admired. The parameters at the top
 are the whole design; everything else is bookkeeping.
@@ -19,6 +27,7 @@ import re
 import statistics
 
 PAGES_FILE = os.path.join("data", "pages.jsonl")
+FAQS_FILE = os.path.join("data", "faqs.jsonl")
 CHUNKS_FILE = os.path.join("data", "chunks.jsonl")
 
 TARGET = 800      # aim for chunks this big, in characters
@@ -130,7 +139,33 @@ def slug_for(url, seen):
     return slug
 
 
-# --- 4. Run ------------------------------------------------------------------
+# --- 4. FAQ pairs: one chunk each, no chunking -------------------------------
+
+def faq_chunks():
+    """One chunk per Q&A pair. Returns [] if faq_extract.py hasn't been run."""
+    if not os.path.exists(FAQS_FILE):
+        return []
+
+    records = []
+    with open(FAQS_FILE, encoding="utf-8") as f:
+        for position, line in enumerate(f):
+            faq = json.loads(line)
+            text = f"Q: {faq['question']}\nA: {faq['answer']}"
+            records.append({
+                # keyed by the payload's own id, so the id survives the bank
+                # inserting a question in the middle of the list
+                "chunk_id": f"faqs#{faq['faq_id']}",
+                "url": faq["url"],
+                "title": f"FAQ: {faq.get('category', '')}".strip(" :"),
+                "text": text,
+                "position": position,
+                "n_chars": len(text),
+                "source": "faq",
+            })
+    return records
+
+
+# --- 5. Run ------------------------------------------------------------------
 
 def build():
     pages = [json.loads(line) for line in open(PAGES_FILE, encoding="utf-8")]
@@ -149,7 +184,10 @@ def build():
                 "text": text,
                 "position": position,
                 "n_chars": len(text),
+                "source": "page",
             })
+
+    records.extend(faq_chunks())
 
     with open(CHUNKS_FILE, "w", encoding="utf-8") as f:
         for record in records:
@@ -159,28 +197,42 @@ def build():
 
 
 def summarise(pages, records, empty):
+    page_chunks = [r for r in records if r["source"] == "page"]
+    faqs = [r for r in records if r["source"] == "faq"]
+
     per_page = {}
-    for record in records:
+    for record in page_chunks:
         per_page[record["url"]] = per_page.get(record["url"], 0) + 1
     counts = sorted(per_page.values())
-    sizes = sorted(r["n_chars"] for r in records)
+    sizes = sorted(r["n_chars"] for r in page_chunks)
 
     def line(label, values):
         print(f"  {label:16} min {min(values)} / median "
               f"{statistics.median(values):.0f} / max {max(values)}")
 
     print(f"\nwrote {CHUNKS_FILE}")
-    print(f"\n{len(records)} chunks from {len(pages)} pages "
-          f"({sum(sizes):,} chars total)")
+    print(f"\n{len(records)} chunks total "
+          f"({sum(r['n_chars'] for r in records):,} chars)")
+    print(f"  {len(page_chunks):>4} from {len(pages)} crawled pages "
+          f"({sum(sizes):,} chars)")
+    print(f"  {len(faqs):>4} from FAQ pairs, one chunk each "
+          f"({sum(r['n_chars'] for r in faqs):,} chars)")
+
+    print("\ncrawled pages:")
     line("chunks per page", counts)
     line("chunk size", sizes)
+    if faqs:
+        faq_sizes = sorted(r["n_chars"] for r in faqs)
+        print("FAQ pairs (unchunked):")
+        line("chunk size", faq_sizes)
     if empty:
         print(f"  {len(empty)} page(s) produced no chunks: {empty}")
-    over = [r for r in records if r["n_chars"] > TARGET]
-    print(f"  {len(over)} chunk(s) over the {TARGET}-char target "
-          f"(short tails merged backwards)")
+    over = [r for r in page_chunks if r["n_chars"] > TARGET]
+    print(f"\n  {len(over)} page chunk(s) over the {TARGET}-char target "
+          f"(short tails merged backwards). FAQ pairs are exempt: they are "
+          f"kept whole by design.")
 
-    by_size = sorted(records, key=lambda r: r["n_chars"])
+    by_size = sorted(page_chunks, key=lambda r: r["n_chars"])
     for label, group in (("shortest", by_size[:3]), ("longest", by_size[-3:])):
         print(f"\n3 {label}:")
         for r in group:
