@@ -1,4 +1,5 @@
 venv/
 data/*
 !data/eval_set.jsonl
+!data/eval_results.json
 __pycache__/
