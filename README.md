@@ -595,17 +595,29 @@ which is the pending comparison below.
 The headline comparison this project is for — *does a free local model plus
 good retrieval hold up against paid frontier models* — needs an Anthropic
 API key, which this machine does not have (`ANTHROPIC_API_KEY` unset, no
-`.env`, no `ant auth login` profile). It is one config value and roughly five
-cents of tokens:
+`.env`, no `ant auth login` profile). It is left as a gap rather than filled
+with an estimate.
+
+It is two commands when a credential exists, with no code edit, and each run
+writes its own result file named after the model so a comparison cannot
+overwrite itself:
 
 ```bash
-# answer.py line 30
-MODEL = "anthropic:claude-haiku-5-5"   # then: claude-opus-5-5
-python answer.py --eval
+python answer.py --eval --model anthropic:claude-haiku-5-5
+python answer.py --eval --model anthropic:claude-opus-5-5
+# -> data/answer_results_anthropic_claude-haiku-5-5.json, …opus…, and
+#    data/answer_results.json as the most recent run
 ```
 
-Three-way on accuracy, false abstention, latency and cost. Deliberately left
-as a gap rather than filled with an estimate.
+Both must run on the **revised** (v2, set-level) gate prompt, or the model and
+the prompt are confounded again — which is the whole point of the comparison:
+a 7B model with a badly-worded prompt looked like a model failure and was a
+prompt failure. Three-way on accuracy, false abstention, latency and cost.
+
+Rough cost at Haiku 5.5 pricing ($0.10/$0.50 per MTok) and this run's ~1.7k
+median tokens per question: well under a cent for 50 questions. Latency is the
+interesting axis, not price — the local run spends 12s on the gate alone, and
+an API call has no 4.6 GB resident-memory cost at all.
 
 ## A labelling error the Phase 5 run exposed, and corrected
 

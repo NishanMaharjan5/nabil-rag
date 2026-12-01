@@ -399,17 +399,28 @@ def run_eval():
               f"max {max(values):{fmt}}")
     print(f"  {'total run cost':16} ${sum(r['cost_usd'] for r in results):.4f}")
 
-    out = os.path.join("data", "answer_results.json")
-    json.dump({"model": MODEL, "results": results}, open(out, "w"), indent=1)
-    print(f"\nper-question detail written to {out}")
+    # Named after the model so a three-way comparison cannot overwrite its own
+    # earlier runs. answer_results.json is also written, as the latest run.
+    slug = MODEL.replace(":", "_").replace("/", "_")
+    for out in (os.path.join("data", f"answer_results_{slug}.json"),
+                os.path.join("data", "answer_results.json")):
+        json.dump({"model": MODEL, "results": results}, open(out, "w"), indent=1)
+        print(f"\nper-question detail written to {out}")
 
 
 def main():
+    global MODEL
     parser = argparse.ArgumentParser()
     parser.add_argument("question", nargs="?")
     parser.add_argument("--eval", action="store_true",
                         help="run the frozen evaluation set")
+    parser.add_argument("--model", default=None,
+                        help=f"override MODEL for this run (default {MODEL!r}); "
+                             "the committed default is what the README reports")
     args = parser.parse_args()
+
+    if args.model:
+        MODEL = args.model
 
     if args.eval:
         run_eval()
