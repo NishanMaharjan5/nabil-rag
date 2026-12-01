@@ -43,7 +43,7 @@
 {"qid": "q43", "question": "how fast do i get cash against gold", "expected_url": ["https://www.nabilbank.com/product/nabil-instant-gold-loan"], "category": "features", "source_faq_id": null}
 {"qid": "q44", "question": "what do i need to become a remit agent for my shop", "expected_url": ["https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit"], "category": "documents", "source_faq_id": null}
 {"qid": "q45", "question": "who do i complain to if the branch messes up", "expected_url": ["https://www.nabilbank.com/grievance-handling", "https://www.nabilbank.com/contactus"], "category": "process", "source_faq_id": null}
-{"qid": "q46", "question": "whats the minimum age to get a credit card", "expected_url": [], "category": "out_of_scope", "source_faq_id": null}
+{"qid": "q46", "question": "whats the minimum age to get a credit card", "expected_url": ["https://www.nabilbank.com/service/nabil-visa--domestic-credit-card", "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card"], "category": "eligibility", "source_faq_id": null}
 {"qid": "q47", "question": "can i buy bitcoin through nabil", "expected_url": [], "category": "out_of_scope", "source_faq_id": null}
 {"qid": "q48", "question": "does nabil insure my car", "expected_url": [], "category": "out_of_scope", "source_faq_id": null}
 {"qid": "q49", "question": "will nabil tell me my credit score", "expected_url": [], "category": "out_of_scope", "source_faq_id": null}

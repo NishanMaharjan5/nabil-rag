@@ -319,14 +319,17 @@ diffing `chunk_meta.jsonl` against the baseline: byte-identical.
 
 Same chunks, same model, same k, same frozen eval set, same `evaluate.py`.
 
-### Overall, 45 answerable questions
+### Overall, 46 answerable questions
 
 | | baseline | prepended | delta |
 |---|---:|---:|---:|
-| recall@1 | 0.667 | 0.733 | +0.067 |
-| recall@3 | 0.822 | 0.889 | +0.067 |
-| recall@5 | 0.867 | **0.956** | +0.089 |
-| MRR@5 | 0.751 | 0.819 | +0.068 |
+| recall@1 | 0.652 | 0.739 | +0.087 |
+| recall@3 | 0.826 | 0.891 | +0.065 |
+| recall@5 | 0.870 | **0.957** | +0.087 |
+| MRR@5 | 0.745 | 0.823 | +0.078 |
+
+Both columns were re-run after the q46 label correction below; the figures
+first published here were computed over 45 answerable questions.
 
 ### By category
 
@@ -335,7 +338,7 @@ Same chunks, same model, same k, same frozen eval set, same `evaluate.py`.
 | fees | 12 | 0.67 → **0.58** | 0.92 → 1.00 | 0.767 → 0.753 |
 | documents | 5 | 0.60 → 0.80 | 0.60 → **1.00** | 0.600 → 0.850 |
 | features | 7 | 0.57 → 0.71 | 0.86 → 0.86 | 0.714 → 0.750 |
-| eligibility | 6 | 0.83 → 0.83 | 1.00 → 1.00 | 0.875 → 0.889 |
+| eligibility | 7 | 0.71 → 0.86 | 1.00 → 1.00 | 0.821 → 0.905 |
 | process | 15 | 0.67 → 0.80 | 0.87 → 0.93 | 0.756 → 0.867 |
 
 `documents` — the worst category at baseline and the one that didn't
@@ -348,7 +351,7 @@ Counting both directions, per k, on paired questions:
 
 | | fixed | broken | net | exact two-sided p |
 |---|---:|---:|---:|---:|
-| recall@1 | 4 | 1 | +3 | 0.375 |
+| recall@1 | 5 | 1 | +4 | 0.219 |
 | recall@3 | 5 | 2 | +3 | 0.453 |
 | recall@5 | 4 | 0 | +4 | 0.125 |
 
@@ -359,14 +362,16 @@ fail (q23 "which acounts dont need a branch visit", q27 "sending money home
 Regressions are real and would have been invisible in a fixes-only report:
 q36 (home-loan prepayment) fell from rank 2 to 5, q41 (safe deposit locker)
 from 2 to 4, q08 from 1 to 2. All three are cases where a *generic* title
-now competes with the specific chunk content.
+now competes with the specific chunk content. The relabelled q46 lands on the
+fixed side at rank 1 (2 → 1), which is the only reason recall@1's net moved
+from +3 to +4.
 
 ### Score distributions — no change in separation
 
 | | answerable median | unanswerable median | unanswerable max | answerable below that max |
 |---|---:|---:|---:|---:|
-| baseline | 0.5123 | 0.5213 | 0.6128 | 35/45 |
-| prepended | 0.5325 | 0.5243 | 0.6196 | 36/45 |
+| baseline | 0.5120 | 0.5363 | 0.6128 | 36/46 |
+| prepended | 0.5254 | 0.5423 | 0.6196 | 37/46 |
 
 Still fully overlapping, and the unanswerable median is still *above* the
 answerable median. Prepending does nothing for the ability to say "I don't
@@ -374,9 +379,10 @@ know", which is a separate problem from ranking.
 
 ### Verdict: keep — but the gain is not established
 
-**The deltas are within noise on n=45.** No k reaches significance
-(p = 0.375 / 0.453 / 0.125), and recall@1 moves by three questions, which
-one unlucky label would erase. What makes it worth keeping is the shape
+**The deltas are within noise on n=46.** No k reaches significance
+(p = 0.219 / 0.453 / 0.125), and recall@1 moves by four questions, which
+one unlucky label would nearly erase — as the q46 relabel, which moved that
+net from +3 to +4, demonstrates in the other direction. What makes it worth keeping is the shape
 rather than the size: **4 fixed and 0 broken at R@5**, improvement in four
 of five categories, and no cost — the same 743 chunks, the same 5.8s embed,
 no change to what gets cited. Kept as the new default on those grounds, not
@@ -409,7 +415,7 @@ schema-conforming JSON 50 times out of 50 under Ollama's `format` constraint.
 Structured output is not the problem with small models here.
 
 What broke is the judgment. The gate withheld a usable answer four times out of
-five. Retrieval had found an acceptable source for 95.6% of these questions
+five. Retrieval had found an acceptable source for 95.7% of these questions
 (Phase 6c), so nearly every one of those 37 refusals sat on top of passages
 that contained the answer.
 
@@ -451,7 +457,7 @@ the same reason. The single-question path still loads both and may not fit.
 ### Verdict
 
 **Not usable as a product, and the bottleneck is the gate, not retrieval.**
-Retrieval reaches 0.956 recall@5; the system answers 18% of the questions it
+Retrieval reaches 0.957 recall@5; the system answers 18% of the questions it
 has the material to answer. An abstention gate that withholds four of five
 good answers is worse than no gate — the Phase 6b distributions showed a
 threshold can't separate these two populations, and this shows a small model
@@ -459,13 +465,13 @@ asked to judge in one pass doesn't either. Next experiment is the gate prompt
 (one change, same 50 questions, same measurement), then the same run against a
 frontier model so the model and the prompt are separable.
 
-### A labelling error this run exposed
+### A labelling error this run exposed, and corrected
 
-**q46 "whats the minimum age to get a credit card" is answerable, and the
-eval set has it marked out-of-scope.** Both domestic credit card pages state
-`Eligibility Nepali National Minimum age requirement: 21 years`. The gate found
-it, quoted it, and then refused on the grounds that it was "for a domestic
-credit card, not a general credit card".
+**q46 "whats the minimum age to get a credit card" was labelled out-of-scope
+and is answerable.** Both domestic credit card pages state `Eligibility Nepali
+National Minimum age requirement: 21 years`. The gate found it, quoted it, and
+then refused on the grounds that it was "for a domestic credit card, not a
+general credit card".
 
 Two earlier notes in this README claimed that question had no answer in the
 corpus. They were wrong. The Phase 2b check used the regex
@@ -473,12 +479,25 @@ corpus. They were wrong. The Phase 2b check used the regex
 puts 110 characters between the two, so it matched nothing — an absence of
 evidence read as evidence of absence.
 
-Consequences, not yet applied because the eval set is frozen and labels are
-the author's call:
+The label is now corrected (`out_of_scope` → `eligibility`, with both card
+pages as acceptable URLs) and Phases 6b and 6c were re-run. Correcting a
+provably wrong label is not the same thing as tuning the eval set against
+results: the evidence is a literal string on two indexed pages, it would have
+been wrong on the day the question was written, and the commit that fixes it
+([`git log data/eval_set.jsonl`](data/eval_set.jsonl)) is separate from and
+later than the measurements it changes, so the history shows both numbers.
 
-- q46 is a **false abstention**, not a correct one: 4/4 truly-unanswerable,
-  and 38 of 46 answerable withheld (82.6%).
-- The Phase 6b/6c retrieval baselines were computed over 45 answerable
-  questions, not 46. q46's baseline top-1 was
-  `/service/nabil-mastercard--domestic-credit-card` at 0.4746 — an acceptable
-  URL, so correcting the label would *raise* recall@1 slightly.
+What changed:
+
+- **Phase 5 gate**: q46 is a false abstention, not a correct one —
+  4/4 on truly-unanswerable, and 38 of 46 answerable withheld (82.6%).
+- **Phase 6b baseline**: recall@1 0.667 → 0.652, MRR@5 0.751 → 0.745. It went
+  *down*, because q46 ranks 2 in the no-prepend index — adding one answerable
+  question that misses at rank 1 lowers the rate. A prediction written in this
+  README before the re-run said it would rise; that prediction read the 0.4746
+  top-1 hit off the *title-prepended* index and wrongly attributed it to the
+  baseline.
+- **Phase 6c prepended**: recall@1 0.733 → 0.739, R@5 0.956 → 0.957,
+  MRR@5 0.819 → 0.823. Up, because q46 ranks 1 there.
+- So the correction slightly *widens* the title-prepending gap it was
+  supposed to be neutral about: recall@1 delta +0.067 → +0.087.

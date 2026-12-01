@@ -1,10 +1,10 @@
 {
  "overall": {
-  "n": 45,
-  "recall@1": 0.6666666666666666,
-  "recall@3": 0.8222222222222222,
-  "recall@5": 0.8666666666666667,
-  "mrr@5": 0.7507407407407407
+  "n": 46,
+  "recall@1": 0.6521739130434783,
+  "recall@3": 0.8260869565217391,
+  "recall@5": 0.8695652173913043,
+  "mrr@5": 0.7452898550724637
  },
  "by_category": {
   "fees": {
@@ -29,11 +29,11 @@
    "mrr@5": 0.7142857142857143
   },
   "eligibility": {
-   "n": 6,
-   "recall@1": 0.8333333333333334,
-   "recall@3": 0.8333333333333334,
+   "n": 7,
+   "recall@1": 0.7142857142857143,
+   "recall@3": 0.8571428571428571,
    "recall@5": 1.0,
-   "mrr@5": 0.875
+   "mrr@5": 0.8214285714285714
   },
   "process": {
    "n": 15,
@@ -45,21 +45,21 @@
  },
  "distributions": {
   "answerable": {
-   "n": 45,
-   "min": 0.2745511531829834,
-   "median": 0.5122551918029785,
-   "max": 0.8690950870513916
+   "n": 46,
+   "min": 0.27455127239227295,
+   "median": 0.511953204870224,
+   "max": 0.869094967842102
   },
   "unanswerable": {
-   "n": 5,
+   "n": 4,
    "min": 0.365392804145813,
-   "median": 0.521344780921936,
-   "max": 0.6127975583076477
+   "median": 0.5363070368766785,
+   "max": 0.6127974987030029
   }
  },
  "hit_sources": {
   "faq": 32,
-  "page": 7
+  "page": 8
  },
  "questions": [
   {
@@ -71,10 +71,10 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.6479153037071228,
+   "best_score": 0.6479153633117676,
    "retrieved": [
     {
-     "score": 0.6479153037071228,
+     "score": 0.6479153633117676,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#d13c88ce-9805-4339-a661-033a2baa9813",
      "source": "faq"
@@ -92,13 +92,13 @@
      "source": "faq"
     },
     {
-     "score": 0.5757095813751221,
+     "score": 0.5757097005844116,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2b047c8c-0a3e-41ef-b688-7c76a816e7a7",
      "source": "faq"
     },
     {
-     "score": 0.5716301202774048,
+     "score": 0.5716302394866943,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
      "source": "faq"
@@ -114,10 +114,10 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 5,
-   "best_score": 0.4303662180900574,
+   "best_score": 0.4303661584854126,
    "retrieved": [
     {
-     "score": 0.4303662180900574,
+     "score": 0.4303661584854126,
      "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
      "chunk_id": "service-nabil-visa-domestic-prepaid-card#3",
      "source": "page"
@@ -135,13 +135,13 @@
      "source": "page"
     },
     {
-     "score": 0.41146349906921387,
+     "score": 0.41146352887153625,
      "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
      "chunk_id": "service-nabil-visa-domestic-prepaid-card#2",
      "source": "page"
     },
     {
-     "score": 0.38015300035476685,
+     "score": 0.38015294075012207,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#079625fb-dd64-4080-b52d-9614be034780",
      "source": "faq"
@@ -157,34 +157,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.4720587730407715,
+   "best_score": 0.4720589220523834,
    "retrieved": [
     {
-     "score": 0.4720587730407715,
+     "score": 0.4720589220523834,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
      "source": "faq"
     },
     {
-     "score": 0.44499102234840393,
+     "score": 0.44499117136001587,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ed237d7d-dd62-470d-8902-6739001a8d04",
      "source": "faq"
     },
     {
-     "score": 0.44269466400146484,
+     "score": 0.44269487261772156,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
      "source": "faq"
     },
     {
-     "score": 0.41021180152893066,
+     "score": 0.4102119207382202,
      "url": "https://www.nabilbank.com/service/nabil-foneloan",
      "chunk_id": "service-nabil-foneloan#0",
      "source": "page"
     },
     {
-     "score": 0.4022754430770874,
+     "score": 0.40227559208869934,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
      "source": "faq"
@@ -200,22 +200,22 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 2,
-   "best_score": 0.669578492641449,
+   "best_score": 0.6695785522460938,
    "retrieved": [
     {
-     "score": 0.669578492641449,
+     "score": 0.6695785522460938,
      "url": "https://www.nabilbank.com/service/corporatepay",
      "chunk_id": "service-corporatepay#0",
      "source": "page"
     },
     {
-     "score": 0.5949380397796631,
+     "score": 0.5949379205703735,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#091acf9b-d854-4f55-a6a1-17aac6da11c5",
      "source": "faq"
     },
     {
-     "score": 0.5875979065895081,
+     "score": 0.5875978469848633,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#395f65e0-f488-4b22-8f8e-936a0d692bdc",
      "source": "faq"
@@ -227,7 +227,7 @@
      "source": "page"
     },
     {
-     "score": 0.5098656415939331,
+     "score": 0.509865403175354,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
      "source": "faq"
@@ -245,10 +245,10 @@
     "https://www.nabilbank.com/product/nabil-dhukka-bachat-khata"
    ],
    "rank": 1,
-   "best_score": 0.5052540302276611,
+   "best_score": 0.5052542686462402,
    "retrieved": [
     {
-     "score": 0.5052540302276611,
+     "score": 0.5052542686462402,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
      "source": "faq"
@@ -260,13 +260,13 @@
      "source": "faq"
     },
     {
-     "score": 0.4258900284767151,
+     "score": 0.4258899986743927,
      "url": "https://www.nabilbank.com/product/cumulative-fixed-deposit",
      "chunk_id": "product-cumulative-fixed-deposit#0",
      "source": "page"
     },
     {
-     "score": 0.4058941602706909,
+     "score": 0.40589410066604614,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#009c21e7-366a-4b46-879b-d976c48c60e4",
      "source": "faq"
@@ -288,34 +288,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.6160218119621277,
+   "best_score": 0.616021990776062,
    "retrieved": [
     {
-     "score": 0.6160218119621277,
+     "score": 0.616021990776062,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
      "source": "faq"
     },
     {
-     "score": 0.43984436988830566,
+     "score": 0.4398442506790161,
      "url": "https://www.nabilbank.com/product/regular-fixed-deposit",
      "chunk_id": "product-regular-fixed-deposit#0",
      "source": "page"
     },
     {
-     "score": 0.42375582456588745,
+     "score": 0.4237557649612427,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fab95865-158b-47e3-9232-d31ded67da0d",
      "source": "faq"
     },
     {
-     "score": 0.4219948649406433,
+     "score": 0.4219948947429657,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
      "source": "faq"
     },
     {
-     "score": 0.3784182369709015,
+     "score": 0.3784181475639343,
      "url": "https://www.nabilbank.com/product/nabil-nrn-savings-account",
      "chunk_id": "product-nabil-nrn-savings-account#0",
      "source": "page"
@@ -331,10 +331,10 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5122551918029785,
+   "best_score": 0.5122551321983337,
    "retrieved": [
     {
-     "score": 0.5122551918029785,
+     "score": 0.5122551321983337,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#d6eafb47-db19-4125-a0d9-b7bd3f6b6197",
      "source": "faq"
@@ -346,19 +346,19 @@
      "source": "faq"
     },
     {
-     "score": 0.4927792549133301,
+     "score": 0.4927791357040405,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#3c7182f0-4492-4f8d-ae0b-79ad3aa4a612",
      "source": "faq"
     },
     {
-     "score": 0.4892522990703583,
+     "score": 0.4892521798610687,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#9db528d2-7ab5-4cb1-abe8-2df15040547f",
      "source": "faq"
     },
     {
-     "score": 0.4786248803138733,
+     "score": 0.47862493991851807,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#351da980-1578-49d3-85a4-7f48bb7437d6",
      "source": "faq"
@@ -374,34 +374,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5169962644577026,
+   "best_score": 0.5169963836669922,
    "retrieved": [
     {
-     "score": 0.5169962644577026,
+     "score": 0.5169963836669922,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
      "source": "faq"
     },
     {
-     "score": 0.5086621046066284,
+     "score": 0.5086619853973389,
      "url": "https://www.nabilbank.com/product/payments-for-convera",
      "chunk_id": "product-payments-for-convera#2",
      "source": "page"
     },
     {
-     "score": 0.49031686782836914,
+     "score": 0.4903166890144348,
      "url": "https://www.nabilbank.com/content/remittance",
      "chunk_id": "content-remittance#0",
      "source": "page"
     },
     {
-     "score": 0.48346978425979614,
+     "score": 0.4834696352481842,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
      "source": "faq"
     },
     {
-     "score": 0.46852728724479675,
+     "score": 0.468527227640152,
      "url": "https://www.nabilbank.com/service/connect-ips",
      "chunk_id": "service-connect-ips#5",
      "source": "page"
@@ -426,13 +426,13 @@
      "source": "faq"
     },
     {
-     "score": 0.4669454097747803,
+     "score": 0.46694549918174744,
      "url": "https://www.nabilbank.com/service/corporatepay",
      "chunk_id": "service-corporatepay#2",
      "source": "page"
     },
     {
-     "score": 0.45368659496307373,
+     "score": 0.45368653535842896,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2d00234d-5505-49c6-88a2-4ab794144b26",
      "source": "faq"
@@ -444,7 +444,7 @@
      "source": "faq"
     },
     {
-     "score": 0.42970168590545654,
+     "score": 0.4297018349170685,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
      "source": "faq"
@@ -470,25 +470,25 @@
      "source": "page"
     },
     {
-     "score": 0.3735954165458679,
+     "score": 0.3735954463481903,
      "url": "https://www.nabilbank.com/service/terms-and-conditions-for-generative-ai-rfp",
      "chunk_id": "service-terms-and-conditions-for-generative-ai-rfp#0",
      "source": "page"
     },
     {
-     "score": 0.36517226696014404,
+     "score": 0.36517220735549927,
      "url": "https://www.nabilbank.com/product/call-account-business",
      "chunk_id": "product-call-account-business#11",
      "source": "page"
     },
     {
-     "score": 0.35670337080955505,
+     "score": 0.35670340061187744,
      "url": "https://www.nabilbank.com/service/corporatepay",
      "chunk_id": "service-corporatepay#2",
      "source": "page"
     },
     {
-     "score": 0.3514100909233093,
+     "score": 0.35141000151634216,
      "url": "https://www.nabilbank.com/downloads",
      "chunk_id": "downloads#1",
      "source": "page"
@@ -514,25 +514,25 @@
      "source": "faq"
     },
     {
-     "score": 0.45297038555145264,
+     "score": 0.4529704749584198,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#d0ec4752-0f65-4a1f-b133-c0e36cf27e90",
      "source": "faq"
     },
     {
-     "score": 0.368708074092865,
+     "score": 0.36870795488357544,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#6bebf79c-2283-4141-bd8b-b52d26733fcc",
      "source": "faq"
     },
     {
-     "score": 0.35834312438964844,
+     "score": 0.3583431541919708,
      "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
      "chunk_id": "product-nabil-gen-n-account#0",
      "source": "page"
     },
     {
-     "score": 0.342621386051178,
+     "score": 0.3426212668418884,
      "url": "https://www.nabilbank.com/product/housing-loan",
      "chunk_id": "product-housing-loan#9",
      "source": "page"
@@ -548,34 +548,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5246856808662415,
+   "best_score": 0.5246855616569519,
    "retrieved": [
     {
-     "score": 0.5246856808662415,
+     "score": 0.5246855616569519,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#d6eafb47-db19-4125-a0d9-b7bd3f6b6197",
      "source": "faq"
     },
     {
-     "score": 0.5244706273078918,
+     "score": 0.5244704484939575,
      "url": "https://www.nabilbank.com/product/payments-for-convera",
      "chunk_id": "product-payments-for-convera#0",
      "source": "page"
     },
     {
-     "score": 0.5210076570510864,
+     "score": 0.5210075974464417,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
      "source": "faq"
     },
     {
-     "score": 0.49848783016204834,
+     "score": 0.49848780035972595,
      "url": "https://www.nabilbank.com/product/payments-for-convera",
      "chunk_id": "product-payments-for-convera#1",
      "source": "page"
     },
     {
-     "score": 0.49689406156539917,
+     "score": 0.4968939423561096,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78",
      "source": "faq"
@@ -591,22 +591,22 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5397984385490417,
+   "best_score": 0.5397984981536865,
    "retrieved": [
     {
-     "score": 0.5397984385490417,
+     "score": 0.5397984981536865,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fc7ad7ce-966e-4e0a-bb27-1b115f2ef0f2",
      "source": "faq"
     },
     {
-     "score": 0.5327511429786682,
+     "score": 0.532751202583313,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#929ff7ec-8ded-4878-af40-8a0123b86e9a",
      "source": "faq"
     },
     {
-     "score": 0.5061876773834229,
+     "score": 0.5061876177787781,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#43e6bb63-f95b-4a2d-bca5-832509b7ed7c",
      "source": "faq"
@@ -618,7 +618,7 @@
      "source": "page"
     },
     {
-     "score": 0.4967421293258667,
+     "score": 0.49674224853515625,
      "url": "https://www.nabilbank.com/service/nbank",
      "chunk_id": "service-nbank#2",
      "source": "page"
@@ -635,34 +635,34 @@
     "https://www.nabilbank.com/service/nabil-viberbanking"
    ],
    "rank": 1,
-   "best_score": 0.8690950870513916,
+   "best_score": 0.869094967842102,
    "retrieved": [
     {
-     "score": 0.8690950870513916,
+     "score": 0.869094967842102,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#46a37938-927c-42fc-9b83-7c97a3010acb",
      "source": "faq"
     },
     {
-     "score": 0.7898001074790955,
+     "score": 0.7898000478744507,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#fd842749-6db0-4983-b499-cd1246811f1c",
      "source": "faq"
     },
     {
-     "score": 0.7884656190872192,
+     "score": 0.7884654998779297,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#71b55cb8-4258-4974-92e5-83f71c0f282f",
      "source": "faq"
     },
     {
-     "score": 0.7879283428192139,
+     "score": 0.7879284024238586,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
      "source": "faq"
     },
     {
-     "score": 0.7286028861999512,
+     "score": 0.7286028265953064,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ee3dbf7d-261b-470e-a661-6a9f1f8292d3",
      "source": "faq"
@@ -679,34 +679,34 @@
     "https://www.nabilbank.com/service/connect-ips"
    ],
    "rank": 2,
-   "best_score": 0.46092668175697327,
+   "best_score": 0.4609266519546509,
    "retrieved": [
     {
-     "score": 0.46092668175697327,
+     "score": 0.4609266519546509,
      "url": "https://www.nabilbank.com/service/corporate-nbank",
      "chunk_id": "service-corporate-nbank#3",
      "source": "page"
     },
     {
-     "score": 0.42243528366088867,
+     "score": 0.42243510484695435,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
      "source": "faq"
     },
     {
-     "score": 0.4196513891220093,
+     "score": 0.4196513593196869,
      "url": "https://www.nabilbank.com/service/connect-ips",
      "chunk_id": "service-connect-ips#3",
      "source": "page"
     },
     {
-     "score": 0.41811925172805786,
+     "score": 0.4181191325187683,
      "url": "https://www.nabilbank.com/service/connect-ips",
      "chunk_id": "service-connect-ips#2",
      "source": "page"
     },
     {
-     "score": 0.41554662585258484,
+     "score": 0.41554659605026245,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
      "source": "faq"
@@ -723,22 +723,22 @@
     "https://www.nabilbank.com/service/connect-ips"
    ],
    "rank": 1,
-   "best_score": 0.4018515348434448,
+   "best_score": 0.4018514156341553,
    "retrieved": [
     {
-     "score": 0.4018515348434448,
+     "score": 0.4018514156341553,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ed318a45-8851-4dae-bdb2-d39e21464fc4",
      "source": "faq"
     },
     {
-     "score": 0.3269404470920563,
+     "score": 0.3269403278827667,
      "url": "https://www.nabilbank.com/service/connect-ips",
      "chunk_id": "service-connect-ips#6",
      "source": "page"
     },
     {
-     "score": 0.3222866952419281,
+     "score": 0.3222866654396057,
      "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
      "chunk_id": "product-nabilnet-internet-banking#13",
      "source": "page"
@@ -750,7 +750,7 @@
      "source": "faq"
     },
     {
-     "score": 0.2777993679046631,
+     "score": 0.2777993381023407,
      "url": "https://www.nabilbank.com/service/connect-ips",
      "chunk_id": "service-connect-ips#3",
      "source": "page"
@@ -766,34 +766,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5621776580810547,
+   "best_score": 0.562177836894989,
    "retrieved": [
     {
-     "score": 0.5621776580810547,
+     "score": 0.562177836894989,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#18dff22c-83de-4e53-85f7-d5901975c69d",
      "source": "faq"
     },
     {
-     "score": 0.4248761832714081,
+     "score": 0.42487621307373047,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
      "source": "faq"
     },
     {
-     "score": 0.39460599422454834,
+     "score": 0.39460617303848267,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ed237d7d-dd62-470d-8902-6739001a8d04",
      "source": "faq"
     },
     {
-     "score": 0.37295001745224,
+     "score": 0.3729500472545624,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
      "source": "faq"
     },
     {
-     "score": 0.37190115451812744,
+     "score": 0.371901273727417,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
      "source": "faq"
@@ -809,34 +809,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.5433212518692017,
+   "best_score": 0.5433211326599121,
    "retrieved": [
     {
-     "score": 0.5433212518692017,
+     "score": 0.5433211326599121,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
      "source": "faq"
     },
     {
-     "score": 0.4949256479740143,
+     "score": 0.49492567777633667,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
      "source": "faq"
     },
     {
-     "score": 0.46067726612091064,
+     "score": 0.46067723631858826,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
      "source": "faq"
     },
     {
-     "score": 0.46039772033691406,
+     "score": 0.4603978097438812,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#dbcecb32-f4e8-4134-9054-8f84e5bbdb59",
      "source": "faq"
     },
     {
-     "score": 0.4233502149581909,
+     "score": 0.4233502447605133,
      "url": "https://www.nabilbank.com/product/current-account-individual",
      "chunk_id": "product-current-account-individual#3",
      "source": "page"
@@ -853,34 +853,34 @@
     "https://www.nabilbank.com/service/nabil-foneloan"
    ],
    "rank": 1,
-   "best_score": 0.4872104525566101,
+   "best_score": 0.48721057176589966,
    "retrieved": [
     {
-     "score": 0.4872104525566101,
+     "score": 0.48721057176589966,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
      "source": "faq"
     },
     {
-     "score": 0.44812047481536865,
+     "score": 0.44812050461769104,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
      "source": "faq"
     },
     {
-     "score": 0.4422084093093872,
+     "score": 0.442208468914032,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
      "source": "faq"
     },
     {
-     "score": 0.4258529841899872,
+     "score": 0.42585301399230957,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
      "source": "faq"
     },
     {
-     "score": 0.40717649459838867,
+     "score": 0.40717631578445435,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
      "source": "faq"
@@ -896,10 +896,10 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.552578330039978,
+   "best_score": 0.5525782108306885,
    "retrieved": [
     {
-     "score": 0.552578330039978,
+     "score": 0.5525782108306885,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
      "source": "faq"
@@ -911,19 +911,19 @@
      "source": "faq"
     },
     {
-     "score": 0.5273048877716064,
+     "score": 0.5273049473762512,
      "url": "https://www.nabilbank.com/product/education-loan",
      "chunk_id": "product-education-loan#4",
      "source": "page"
     },
     {
-     "score": 0.5134376287460327,
+     "score": 0.5134375095367432,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#862d3d73-00f1-4e5d-bebb-8b256b6788d2",
      "source": "faq"
     },
     {
-     "score": 0.5045630931854248,
+     "score": 0.5045631527900696,
      "url": "https://www.nabilbank.com/product/education-loan",
      "chunk_id": "product-education-loan#3",
      "source": "page"
@@ -939,34 +939,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 3,
-   "best_score": 0.2745511531829834,
+   "best_score": 0.27455127239227295,
    "retrieved": [
     {
-     "score": 0.2745511531829834,
+     "score": 0.27455127239227295,
      "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
      "chunk_id": "product-nabilnet-internet-banking#4",
      "source": "page"
     },
     {
-     "score": 0.2639422118663788,
+     "score": 0.2639421820640564,
      "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
      "chunk_id": "product-nabilnet-internet-banking#3",
      "source": "page"
     },
     {
-     "score": 0.2226443886756897,
+     "score": 0.22264446318149567,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
      "source": "faq"
     },
     {
-     "score": 0.22030529379844666,
+     "score": 0.2203054279088974,
      "url": "https://www.nabilbank.com/product/AppleBNPL",
      "chunk_id": "product-applebnpl#3",
      "source": "page"
     },
     {
-     "score": 0.21583187580108643,
+     "score": 0.21583203971385956,
      "url": "https://www.nabilbank.com/service/terms-and-conditions-for-generative-ai-rfp",
      "chunk_id": "service-terms-and-conditions-for-generative-ai-rfp#1",
      "source": "page"
@@ -991,7 +991,7 @@
      "source": "faq"
     },
     {
-     "score": 0.543809175491333,
+     "score": 0.5438091158866882,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#8a23eca9-09d3-4b05-bf38-ed1d39f554d8",
      "source": "faq"
@@ -1003,13 +1003,13 @@
      "source": "faq"
     },
     {
-     "score": 0.505885124206543,
+     "score": 0.5058850049972534,
      "url": "https://www.nabilbank.com/service/nepal-now",
      "chunk_id": "service-nepal-now#1",
      "source": "page"
     },
     {
-     "score": 0.4743656814098358,
+     "score": 0.4743656516075134,
      "url": "https://www.nabilbank.com/product/nabil-fd-card",
      "chunk_id": "product-nabil-fd-card#0",
      "source": "page"
@@ -1025,28 +1025,28 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": null,
-   "best_score": 0.508411169052124,
+   "best_score": 0.5084111094474792,
    "retrieved": [
     {
-     "score": 0.508411169052124,
+     "score": 0.5084111094474792,
      "url": "https://www.nabilbank.com/product/any-branch-banking-services",
      "chunk_id": "product-any-branch-banking-services#0",
      "source": "page"
     },
     {
-     "score": 0.440515398979187,
+     "score": 0.4405154287815094,
      "url": "https://www.nabilbank.com/service/branchless-banking",
      "chunk_id": "service-branchless-banking#0",
      "source": "page"
     },
     {
-     "score": 0.3651767373085022,
+     "score": 0.3651769757270813,
      "url": "https://www.nabilbank.com/nabilbank/products/fund-management-services",
      "chunk_id": "nabilbank-products-fund-management-services#0",
      "source": "page"
     },
     {
-     "score": 0.3616634011268616,
+     "score": 0.36166343092918396,
      "url": "https://www.nabilbank.com/content/priority-banking",
      "chunk_id": "content-priority-banking#2",
      "source": "page"
@@ -1068,34 +1068,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 2,
-   "best_score": 0.4809485673904419,
+   "best_score": 0.48094862699508667,
    "retrieved": [
     {
-     "score": 0.4809485673904419,
+     "score": 0.48094862699508667,
      "url": "https://www.nabilbank.com/service/corporatepay",
      "chunk_id": "service-corporatepay#2",
      "source": "page"
     },
     {
-     "score": 0.47899892926216125,
+     "score": 0.47899889945983887,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#3d35f6a2-ce3f-440d-91e3-1215bfce1cc9",
      "source": "faq"
     },
     {
-     "score": 0.47626811265945435,
+     "score": 0.4762681722640991,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
      "source": "faq"
     },
     {
-     "score": 0.459787517786026,
+     "score": 0.4597877264022827,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
      "source": "faq"
     },
     {
-     "score": 0.4452676475048065,
+     "score": 0.4452677369117737,
      "url": "https://www.nabilbank.com/product/call-account-business",
      "chunk_id": "product-call-account-business#26",
      "source": "page"
@@ -1111,34 +1111,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 4,
-   "best_score": 0.6935191750526428,
+   "best_score": 0.693519115447998,
    "retrieved": [
     {
-     "score": 0.6935191750526428,
+     "score": 0.693519115447998,
      "url": "https://www.nabilbank.com/content/investment-banking",
      "chunk_id": "content-investment-banking#1",
      "source": "page"
     },
     {
-     "score": 0.6902050375938416,
+     "score": 0.6902049779891968,
      "url": "https://www.nabilbank.com/product/nabil-gold-savings-account",
      "chunk_id": "product-nabil-gold-savings-account#1",
      "source": "page"
     },
     {
-     "score": 0.6788673400878906,
+     "score": 0.6788672208786011,
      "url": "https://www.nabilbank.com/product/nabil-sahuliyat-khata",
      "chunk_id": "product-nabil-sahuliyat-khata#0",
      "source": "page"
     },
     {
-     "score": 0.6780457496643066,
+     "score": 0.6780458092689514,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b7001d0a-ea9b-4223-8cdb-f4386c8d3c3e",
      "source": "faq"
     },
     {
-     "score": 0.6763972043991089,
+     "score": 0.6763969659805298,
      "url": "https://www.nabilbank.com/content/introduction",
      "chunk_id": "content-introduction#1",
      "source": "page"
@@ -1157,34 +1157,34 @@
     "https://www.nabilbank.com/product/nabil-usd-special-savings-account"
    ],
    "rank": 1,
-   "best_score": 0.6366814374923706,
+   "best_score": 0.6366815567016602,
    "retrieved": [
     {
-     "score": 0.6366814374923706,
+     "score": 0.6366815567016602,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b7001d0a-ea9b-4223-8cdb-f4386c8d3c3e",
      "source": "faq"
     },
     {
-     "score": 0.6234003901481628,
+     "score": 0.6234002709388733,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#e746b7bf-84aa-4da1-9a41-a8393da983da",
      "source": "faq"
     },
     {
-     "score": 0.5425156354904175,
+     "score": 0.5425158739089966,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#f01ffc08-ebe7-4f24-ba18-09dbb7eb2287",
      "source": "faq"
     },
     {
-     "score": 0.5330432057380676,
+     "score": 0.5330432653427124,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#03f805b5-8810-41aa-92be-7c995b6f9e7e",
      "source": "faq"
     },
     {
-     "score": 0.5274640321731567,
+     "score": 0.5274641513824463,
      "url": "https://www.nabilbank.com/product/nabil-usd-elite-savings-account",
      "chunk_id": "product-nabil-usd-elite-savings-account#1",
      "source": "page"
@@ -1201,10 +1201,10 @@
     "https://www.nabilbank.com/product/international-remittance"
    ],
    "rank": null,
-   "best_score": 0.6564990282058716,
+   "best_score": 0.656498908996582,
    "retrieved": [
     {
-     "score": 0.6564990282058716,
+     "score": 0.656498908996582,
      "url": "https://www.nabilbank.com/product/domestic-remittance",
      "chunk_id": "product-domestic-remittance#2",
      "source": "page"
@@ -1222,13 +1222,13 @@
      "source": "page"
     },
     {
-     "score": 0.586674690246582,
+     "score": 0.5866745710372925,
      "url": "https://www.nabilbank.com/product/domestic-remittance",
      "chunk_id": "product-domestic-remittance#1",
      "source": "page"
     },
     {
-     "score": 0.5724901556968689,
+     "score": 0.572490394115448,
      "url": "https://www.nabilbank.com/product/domestic-remittance",
      "chunk_id": "product-domestic-remittance#0",
      "source": "page"
@@ -1244,34 +1244,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.43785199522972107,
+   "best_score": 0.4378516674041748,
    "retrieved": [
     {
-     "score": 0.43785199522972107,
+     "score": 0.4378516674041748,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#48be023d-d734-43d0-92f0-4a25ee8e48ff",
      "source": "faq"
     },
     {
-     "score": 0.42536768317222595,
+     "score": 0.4253675043582916,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#91ce420b-d68a-4705-8b4a-4aa4261b7238",
      "source": "faq"
     },
     {
-     "score": 0.42167985439300537,
+     "score": 0.4216797351837158,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b98dfcf8-5dd8-4c31-ae1f-5b2365eb8eba",
      "source": "faq"
     },
     {
-     "score": 0.3952208161354065,
+     "score": 0.3952207565307617,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
      "source": "faq"
     },
     {
-     "score": 0.37467485666275024,
+     "score": 0.3746747672557831,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
      "source": "faq"
@@ -1302,7 +1302,7 @@
      "source": "faq"
     },
     {
-     "score": 0.544424831867218,
+     "score": 0.5444249510765076,
      "url": "https://www.nabilbank.com/content/privacy-statement",
      "chunk_id": "content-privacy-statement#0",
      "source": "page"
@@ -1314,7 +1314,7 @@
      "source": "page"
     },
     {
-     "score": 0.5291630625724792,
+     "score": 0.5291631817817688,
      "url": "https://www.nabilbank.com/content/privacy-policy",
      "chunk_id": "content-privacy-policy#16",
      "source": "page"
@@ -1330,28 +1330,28 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.6248326301574707,
+   "best_score": 0.6248326897621155,
    "retrieved": [
     {
-     "score": 0.6248326301574707,
+     "score": 0.6248326897621155,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
      "source": "faq"
     },
     {
-     "score": 0.5891573429107666,
+     "score": 0.5891571640968323,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#a97c742b-c332-4c6c-a2d8-4524f2f53118",
      "source": "faq"
     },
     {
-     "score": 0.5810478329658508,
+     "score": 0.581047773361206,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ac31d3ee-a00d-4669-bca4-4860fbd3aa16",
      "source": "faq"
     },
     {
-     "score": 0.5715039968490601,
+     "score": 0.5715039372444153,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#975aaf39-927f-4f70-a3cf-7c2b7861109f",
      "source": "faq"
@@ -1374,22 +1374,22 @@
     "https://www.nabilbank.com/product/insurance-benefits-of-nabil-dhukka-bachat-khata"
    ],
    "rank": 1,
-   "best_score": 0.45255419611930847,
+   "best_score": 0.45255422592163086,
    "retrieved": [
     {
-     "score": 0.45255419611930847,
+     "score": 0.45255422592163086,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#642e62ad-e550-4dd0-8ac0-e2a4f91b122e",
      "source": "faq"
     },
     {
-     "score": 0.4244428277015686,
+     "score": 0.4244427978992462,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#8b9247d7-1bc4-4545-83f4-1cb740e17345",
      "source": "faq"
     },
     {
-     "score": 0.4179103374481201,
+     "score": 0.41791021823883057,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
      "source": "faq"
@@ -1401,7 +1401,7 @@
      "source": "faq"
     },
     {
-     "score": 0.3973473012447357,
+     "score": 0.3973471522331238,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b2ac829c-a1a7-419b-95ae-69ed36c66df5",
      "source": "faq"
@@ -1417,16 +1417,16 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.4627079367637634,
+   "best_score": 0.46270790696144104,
    "retrieved": [
     {
-     "score": 0.4627079367637634,
+     "score": 0.46270790696144104,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#6b04fe1b-506e-4674-aacb-ee510bd6b698",
      "source": "faq"
     },
     {
-     "score": 0.4012784957885742,
+     "score": 0.40127843618392944,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b866c12a-1f86-4a49-9395-65e545607024",
      "source": "faq"
@@ -1444,7 +1444,7 @@
      "source": "page"
     },
     {
-     "score": 0.2947457730770111,
+     "score": 0.2947458028793335,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#009c21e7-366a-4b46-879b-d976c48c60e4",
      "source": "faq"
@@ -1460,16 +1460,16 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.4618125259876251,
+   "best_score": 0.46181249618530273,
    "retrieved": [
     {
-     "score": 0.4618125259876251,
+     "score": 0.46181249618530273,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2ea128fc-ad75-452b-bc71-42c99aeb2ddd",
      "source": "faq"
     },
     {
-     "score": 0.4320276975631714,
+     "score": 0.43202757835388184,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#8d3013b3-7ca3-46a1-be6e-e4ef7b47efd1",
      "source": "faq"
@@ -1487,7 +1487,7 @@
      "source": "faq"
     },
     {
-     "score": 0.33941739797592163,
+     "score": 0.3394174873828888,
      "url": "https://www.nabilbank.com/product/low-cost-housing",
      "chunk_id": "product-low-cost-housing#1",
      "source": "page"
@@ -1518,19 +1518,19 @@
      "source": "faq"
     },
     {
-     "score": 0.6733486652374268,
+     "score": 0.673348605632782,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
      "source": "faq"
     },
     {
-     "score": 0.6710650324821472,
+     "score": 0.6710649132728577,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#c852a3b7-9acf-4b92-9451-21bea2d0063a",
      "source": "faq"
     },
     {
-     "score": 0.6676790714263916,
+     "score": 0.6676790118217468,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#2b047c8c-0a3e-41ef-b688-7c76a816e7a7",
      "source": "faq"
@@ -1546,34 +1546,34 @@
     "https://www.nabilbank.com/faqs"
    ],
    "rank": 1,
-   "best_score": 0.49430572986602783,
+   "best_score": 0.494305819272995,
    "retrieved": [
     {
-     "score": 0.49430572986602783,
+     "score": 0.494305819272995,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#3edb0f83-2515-4905-ace7-a1ed61f21671",
      "source": "faq"
     },
     {
-     "score": 0.4859328269958496,
+     "score": 0.48593270778656006,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
      "source": "faq"
     },
     {
-     "score": 0.4612922668457031,
+     "score": 0.4612923860549927,
      "url": "https://www.nabilbank.com/service/pos",
      "chunk_id": "service-pos#2",
      "source": "page"
     },
     {
-     "score": 0.4596976339817047,
+     "score": 0.45969778299331665,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#44a8e96d-a0f6-4b58-8ee6-8d1d6460ddea",
      "source": "faq"
     },
     {
-     "score": 0.4194929003715515,
+     "score": 0.4194929897785187,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#ab9e821f-d528-4baf-a63d-d78f77929cf6",
      "source": "faq"
@@ -1591,34 +1591,34 @@
     "https://www.nabilbank.com/product/nabil-smart-nari-ghar-karja"
    ],
    "rank": 2,
-   "best_score": 0.5569357872009277,
+   "best_score": 0.5569356679916382,
    "retrieved": [
     {
-     "score": 0.5569357872009277,
+     "score": 0.5569356679916382,
      "url": "https://www.nabilbank.com/product/education-loan",
      "chunk_id": "product-education-loan#4",
      "source": "page"
     },
     {
-     "score": 0.5023411512374878,
+     "score": 0.5023410320281982,
      "url": "https://www.nabilbank.com/product/housing-loan",
      "chunk_id": "product-housing-loan#4",
      "source": "page"
     },
     {
-     "score": 0.49089160561561584,
+     "score": 0.49089157581329346,
      "url": "https://www.nabilbank.com/product/auto-loan",
      "chunk_id": "product-auto-loan#4",
      "source": "page"
     },
     {
-     "score": 0.49058085680007935,
+     "score": 0.4905807375907898,
      "url": "https://www.nabilbank.com/product/nabil-dhukka-ghar-karja",
      "chunk_id": "product-nabil-dhukka-ghar-karja#4",
      "source": "page"
     },
     {
-     "score": 0.48012349009513855,
+     "score": 0.48012325167655945,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#862d3d73-00f1-4e5d-bebb-8b256b6788d2",
      "source": "faq"
@@ -1634,34 +1634,34 @@
     "https://www.nabilbank.com/product/auto-loan"
    ],
    "rank": 1,
-   "best_score": 0.5697494745254517,
+   "best_score": 0.5697494149208069,
    "retrieved": [
     {
-     "score": 0.5697494745254517,
+     "score": 0.5697494149208069,
      "url": "https://www.nabilbank.com/product/auto-loan",
      "chunk_id": "product-auto-loan#3",
      "source": "page"
     },
     {
-     "score": 0.5540387034416199,
+     "score": 0.5540388822555542,
      "url": "https://www.nabilbank.com/product/nabil-dhukka-ghar-karja",
      "chunk_id": "product-nabil-dhukka-ghar-karja#4",
      "source": "page"
     },
     {
-     "score": 0.5425457954406738,
+     "score": 0.5425459146499634,
      "url": "https://www.nabilbank.com/product/auto-loan",
      "chunk_id": "product-auto-loan#1",
      "source": "page"
     },
     {
-     "score": 0.509276270866394,
+     "score": 0.5092763900756836,
      "url": "https://www.nabilbank.com/product/housing-loan",
      "chunk_id": "product-housing-loan#4",
      "source": "page"
     },
     {
-     "score": 0.47101134061813354,
+     "score": 0.4710114896297455,
      "url": "https://www.nabilbank.com/product/education-loan",
      "chunk_id": "product-education-loan#4",
      "source": "page"
@@ -1678,34 +1678,34 @@
     "https://www.nabilbank.com/product/nabil-general-savings"
    ],
    "rank": null,
-   "best_score": 0.5438767671585083,
+   "best_score": 0.5438766479492188,
    "retrieved": [
     {
-     "score": 0.5438767671585083,
+     "score": 0.5438766479492188,
      "url": "https://www.nabilbank.com/product/nabil-nrn-savings-account",
      "chunk_id": "product-nabil-nrn-savings-account#0",
      "source": "page"
     },
     {
-     "score": 0.5094042420387268,
+     "score": 0.5094039440155029,
      "url": "https://www.nabilbank.com/product/nabil-gold-savings-account",
      "chunk_id": "product-nabil-gold-savings-account#0",
      "source": "page"
     },
     {
-     "score": 0.5080926418304443,
+     "score": 0.5080924034118652,
      "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
      "chunk_id": "nabilbank-products-individual-deposits#0",
      "source": "page"
     },
     {
-     "score": 0.5015134811401367,
+     "score": 0.5015133619308472,
      "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
      "chunk_id": "nabilbank-products-individual-deposits#7",
      "source": "page"
     },
     {
-     "score": 0.49742305278778076,
+     "score": 0.49742281436920166,
      "url": "https://www.nabilbank.com/product/regular-fixed-deposit",
      "chunk_id": "product-regular-fixed-deposit#0",
      "source": "page"
@@ -1721,10 +1721,10 @@
     "https://www.nabilbank.com/currency"
    ],
    "rank": 1,
-   "best_score": 0.6434459686279297,
+   "best_score": 0.6434458494186401,
    "retrieved": [
     {
-     "score": 0.6434459686279297,
+     "score": 0.6434458494186401,
      "url": "https://www.nabilbank.com/currency",
      "chunk_id": "currency#0",
      "source": "page"
@@ -1736,13 +1736,13 @@
      "source": "page"
     },
     {
-     "score": 0.5678396224975586,
+     "score": 0.5678397417068481,
      "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
      "chunk_id": "product-nabil-gen-n-account#1",
      "source": "page"
     },
     {
-     "score": 0.5566692352294922,
+     "score": 0.5566693544387817,
      "url": "https://www.nabilbank.com/service/nabil-icard",
      "chunk_id": "service-nabil-icard#0",
      "source": "page"
@@ -1773,13 +1773,13 @@
      "source": "page"
     },
     {
-     "score": 0.3958979845046997,
+     "score": 0.39589792490005493,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
      "source": "faq"
     },
     {
-     "score": 0.34707534313201904,
+     "score": 0.3470754027366638,
      "url": "https://www.nabilbank.com/content/business-hours",
      "chunk_id": "content-business-hours#1",
      "source": "page"
@@ -1791,7 +1791,7 @@
      "source": "page"
     },
     {
-     "score": 0.2503401041030884,
+     "score": 0.250340074300766,
      "url": "https://www.nabilbank.com/product/call-account-business",
      "chunk_id": "product-call-account-business#12",
      "source": "page"
@@ -1807,34 +1807,34 @@
     "https://www.nabilbank.com/product/safe-deposit-locker"
    ],
    "rank": 2,
-   "best_score": 0.43895626068115234,
+   "best_score": 0.43895602226257324,
    "retrieved": [
     {
-     "score": 0.43895626068115234,
+     "score": 0.43895602226257324,
      "url": "https://www.nabilbank.com/individual",
      "chunk_id": "individual#2",
      "source": "page"
     },
     {
-     "score": 0.3926895260810852,
+     "score": 0.39268967509269714,
      "url": "https://www.nabilbank.com/product/safe-deposit-locker",
      "chunk_id": "product-safe-deposit-locker#0",
      "source": "page"
     },
     {
-     "score": 0.3874785602092743,
+     "score": 0.3874782919883728,
      "url": "https://www.nabilbank.com/individual",
      "chunk_id": "individual#1",
      "source": "page"
     },
     {
-     "score": 0.3759406805038452,
+     "score": 0.3759404420852661,
      "url": "https://www.nabilbank.com/nabilbank/products/individual-loans",
      "chunk_id": "nabilbank-products-individual-loans#2",
      "source": "page"
     },
     {
-     "score": 0.36259859800338745,
+     "score": 0.3625984787940979,
      "url": "https://www.nabilbank.com/calculator",
      "chunk_id": "calculator#1",
      "source": "page"
@@ -1850,10 +1850,10 @@
     "https://www.nabilbank.com/service/green-pin"
    ],
    "rank": 1,
-   "best_score": 0.6025665402412415,
+   "best_score": 0.6025664210319519,
    "retrieved": [
     {
-     "score": 0.6025665402412415,
+     "score": 0.6025664210319519,
      "url": "https://www.nabilbank.com/service/green-pin",
      "chunk_id": "service-green-pin#1",
      "source": "page"
@@ -1871,7 +1871,7 @@
      "source": "page"
     },
     {
-     "score": 0.44757628440856934,
+     "score": 0.4475763440132141,
      "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
      "chunk_id": "service-nabil-visa-domestic-credit-card#1",
      "source": "page"
@@ -1893,34 +1893,34 @@
     "https://www.nabilbank.com/product/nabil-instant-gold-loan"
    ],
    "rank": 2,
-   "best_score": 0.48045414686203003,
+   "best_score": 0.4804539978504181,
    "retrieved": [
     {
-     "score": 0.48045414686203003,
+     "score": 0.4804539978504181,
      "url": "https://www.nabilbank.com/calculator",
      "chunk_id": "calculator#2",
      "source": "page"
     },
     {
-     "score": 0.4653435945510864,
+     "score": 0.46534356474876404,
      "url": "https://www.nabilbank.com/product/nabil-instant-gold-loan",
      "chunk_id": "product-nabil-instant-gold-loan#0",
      "source": "page"
     },
     {
-     "score": 0.45634642243385315,
+     "score": 0.4563462734222412,
      "url": "https://www.nabilbank.com/nabilbank/products/individual-loans",
      "chunk_id": "nabilbank-products-individual-loans#3",
      "source": "page"
     },
     {
-     "score": 0.4484022855758667,
+     "score": 0.4484021067619324,
      "url": "https://www.nabilbank.com/interest-rate",
      "chunk_id": "interest-rate#1",
      "source": "page"
     },
     {
-     "score": 0.43307971954345703,
+     "score": 0.43307963013648987,
      "url": "https://www.nabilbank.com/individual",
      "chunk_id": "individual#2",
      "source": "page"
@@ -1936,34 +1936,34 @@
     "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit"
    ],
    "rank": null,
-   "best_score": 0.45352301001548767,
+   "best_score": 0.4535228908061981,
    "retrieved": [
     {
-     "score": 0.45352301001548767,
+     "score": 0.4535228908061981,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#c852a3b7-9acf-4b92-9451-21bea2d0063a",
      "source": "faq"
     },
     {
-     "score": 0.4523179531097412,
+     "score": 0.452318012714386,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0339af9d-a98c-4fdb-92f7-63719facb52e",
      "source": "faq"
     },
     {
-     "score": 0.44997575879096985,
+     "score": 0.4499756991863251,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#de2b708c-24b6-44ca-86af-1e7f9b55fe7a",
      "source": "faq"
     },
     {
-     "score": 0.44107383489608765,
+     "score": 0.4410738945007324,
      "url": "https://www.nabilbank.com/product/nabil-remit",
      "chunk_id": "product-nabil-remit#7",
      "source": "page"
     },
     {
-     "score": 0.4263090491294861,
+     "score": 0.42630916833877563,
      "url": "https://www.nabilbank.com/product/nabil-remit",
      "chunk_id": "product-nabil-remit#6",
      "source": "page"
@@ -1980,34 +1980,34 @@
     "https://www.nabilbank.com/grievance-handling"
    ],
    "rank": null,
-   "best_score": 0.3310253918170929,
+   "best_score": 0.3310254216194153,
    "retrieved": [
     {
-     "score": 0.3310253918170929,
+     "score": 0.3310254216194153,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
      "source": "faq"
     },
     {
-     "score": 0.29177647829055786,
+     "score": 0.2917763888835907,
      "url": "https://www.nabilbank.com/service/pos",
      "chunk_id": "service-pos#2",
      "source": "page"
     },
     {
-     "score": 0.26988184452056885,
+     "score": 0.2698817253112793,
      "url": "https://www.nabilbank.com/product/any-branch-banking-services",
      "chunk_id": "product-any-branch-banking-services#0",
      "source": "page"
     },
     {
-     "score": 0.26469582319259644,
+     "score": 0.26469576358795166,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#0a692d4a-93fc-42ed-8e82-44fcc38e13b8",
      "source": "faq"
     },
     {
-     "score": 0.26326727867126465,
+     "score": 0.2632670998573303,
      "url": "https://www.nabilbank.com/content/business-hours",
      "chunk_id": "content-business-hours#0",
      "source": "page"
@@ -2017,38 +2017,41 @@
   {
    "qid": "q46",
    "question": "whats the minimum age to get a credit card",
-   "category": "out_of_scope",
-   "answerable": false,
-   "acceptable": [],
-   "rank": null,
-   "best_score": 0.41346877813339233,
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
+    "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card"
+   ],
+   "rank": 2,
+   "best_score": 0.4134685695171356,
    "retrieved": [
     {
-     "score": 0.41346877813339233,
+     "score": 0.4134685695171356,
      "url": "https://www.nabilbank.com/product/mortgage-loan",
      "chunk_id": "product-mortgage-loan#4",
      "source": "page"
     },
     {
-     "score": 0.4069974422454834,
+     "score": 0.4069972634315491,
      "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
      "chunk_id": "service-nabil-visa-domestic-credit-card#1",
      "source": "page"
     },
     {
-     "score": 0.3995879888534546,
+     "score": 0.39958786964416504,
      "url": "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
      "chunk_id": "service-nabil-mastercard-domestic-credit-card#1",
      "source": "page"
     },
     {
-     "score": 0.389362096786499,
+     "score": 0.38936206698417664,
      "url": "https://www.nabilbank.com/product/nabil-gen-alpha",
      "chunk_id": "product-nabil-gen-alpha#1",
      "source": "page"
     },
     {
-     "score": 0.37015989422798157,
+     "score": 0.370159775018692,
      "url": "https://www.nabilbank.com/product/auto-loan",
      "chunk_id": "product-auto-loan#5",
      "source": "page"
@@ -2062,16 +2065,16 @@
    "answerable": false,
    "acceptable": [],
    "rank": null,
-   "best_score": 0.6127975583076477,
+   "best_score": 0.6127974987030029,
    "retrieved": [
     {
-     "score": 0.6127975583076477,
+     "score": 0.6127974987030029,
      "url": "https://www.nabilbank.com/product/domestic-remittance",
      "chunk_id": "product-domestic-remittance#3",
      "source": "page"
     },
     {
-     "score": 0.5830361843109131,
+     "score": 0.5830361247062683,
      "url": "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
      "chunk_id": "service-nabil-visa-international-prepaid-card#5",
      "source": "page"
@@ -2103,34 +2106,34 @@
    "answerable": false,
    "acceptable": [],
    "rank": null,
-   "best_score": 0.5512694716453552,
+   "best_score": 0.5512694120407104,
    "retrieved": [
     {
-     "score": 0.5512694716453552,
+     "score": 0.5512694120407104,
      "url": "https://www.nabilbank.com/product/auto-loan",
      "chunk_id": "product-auto-loan#0",
      "source": "page"
     },
     {
-     "score": 0.5399539470672607,
+     "score": 0.5399538278579712,
      "url": "https://www.nabilbank.com/product/insurance-services",
      "chunk_id": "product-insurance-services#0",
      "source": "page"
     },
     {
-     "score": 0.5233016014099121,
+     "score": 0.5233014822006226,
      "url": "https://www.nabilbank.com/product/insurance-services",
      "chunk_id": "product-insurance-services#1",
      "source": "page"
     },
     {
-     "score": 0.5218903422355652,
+     "score": 0.5218901038169861,
      "url": "https://www.nabilbank.com/service/nabil-installment",
      "chunk_id": "service-nabil-installment#0",
      "source": "page"
     },
     {
-     "score": 0.5144691467285156,
+     "score": 0.5144692659378052,
      "url": "https://www.nabilbank.com/product/nabil-gold-payroll-savings",
      "chunk_id": "product-nabil-gold-payroll-savings#1",
      "source": "page"
@@ -2144,34 +2147,34 @@
    "answerable": false,
    "acceptable": [],
    "rank": null,
-   "best_score": 0.521344780921936,
+   "best_score": 0.5213446617126465,
    "retrieved": [
     {
-     "score": 0.521344780921936,
+     "score": 0.5213446617126465,
      "url": "https://www.nabilbank.com/product/nabil-gold-payroll-savings",
      "chunk_id": "product-nabil-gold-payroll-savings#1",
      "source": "page"
     },
     {
-     "score": 0.5072661638259888,
+     "score": 0.507266104221344,
      "url": "https://www.nabilbank.com/product/nabil-premium-payroll-savings",
      "chunk_id": "product-nabil-premium-payroll-savings#1",
      "source": "page"
     },
     {
-     "score": 0.49845218658447266,
+     "score": 0.4984520971775055,
      "url": "https://www.nabilbank.com/service/nabil-installment",
      "chunk_id": "service-nabil-installment#0",
      "source": "page"
     },
     {
-     "score": 0.49446937441825867,
+     "score": 0.4944693148136139,
      "url": "https://www.nabilbank.com/product/nabil-shareholders-savings",
      "chunk_id": "product-nabil-shareholders-savings#2",
      "source": "page"
     },
     {
-     "score": 0.4897693395614624,
+     "score": 0.4897692799568176,
      "url": "https://www.nabilbank.com/faqs",
      "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
      "source": "faq"
@@ -2194,7 +2197,7 @@
      "source": "page"
     },
     {
-     "score": 0.3611300587654114,
+     "score": 0.3611299395561218,
      "url": "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
      "chunk_id": "service-nabil-mastercard-domestic-credit-card#1",
      "source": "page"
@@ -2206,13 +2209,13 @@
      "source": "page"
     },
     {
-     "score": 0.33695119619369507,
+     "score": 0.33695125579833984,
      "url": "https://www.nabilbank.com/service/nabil-smart-debit-card",
      "chunk_id": "service-nabil-smart-debit-card#1",
      "source": "page"
     },
     {
-     "score": 0.3353113532066345,
+     "score": 0.3353114426136017,
      "url": "https://www.nabilbank.com/service/green-pin",
      "chunk_id": "service-green-pin#1",
      "source": "page"
