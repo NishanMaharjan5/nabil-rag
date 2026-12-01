@@ -619,6 +619,124 @@ median tokens per question: well under a cent for 50 questions. Latency is the
 interesting axis, not price — the local run spends 12s on the gate alone, and
 an API call has no 4.6 GB resident-memory cost at all.
 
+## Phase 6d — citations, and grading answer correctness
+
+Phase 5b opened the gate and moved the weak link downstream: 39 answers to
+check instead of 8. This phase fixes the citation gap, then builds the
+machinery to grade correctness, which is the metric the project has been
+missing. Retrieval recall says an acceptable source was *found*; it says
+nothing about whether the answer built on it is true.
+
+### Citations
+
+The answer prompt's citation rule was one line ("cite the source URL for each
+claim"). It now names the mechanism — copy the passage's `source:` URL — and
+forbids the failure seen in Phase 5b: citing a passage by number, which the
+customer cannot follow.
+
+| | before | after |
+|---|---:|---:|
+| Answered questions | 39 | 39 |
+| **At least one real URL** | 28/39 (72%) | **37/39 (95%)** |
+| No URL at all | 11 | **2** |
+| Still cites `[passage N]` | 9 | 4 |
+| Cites a URL that was not retrieved | 0 | **0** |
+
+The four remaining `[passage N]` citations all point at a *procedure* or a
+*contact detail* rather than a figure — q45 cites "[passage 1]" for a
+grievance officer's name. The new rule ends with a list ("a fee, rate, age,
+amount, document, step or eligibility rule"), and the model followed the list
+instead of the principle. Enumerating invited the gap.
+
+**The gate reproduced exactly**: 4/4 on unanswerable, the same 7 false
+abstentions, the same qids, the same reasons, with gate input byte-identical
+between runs. Temperature 0 is reproducible here, which is worth knowing
+before attributing any later difference to a change.
+
+The change was **not** content-neutral, though. q38's answer text differs
+substantially between the two runs — it no longer states the NPR 2.80% figure
+quoted in Phase 5b. A prompt edit aimed at citation format changed what the
+model said, so the two runs are not otherwise-identical twins.
+
+### Numeric fidelity: every digit real, one attribution wrong
+
+[numeric_check.py](numeric_check.py) asks the one question about numbers that
+needs no judgement: does every figure an answer states appear, digit for
+digit, in the passages that answer was written from? Numbers inside URLs and
+inside bracketed citation markers are excluded — they are pointers, not
+claims.
+
+| | |
+|---|---|
+| Answers containing a number | **17 of 39** (44%) |
+| Numeric tokens stated | 45 |
+| **Present in their own sources** | **45 (100%)** |
+| Absent (fabricated or garbled) | **0** |
+
+Two apparent fabrications were bugs in the checker, not the model, and both
+are fixed: `NPR 1, 00,000` (a stray space in the crawled source text) and
+`05:30` against the answer's `5:30` (leading zeros were not normalised).
+Shipping a checker that reports formatting differences as fabrication would
+have been worse than shipping no checker.
+
+Presence is necessary, not sufficient. Attribution was then checked by reading
+all 17 answers against their passages:
+
+**16 of 17 attribute every figure correctly. The one failure is q38**, and it
+fails three ways at once:
+
+- *"GBP, EUR and AUD … ranging from 0.25% to 0.50%"* — the FCY savings table
+  in the passages says **GBP 1.50, EUR 0.25, AUD 0.10**. The 0.50 figures are
+  from the **fixed deposit** table, a different product.
+- *"For NRN savings accounts, the rate is 2.77%"* — 2.77 is the Corporate
+  Premium Savings rate. No NRN savings rate appears in the passages at all.
+- It never answers what was asked: the plain NPR savings rate.
+
+Every digit is real and every attachment is wrong. This is the flattened rate
+table from Phase 1 reaching the customer: a table scraped into one line of
+prose loses which rate belongs to which product, and the model cannot recover
+what the extraction destroyed. **Not fixed yet — measured first.**
+
+One suspected fabrication was investigated and cleared: q35 cites
+`customercare@nabilbank.com` where the adjacent text says
+`card@nabilbank.com`, but the address does appear in another of that
+question's passages.
+
+### The correctness grader
+
+[judge.py](judge.py) grades an answer against the question and the passages it
+was written from, on four labels — `correct`, `partially_correct`, `wrong`,
+`unsupported` — with `wrong` defined to include misattribution specifically,
+since that is this corpus's characteristic failure. The judge does **not** see
+the eval set's expected URLs, whether retrieval succeeded, or the hand grades.
+
+The protocol, which is the point of the exercise:
+
+1. 15 of the 39 answered questions are sampled and graded **by hand** — by the
+   project's author, not by me. The sheet is
+   [data/hand_grade_sheet.md](data/hand_grade_sheet.md), with all five
+   passages per question.
+2. The judge runs on the same model as the pipeline (`qwen2.5:7b`) and its
+   grades are committed **before** the hand grades exist, so the timestamps
+   rule out contamination in either direction.
+3. Agreement is measured as raw agreement **and Cohen's kappa**. If agreement
+   is poor the judge is unusable and gets reported as unusable — an
+   LLM-as-judge that disagrees with the only ground truth available measures
+   nothing, however convenient its output.
+4. Only if agreement holds does the judge's breakdown over all 39 get
+   reported.
+
+Judge run: **0 of 39 outputs failed to parse**, median 12.9s per grade, 499s
+total. The schema held as reliably as the gate's.
+
+Sample composition is deliberately fee-weighted — 9 fees, 2 documents,
+2 eligibility, 1 features, 1 process — because q38 and the fee questions were
+required inclusions, fees being where the flattened tables live. That makes
+the 15 unrepresentative of the 39, which is acceptable for measuring agreement
+and not acceptable for estimating a correctness rate.
+
+Agreement and the correctness breakdown are pending the hand grades.
+
 ## A labelling error the Phase 5 run exposed, and corrected
 
 **q46 "whats the minimum age to get a credit card" was labelled out-of-scope

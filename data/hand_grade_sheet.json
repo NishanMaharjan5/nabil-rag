@@ -1,0 +1,220 @@
+{
+ "labels": [
+  "correct",
+  "partially_correct",
+  "wrong",
+  "unsupported"
+ ],
+ "grades": [
+  {
+   "qid": "q38",
+   "category": "fees",
+   "question": "what rate do savings accounts pay right now",
+   "answer": "The current interest rates for savings accounts at Nabil Bank vary depending on the type of account and currency. For USD savings accounts, the rate is 1.50%. For other currencies like GBP, EUR, and AUD, the rates are lower, ranging from 0.25% to 0.50%. For NRN savings accounts, the rate is 2.77%. [https://www.nabilbank.com/interest-rate] [https://www.nabilbank.com/nabilbank/products/individual-deposits]",
+   "sources": [
+    "https://www.nabilbank.com/product/nabil-nrn-savings-account",
+    "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+    "https://www.nabilbank.com/interest-rate",
+    "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+    "https://www.nabilbank.com/interest-rate"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q01",
+   "category": "fees",
+   "question": "how much do i pay to put a nabil qr at my shop",
+   "answer": "You will need to pay a registration fee of NPR 200 to get enrolled into Nabil QR merchantship. There is currently no transaction fee. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q02",
+   "category": "fees",
+   "question": "cost of getting a card swipe machine for my store",
+   "answer": "The passages do not provide specific information about the cost of getting a card swipe machine for a store. The fees mentioned are related to card services and merchant acquiring, but there is no direct information about the cost of purchasing or setting up a card swipe machine. You may need to contact Nabil Bank directly for this information. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/service/nabil-icard",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+    "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
+    "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q03",
+   "category": "fees",
+   "question": "does foneloan cost anything extra",
+   "answer": "Yes, there are charges involved in availing Nabil FoneLoan Service. These include a processing fee, interest on the principal until the maturity date, daily interest on the remaining payable after the maturity date until the loan is fully settled, and late fee charges if the loan is overdue. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-foneloan",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q05",
+   "category": "fees",
+   "question": "do i need to keep money sitting in the account at all times",
+   "answer": "To maintain your account, you need to keep at least Rs. 500 at any point of time. However, maintaining a higher balance is beneficial as it can qualify you for insurance facilities and interest on your savings account. [https://www.nabilbank.com/faqs] [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q06",
+   "category": "fees",
+   "question": "when does interest get added to my savings",
+   "answer": "Interest on your savings account will begin accruing once the account is open, active, and funded with the required amount. [https://www.nabilbank.com/faqs] However, the specific interest payment frequency is quarterly and upon closure of the account. [passage 2]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/regular-fixed-deposit",
+    "https://www.nabilbank.com/interest-rate",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q07",
+   "category": "fees",
+   "question": "do i pay anything to apply for the sse course",
+   "answer": "Yes, you need to pay an enrollment fee of NPR 1000 to join the certificate course. This fee is charged by the partnering college [https://www.nabilbank.com/faqs].",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q36",
+   "category": "fees",
+   "question": "if i repay my home loan early what do they charge",
+   "answer": "If you repay your home loan early, Nabil Bank charges a prepayment fee. The fee rate depends on the time period since the loan disbursement:\n\n- Within 2 years: 0.75% of the prepaid amount\n- From 2 to 5 years: 0.375% of the prepaid amount\n- After 5 years: 0.15% of the prepaid amount\n\nFor fixed interest rate loans, the prepayment fee is 0.75% of the prepaid amount. [https://www.nabilbank.com/product/housing-loan]",
+   "sources": [
+    "https://www.nabilbank.com/product/auto-loan",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/education-loan",
+    "https://www.nabilbank.com/product/housing-loan"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q37",
+   "category": "fees",
+   "question": "setup charge on a car loan",
+   "answer": "The setup charge for a car loan at Nabil Bank is a Loan Administration Fee of 0.75% of the loan amount [https://www.nabilbank.com/product/auto-loan].",
+   "sources": [
+    "https://www.nabilbank.com/product/auto-loan",
+    "https://www.nabilbank.com/product/auto-loan",
+    "https://www.nabilbank.com/product/auto-loan",
+    "https://www.nabilbank.com/product/nabil-dhukka-ghar-karja",
+    "https://www.nabilbank.com/product/auto-loan"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q09",
+   "category": "documents",
+   "question": "what id do i need to bring to start a new acc",
+   "answer": "To start a new account, you need to provide identification and other documentation as specified. For general account opening, you need to bring a citizenship/passport or foreign passport, a photograph, and a signature specimen. Government regulations require verifying your identity, so these documents are used to assist in that process. [https://www.nabilbank.com/faqs] [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/corporatepay",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q18",
+   "category": "eligibility",
+   "question": "am i qualified for foneloan how to check",
+   "answer": "To check if you are eligible for Nabil FoneLoan, you need to log in to your NabilSmartBank (mobile banking application). If you are eligible, the FoneLoan icon will be visible on your mobile banking application's landing page. Clicking on this icon will allow you to register for the service and proceed with applying for Nabil FoneLoan. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/content/result"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q13",
+   "category": "features",
+   "question": "what things can i do on the smartbank app",
+   "answer": "With Nabil SmartBank application, you can access and manage your Nabil Bank account/cards to perform the following services: Easy Access of your Account Information, Scan and Pay using your QR or share your QR to receive payments, Intra & Inter Bank Fund Transfer, Top-up Facility, Merchant Payment, Utility Bill Payments, Biometrics Login, and Forgot Password. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/individual",
+    "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q14",
+   "category": "process",
+   "question": "how to set up banking on viber",
+   "answer": "To set up banking on Viber, you need to start by subscribing to Nabil Bank\u2019s Public Account within the Viber app. Once subscribed, you can start a conversation with the bank by sending a 'Hi' or 'Hello' message. This will bring up the interactive menus, allowing you to use various banking services through Viber Banking. If you haven't already registered for Mobile Banking, you will need to do so first as you cannot register for Viber Banking without it. [https://www.nabilbank.com/faqs] [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q11",
+   "category": "documents",
+   "question": "what do i need to bring for a gen n acount",
+   "answer": "To open a Nabil Gen-N account, you need to bring the following documents:\n- Application form\n- PP size Photograph\n- Citizenship/Passport\n- Location Map\n- Signature Specimen\n\n[https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/nabil-gen-n-account",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  },
+  {
+   "qid": "q19",
+   "category": "eligibility",
+   "question": "is any security needed for foneloan",
+   "answer": "No security or collateral is needed for Nabil FoneLoan. The loan is based on an analytical study of your banking transactions [https://www.nabilbank.com/faqs].",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "grade": null
+  }
+ ]
+}

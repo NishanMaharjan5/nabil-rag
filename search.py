@@ -31,6 +31,27 @@ def load_index():
     return vectors, meta
 
 
+def chunks_by_id():
+    """chunk_id -> full chunk record, for rehydrating a saved run.
+
+    answer_results.json stores only each hit's url, score and chunk_id — not
+    its text, which would triple the file. Anything that needs to re-read the
+    passages a run was given (the judge, the numeric check) joins back here.
+    """
+    return {json.loads(line)["chunk_id"]: json.loads(line)
+            for line in open(META_FILE, encoding="utf-8")}
+
+
+def rehydrate(retrieved, by_id=None):
+    """A saved run's `retrieved` list -> the (score, meta) pairs it was given."""
+    by_id = by_id if by_id is not None else chunks_by_id()
+    missing = [h["chunk_id"] for h in retrieved if h["chunk_id"] not in by_id]
+    if missing:
+        sys.exit(f"chunk(s) {missing} are not in {META_FILE} — the index has "
+                 f"been rebuilt since this run, so it cannot be re-read")
+    return [(h["score"], by_id[h["chunk_id"]]) for h in retrieved]
+
+
 def search(question, vectors, meta, model, k=5):
     query = model.encode([question], convert_to_numpy=True,
                          normalize_embeddings=True)[0]

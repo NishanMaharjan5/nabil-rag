@@ -115,7 +115,13 @@ Rules:
 of Nepali banking, or of banking in general. Do not supply figures, fees, \
 eligibility rules or procedures from outside the passages, even if you are \
 confident they are correct and standard.
-- Cite the source URL for each claim, as a bare URL in brackets.
+- Every factual claim needs a source, cited as that passage's full `source:` \
+URL in square brackets — for example [https://www.nabilbank.com/faqs]. Copy \
+the URL exactly from the `source:` line of the passage you used.
+- Never cite a passage by its number. "[passage 1]", "[Passage 2]" and the \
+like are not citations, because the customer cannot follow them. Any sentence \
+stating a fee, rate, age, amount, document, step or eligibility rule ends \
+with a bracketed URL.
 - If the passages only partly answer the question, answer that part and say \
 plainly what they do not cover.
 - Be brief. Two or three sentences is usually right.

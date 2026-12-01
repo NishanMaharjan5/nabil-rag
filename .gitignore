@@ -5,5 +5,9 @@ data/*
 !data/eval_results_title_prepend.json
 !data/answer_results.json
 !data/answer_results_*.json
+!data/hand_grade_sheet.json
+!data/hand_grade_sheet.md
+!data/hand_grades.json
+!data/judge_grades.json
 __pycache__/
 .env

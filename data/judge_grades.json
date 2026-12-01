@@ -1,0 +1,318 @@
+{
+ "judge_model": "ollama:qwen2.5:7b",
+ "graded_run": "ollama:qwen2.5:7b",
+ "grades": [
+  {
+   "qid": "q01",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states the registration fee of NPR 200 and that the transaction fee is currently waived, both of which are directly stated in the passages.",
+   "parse_failed": false,
+   "seconds": 9.078811417042743
+  },
+  {
+   "qid": "q02",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states that the passages do not contain specific information about the cost of getting a card swipe machine for a store. It correctly mentions that the fees discussed are related to card services and merchant acquiring, and suggests contacting the bank directly for the required information.",
+   "parse_failed": false,
+   "seconds": 17.278498292027507
+  },
+  {
+   "qid": "q03",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states that there are charges involved in availing Nabil FoneLoan Service, and it correctly lists the charges as a processing fee, interest on the principal until the maturity date, daily interest on the remaining payable after the maturity date until the loan is fully settled, and late fee charges if the loan is overdue, all of which are mentioned in the passages.",
+   "parse_failed": false,
+   "seconds": 14.537788333022036
+  },
+  {
+   "qid": "q05",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states the minimum balance requirement of Rs. 500, and it correctly mentions that maintaining a higher balance can qualify for insurance facilities and interest on savings accounts, which is supported by the passages.",
+   "parse_failed": false,
+   "seconds": 11.145569125015754
+  },
+  {
+   "qid": "q06",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states that interest accrues once the account is open, active, and funded, and correctly mentions the quarterly payment frequency as stated in the passages.",
+   "parse_failed": false,
+   "seconds": 11.992307708016597
+  },
+  {
+   "qid": "q07",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states that there is an enrollment fee of NPR 1000 to join the certificate course, which is explicitly stated in the passages.",
+   "parse_failed": false,
+   "seconds": 9.745019749971107
+  },
+  {
+   "qid": "q09",
+   "category": "documents",
+   "label": "correct",
+   "reason": "The answer accurately reflects the information provided in the passages, mentioning the required documents (citizenship/passport, photograph, and signature specimen) for general account opening, and the need to verify identity as per government regulations.",
+   "parse_failed": false,
+   "seconds": 11.633020833018236
+  },
+  {
+   "qid": "q11",
+   "category": "documents",
+   "label": "correct",
+   "reason": "The answer accurately lists all the required documents for opening a Nabil Gen-N account as stated in the provided passages.",
+   "parse_failed": false,
+   "seconds": 7.773162459023297
+  },
+  {
+   "qid": "q12",
+   "category": "documents",
+   "label": "correct",
+   "reason": "The answer accurately lists all the required documents as stated in the passages, and there are no contradictions or unsupported claims.",
+   "parse_failed": false,
+   "seconds": 16.586785834049806
+  },
+  {
+   "qid": "q13",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately lists the services available on the Nabil SmartBank app as stated in the provided passages.",
+   "parse_failed": false,
+   "seconds": 13.744013709016144
+  },
+  {
+   "qid": "q14",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately describes the steps to set up banking on Viber as per the provided passages. It mentions subscribing to Nabil Bank\u2019s Public Account, starting a conversation with the bank, and the requirement to be registered for Mobile Banking first. All the information provided is consistent with the passages.",
+   "parse_failed": false,
+   "seconds": 13.096295249997638
+  },
+  {
+   "qid": "q15",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately summarizes the steps to self-verify an account as described in passage 3, and does not include any unsupported or contradictory information.",
+   "parse_failed": false,
+   "seconds": 11.904420458013192
+  },
+  {
+   "qid": "q16",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately states the steps required to increase the transaction limit for a self-verified Nabil account, as described in the passages. It mentions visiting the bank and filling out a downloaded form after accessing the 'update limit' option within the manage account section.",
+   "parse_failed": false,
+   "seconds": 15.236194833996706
+  },
+  {
+   "qid": "q17",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately states the loan amount range (up to NPR 1, 00,000) and the loan tenure range (1 day to 30 days) as provided in the passages.",
+   "parse_failed": false,
+   "seconds": 10.416063208016567
+  },
+  {
+   "qid": "q18",
+   "category": "eligibility",
+   "label": "correct",
+   "reason": "The answer accurately describes the process of checking eligibility for Nabil FoneLoan by logging into NabilSmartBank and checking for the FoneLoan icon. This information is directly stated in the provided passages.",
+   "parse_failed": false,
+   "seconds": 11.518675209023058
+  },
+  {
+   "qid": "q19",
+   "category": "eligibility",
+   "label": "correct",
+   "reason": "The answer accurately states that no security or collateral is needed for Nabil FoneLoan, and this is directly supported by the passage [passage 1]. It also correctly mentions that the loan is based on an analytical study of the customer\u2019s banking transactions, which is supported by [passage 5].",
+   "parse_failed": false,
+   "seconds": 14.221077374997549
+  },
+  {
+   "qid": "q20",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately states that prepayment of the FoneLoan is not allowed, as stated in the provided passage. It also correctly mentions that prepayment change will not be applicable in case of visa rejection for auto loans, and it correctly concludes that the passages do not provide information on prepayment eligibility for other loan types.",
+   "parse_failed": false,
+   "seconds": 15.6599854590022
+  },
+  {
+   "qid": "q22",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately reflects the differences between Nabil FoneLoan and credit cards as stated in the passages. It mentions the contactless, paper-free nature, the virtual credit card linked to a loan, and the requirement for each loan to be settled before another can be applied for.",
+   "parse_failed": false,
+   "seconds": 13.913638166966848
+  },
+  {
+   "qid": "q23",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately states that Branchless Banking services allow for various transactions without needing to visit a branch, and it correctly lists the services that can be performed through Branchless Banking, all of which are supported by the passages.",
+   "parse_failed": false,
+   "seconds": 12.198960417008493
+  },
+  {
+   "qid": "q24",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately lists the required documents and information for opening an account online as stated in the provided passages. It also correctly references the KYC/AML regulations.",
+   "parse_failed": false,
+   "seconds": 14.724332791985944
+  },
+  {
+   "qid": "q25",
+   "category": "eligibility",
+   "label": "unsupported",
+   "reason": "The answer introduces new information not present in the passages, specifically about the eligibility of non-Nepalese citizens to open accounts at Nabil Bank. The passages do not provide this information, and the answer cannot be verified against the given sources.",
+   "parse_failed": false,
+   "seconds": 13.793532916984987
+  },
+  {
+   "qid": "q26",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately states that a USD account is possible and provides a reference to the relevant product page. It does not contradict any of the passages and is fully supported by the information provided.",
+   "parse_failed": false,
+   "seconds": 10.783635542029515
+  },
+  {
+   "qid": "q27",
+   "category": "process",
+   "label": "partially_correct",
+   "reason": "The answer correctly mentions the use of Nabil Remit and its partnership with Western Union, which is supported by the passages. However, it incorrectly states that the exact steps and eligibility rules for international remittances are not detailed in the provided passages, when in fact, the passages do contain relevant information about domestic remittance processes, which can be inferred to apply to international remittances as well.",
+   "parse_failed": false,
+   "seconds": 15.181445458030794
+  },
+  {
+   "qid": "q28",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately states that the account will be activated and you can start using it once all required documents are submitted. It also correctly mentions that this will be notified within one to two business days, as stated in the passages.",
+   "parse_failed": false,
+   "seconds": 9.723218791012187
+  },
+  {
+   "qid": "q29",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately addresses why banks need personal details, mentioning identity verification and compliance with government regulations. It also correctly references the bank's commitment to privacy as stated in the passages.",
+   "parse_failed": false,
+   "seconds": 9.911764707998373
+  },
+  {
+   "qid": "q30",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately reflects the information provided in the passages, specifically stating the potential consequences of ignoring a KYC request for both prospective and existing customers.",
+   "parse_failed": false,
+   "seconds": 9.617212041979656
+  },
+  {
+   "qid": "q32",
+   "category": "eligibility",
+   "label": "correct",
+   "reason": "The answer accurately states that if the Savings Account Balance falls below NPR 25,000 on any day of a month, the customer will not be insured for that Nepali month. It also correctly mentions that re-enrollment can be done by maintaining a balance of NPR 25,000 or more for the entire month of any Nepali month. This information is directly stated in the provided passages.",
+   "parse_failed": false,
+   "seconds": 15.043668124999385
+  },
+  {
+   "qid": "q34",
+   "category": "eligibility",
+   "label": "correct",
+   "reason": "The answer accurately states that both registered firms/companies with a current account and individuals with a saving account at Nabil Bank can apply for Nabil QR, which is directly supported by the passages.",
+   "parse_failed": false,
+   "seconds": 8.410457082965877
+  },
+  {
+   "qid": "q35",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer addresses the customer's concern about a payment going wrong by providing a procedure for paying to merchants (from passage 3) and a contact method for further assistance (from passage 5). All claims in the answer are supported by the passages.",
+   "parse_failed": false,
+   "seconds": 11.154395624995232
+  },
+  {
+   "qid": "q36",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states the prepayment fee rates for early repayment of a home loan as described in the passage for the housing loan product. It does not contradict any information provided in the passages.",
+   "parse_failed": false,
+   "seconds": 14.235237707966007
+  },
+  {
+   "qid": "q37",
+   "category": "fees",
+   "label": "correct",
+   "reason": "The answer accurately states that the setup charge for a car loan at Nabil Bank is a Loan Administration Fee of 0.75% of the loan amount, which is explicitly mentioned in the provided passages.",
+   "parse_failed": false,
+   "seconds": 14.960719500028063
+  },
+  {
+   "qid": "q38",
+   "category": "fees",
+   "label": "wrong",
+   "reason": "The answer states that the current interest rate for USD savings accounts is 1.50%, which is not supported by the passages. The passages indicate that the rate for USD savings accounts is 1.50 for FCY (Foreign Currency) savings accounts, but do not specify a rate for USD savings accounts specifically. Additionally, the answer states that the rate for NRN savings accounts is 2.77%, which is correct, but this information is not directly stated in the passages and is derived from a different source. The passages do not provide a specific rate for NRN savings accounts.",
+   "parse_failed": false,
+   "seconds": 11.613132625003345
+  },
+  {
+   "qid": "q40",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately states the normal closing time (4:00 PM) and mentions the extended hours (5:30 PM) for some branches, which are both supported by the passages. It also provides a way for customers to find specific branch hours, which is consistent with the information given.",
+   "parse_failed": false,
+   "seconds": 15.523815207998268
+  },
+  {
+   "qid": "q41",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately states that Nabil Bank offers a Safe Deposit Locker service for storing valuables, which is supported by the passages. It does not contradict any information provided in the passages.",
+   "parse_failed": false,
+   "seconds": 13.552795000025071
+  },
+  {
+   "qid": "q42",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately describes the process for generating a new PIN at an ATM as stated in the passages. Each step and the corresponding action are correctly aligned with the provided information.",
+   "parse_failed": false,
+   "seconds": 12.892668333020993
+  },
+  {
+   "qid": "q43",
+   "category": "features",
+   "label": "correct",
+   "reason": "The answer accurately states that funds can be received within 1 hour of loan approval, which is explicitly mentioned in the passages.",
+   "parse_failed": false,
+   "seconds": 12.006771875021514
+  },
+  {
+   "qid": "q44",
+   "category": "documents",
+   "label": "correct",
+   "reason": "The answer accurately lists the required documents for becoming a remit agent, as stated in the provided passages. It includes the PAN Certificate, Registration Certificate (with the minimum paid-up capital requirement for a sole proprietorship firm), Owner's ID Copy, Location Map, Application Letter, Tax Clearance Certificate, and Account with Nabil Bank Limited. The answer also correctly mentions that the requirements may vary slightly depending on the type of firm, which is supported by the passages.",
+   "parse_failed": false,
+   "seconds": 16.775766999984626
+  },
+  {
+   "qid": "q45",
+   "category": "process",
+   "label": "correct",
+   "reason": "The answer accurately states that one can contact the Grievance Handling Officer for complaints, and provides the correct names and contact details as stated in the passages.",
+   "parse_failed": false,
+   "seconds": 11.967057332978584
+  },
+  {
+   "qid": "q46",
+   "category": "eligibility",
+   "label": "correct",
+   "reason": "The answer accurately states the minimum age requirement for getting a credit card at Nabil Bank, which is 21 years, as explicitly stated in both the Nabil Domestic MasterCard and Nabil Domestic Visa credit card passages.",
+   "parse_failed": false,
+   "seconds": 14.835771125042811
+  }
+ ]
+}
