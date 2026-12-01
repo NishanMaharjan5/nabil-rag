@@ -14,9 +14,11 @@ working chatbot but a measured one.
 - [x] Phase 2b — recover the client-rendered FAQs
 - [x] Phase 3 — embed and index
 - [ ] Phase 4 — retrieve
-- [x] Phase 5 — generate (baseline: local 7B, unusable — see below)
+- [x] Phase 5 — generate (local 7B: gate fixed, answers not yet graded)
+- [x] Phase 5b — experiment 2: set-level gate prompt (82.6% → 15.2% false abstention)
 - [x] Phase 6a/b/c — evaluation set, baseline, experiment 1
 - [ ] Phase 6 — evaluate (continuing)
+- [ ] Model comparison — blocked on an API credential
 - [ ] Phase 7 — ship
 
 ## Setup
@@ -406,9 +408,13 @@ whether cheap retrieval plus a cheap model holds up. One config value
 | | |
 |---|---|
 | Gate JSON unparseable | **0 of 50** |
-| Correctly abstained on unanswerable | 5/5 as labelled (4/4 truly — see below) |
-| **Wrongly abstained on answerable** | **37 of 45 — a 82.2% false abstention rate** |
-| Questions actually answered | 8 of 45 |
+| Correctly abstained on unanswerable | **4 of 4** |
+| **Wrongly abstained on answerable** | **38 of 46 — a 82.6% false abstention rate** |
+| Questions actually answered | 8 of 46 |
+
+(Denominators are the corrected labels — see the q46 section at the end. As
+first published, with q46 miscounted as unanswerable, this read 5/5 and
+37 of 45.)
 
 The thing I expected to break didn't. `qwen2.5:7b` produced valid
 schema-conforming JSON 50 times out of 50 under Ollama's `format` constraint.
@@ -416,7 +422,7 @@ Structured output is not the problem with small models here.
 
 What broke is the judgment. The gate withheld a usable answer four times out of
 five. Retrieval had found an acceptable source for 95.7% of these questions
-(Phase 6c), so nearly every one of those 37 refusals sat on top of passages
+(Phase 6c), so nearly every one of those 38 refusals sat on top of passages
 that contained the answer.
 
 Four of the refusals contradict themselves in their own stated reason:
@@ -434,19 +440,136 @@ when the passages are about a related but different product or topic", which
 is meant to describe the set and reads naturally as a per-passage test. The
 prompt was **not** tuned after seeing these results; this run is the baseline.
 
-### Latency, which local inference makes a real constraint
+Latency and the GPU-memory constraint are reported once, for both runs
+together, in the experiment below.
 
-| | median | max |
+### Verdict on the first run
+
+**Not usable as a product, and the bottleneck is the gate, not retrieval.**
+Retrieval reaches 0.957 recall@5; the system answers 17% of the questions it
+has the material to answer. An abstention gate that withholds four of five
+good answers is worse than no gate — the Phase 6b distributions showed a
+threshold can't separate these two populations, and this showed a small model
+asked to judge in one pass didn't either.
+
+## Phase 5b — experiment 2: a set-level gate prompt
+
+One change, derived from the diagnosis above rather than from the scores: the
+gate judged the five passages **one at a time**, so the prompt was rewritten to
+make the unit of judgment explicit.
+
+```
+Judge the passages AS A SET, not one at a time. Answer true if any single
+passage, or several of them read together, contain enough to answer the
+question. Answer false only if none of them do.
+
+Retrieval returns the closest matches it can find, so some of the passages
+will be about other products or topics. That is expected and is not a reason
+to refuse. One passage containing the answer is enough, however irrelevant
+the others are.
+```
+
+The cost-asymmetry paragraph is byte-identical to v1, so the two runs differ
+in one place and a set-level fix is not confounded with a change in how the
+model weighs the two directions of error. Same model, same index, same frozen
+50, same code path. The v1 per-question output is kept at
+`data/answer_results_gate_v1.json` so the comparison is a file diff.
+
+**This was measured once and not iterated.** Tuning a prompt against 50
+questions until the number looks good measures the fit to those 50 questions
+and nothing else.
+
+### Result
+
+| | v1 (per-passage) | v2 (set-level) |
 |---|---:|---:|
-| Total per question | **13.7s** | 43.8s |
-| Gate call alone | 12.3s | 43.8s |
-| Answered path (gate + generate) | 22.5s | 38.3s |
-| Retrieval | 9ms | — |
+| Gate JSON unparseable | 0 / 50 | **0 / 50** |
+| Correctly abstained on unanswerable | 4 / 4 | **4 / 4** |
+| **False abstention on answerable** | 38 / 46 — **82.6%** | 7 / 46 — **15.2%** |
+| Questions answered | 8 | **39** |
 
-Retrieval is 0.07% of the wall clock. Everything else is the 7B model. A
-13-second median for a banking FAQ lookup is not shippable, and the median
-flatters it: 42 of 50 questions took the cheap path of abstaining without
-generating anything.
+**31 questions flipped from refused to answered. None flipped the other way,
+and no unanswerable question was answered.** A monotone improvement is a
+suspicious result, so the direction worth stating plainly is the one that
+didn't move: all four genuinely unanswerable questions were still refused, so
+the 67-point drop in false abstention did not buy itself with a single false
+answer on the out-of-scope set. On four questions, though, that set is too
+small to show the cost even if it exists.
+
+The seven remaining false abstentions are no longer self-contradictory. Each
+now gives a reason of the form "none of the passages state X", and on
+inspection most are correct that the *specific* fact is missing while an
+acceptable URL is in the top 5 — q04 (per-payment fee on corporatePAY),
+q08 (whether Nabil adds a cut to a Convera transfer), q39 (today's dollar
+buying rate). These are label-level disagreements about what counts as
+answered, not reasoning failures. q39 is simply right: the corpus has a rate
+table, not today's rate.
+
+### What the open gate exposed: answers are now the weak link
+
+With 39 answers to look at instead of 8, the failure mode moved downstream.
+
+- **Citations: 0 of 39 answers cite a URL that wasn't retrieved.** No
+  fabricated sources. Checked mechanically against each answer's own top-5.
+- **11 of 39 answers carry no citation at all**, despite the answer prompt
+  requiring one per claim. q46 cites `[passage 1] [passage 2]` — correct
+  content, useless to a customer. The answer prompt was not touched in this
+  experiment, so this is a standing instruction-following gap in the 7B model.
+- **Numbers get misattributed.** q38 ("what rate do savings accounts pay
+  right now") answers "For NPR savings accounts, the rate is 2.80%". Every
+  figure in that answer is in the passages, but 2.80 is the rate for three
+  *named products* (Nabil Gold Savings, Corporate Super Savings, Nabil Gold
+  Payroll Savings), and the answer presents it as the general NPR rate. The
+  claimed NRN savings figure of 3.50% is the NRN *Fixed Deposit* USD rate.
+  This is the flattened-table problem from Phase 1 arriving at the customer:
+  a rate table scraped into one line of prose loses which rate belongs to
+  which product, and the model cannot recover it.
+
+Answer correctness was **not** graded across the 39 — only citation integrity
+was measured, and two answers were checked by hand. Grading them needs a
+rubric and a grader, which is the next measurement, not this one.
+
+### Two more labels look too narrow
+
+q23 and q27 are the only two questions answered where retrieval found none of
+their acceptable URLs in the top 5 — so these are the cases where a wrong
+answer was most likely. Both answers turn out to be grounded and reasonable:
+
+- q23 "which acounts dont need a branch visit" is answered from
+  `/service/branchless-banking`, which does answer it; the label allows only
+  `/faqs`.
+- q27 "sending money home … from overseas" is answered from
+  `/content/remittance`, which does list Western Union and Nabil Remit as the
+  international partners; the label allows only `/faqs` and
+  `/product/international-remittance`.
+
+Flagged, not applied. Unlike q46 these are judgment calls about label
+breadth rather than provable errors, and widening a label after seeing which
+URLs a run retrieved is how an eval set quietly stops being a test.
+
+### Latency, both runs — which local inference makes a real constraint
+
+| | v1 median | v1 max | v2 median | v2 max |
+|---|---:|---:|---:|---:|
+| **Total, all 50** | 13.6s | 43.8s | **25.5s** | 42.7s |
+| Total, answered only | 22.5s | 38.3s | 27.5s | 42.7s |
+| Gate call, all 50 | 12.3s | 43.8s | 12.0s | 33.9s |
+| Generation, answered only | 13.2s | 21.4s | 13.8s | 21.8s |
+| **Retrieval** | **9ms** | — | **10ms** | — |
+
+Generation costs the same per answer in both runs (13.2s → 13.8s); all the
+movement in the headline median is the gate choosing to generate 31 more
+times.
+
+**Retrieval is 9ms against a 12.3s gate — 0.07% of the wall clock.** Every
+engineering instinct about a retrieval system points at the retrieval, and in
+this system it is free. The whole budget is two sequential 7B calls, and the
+gate pays its 12 seconds on every question including the ones it refuses.
+
+v1's 13.6s median was an artefact of refusing: 42 of 50 questions skipped
+generation entirely. Fixing the gate nearly doubled the median latency by
+making the system do the work it was supposed to be doing. 25s is not
+shippable either, but it is now an honest number.
 
 Token cost is $0.00 — but "free" is the wrong word. The real price is 4.6 GB
 of resident GPU memory on an 8 GB machine, which is why `run_eval` embeds all
@@ -454,18 +577,37 @@ questions first, releases the embedder, and only then calls the model: loading
 both at once raises `torch.OutOfMemoryError`. The embedder is pinned to CPU for
 the same reason. The single-question path still loads both and may not fit.
 
-### Verdict
+### Verdict: keep the revision
 
-**Not usable as a product, and the bottleneck is the gate, not retrieval.**
-Retrieval reaches 0.957 recall@5; the system answers 18% of the questions it
-has the material to answer. An abstention gate that withholds four of five
-good answers is worse than no gate — the Phase 6b distributions showed a
-threshold can't separate these two populations, and this shows a small model
-asked to judge in one pass doesn't either. Next experiment is the gate prompt
-(one change, same 50 questions, same measurement), then the same run against a
-frontier model so the model and the prompt are separable.
+The gate went from unusable to plausibly usable on one prompt change, and the
+error it was built to prevent did not appear on the out-of-scope set. What the
+run does **not** establish is that the 39 answers are correct — one of the two
+inspected closely misattributes a rate — so "15.2% false abstention" is a
+measurement of the gate, not of the system.
 
-### A labelling error this run exposed, and corrected
+It also leaves the original question open. A 7B model with a badly-worded
+prompt looked like a model failure and was a prompt failure. Separating the
+two needs the same 50 questions on a frontier model with this same prompt,
+which is the pending comparison below.
+
+## Model comparison — pending, no credential
+
+The headline comparison this project is for — *does a free local model plus
+good retrieval hold up against paid frontier models* — needs an Anthropic
+API key, which this machine does not have (`ANTHROPIC_API_KEY` unset, no
+`.env`, no `ant auth login` profile). It is one config value and roughly five
+cents of tokens:
+
+```bash
+# answer.py line 30
+MODEL = "anthropic:claude-haiku-5-5"   # then: claude-opus-5-5
+python answer.py --eval
+```
+
+Three-way on accuracy, false abstention, latency and cost. Deliberately left
+as a gap rather than filled with an estimate.
+
+## A labelling error the Phase 5 run exposed, and corrected
 
 **q46 "whats the minimum age to get a credit card" was labelled out-of-scope
 and is answerable.** Both domestic credit card pages state `Eligibility Nepali

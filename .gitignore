@@ -6,3 +6,4 @@ data/*
 !data/answer_results.json
 __pycache__/
 .env
+!data/answer_results_gate_v1.json

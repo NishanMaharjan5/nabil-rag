@@ -89,13 +89,19 @@ GATE_SCHEMA = {
 GATE_SYSTEM = """You judge whether retrieved passages from a bank's website \
 contain the answer to a customer's question.
 
-Answer true only if the passages state the answer. Judge the passages in front \
-of you, not what a bank's website probably says.
+Judge the passages AS A SET, not one at a time. Answer true if any single \
+passage, or several of them read together, contain enough to answer the \
+question. Answer false only if none of them do.
 
-Say false when:
-- the passages are about a related but different product or topic
-- the passages mention the subject but not the specific fact asked for
-- answering would need information the passages do not contain
+Retrieval returns the closest matches it can find, so some of the passages \
+will be about other products or topics. That is expected and is not a reason \
+to refuse. One passage containing the answer is enough, however irrelevant \
+the others are.
+
+Answer false when no passage in the set states the answer — the set mentions \
+the subject but not the specific fact asked for, or answering would need \
+information none of the passages contain. Judge the passages in front of you, \
+not what a bank's website probably says.
 
 Being wrong in the direction of false costs the customer one unanswered \
 question. Being wrong in the direction of true produces a confident answer to \
