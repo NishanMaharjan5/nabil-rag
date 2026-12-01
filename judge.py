@@ -4,6 +4,7 @@ LLM-as-judge for answer correctness, plus agreement against hand grades.
 Usage:
     python judge.py --sample [N]      pick/extend the sample to N (default 15)
     python judge.py --run             run the judge over every answered question
+    python judge.py --ingest FILE     read pasted hand grades, normalise, validate
     python judge.py --agreement       compare the judge against data/hand_grades.json
 
 The judge sees the question, the retrieved passages and the answer. It does
@@ -33,6 +34,7 @@ used. Swap it with --model.
 import argparse
 import json
 import os
+import re
 import statistics
 import time
 
@@ -230,6 +232,63 @@ def cmd_run():
     print(f"written to {JUDGE_FILE}")
 
 
+ALIASES = {
+    "correct": "correct", "right": "correct", "ok": "correct",
+    "partially correct": "partially_correct", "partially_correct":
+        "partially_correct", "partial": "partially_correct",
+    "partially": "partially_correct", "part correct": "partially_correct",
+    "wrong": "wrong", "incorrect": "wrong",
+    "unsupported": "unsupported", "unsupported-by-sources": "unsupported",
+    "unsupported by sources": "unsupported", "unsourced": "unsupported",
+}
+
+
+def cmd_ingest(path):
+    """Parse hand grades as pasted — "q14 correct", one per line.
+
+    Tolerates the spellings a person actually writes ("partially correct",
+    "partial"), ignores blank lines, bullets and a leading "qid grade" header,
+    and refuses anything it cannot map rather than guessing. Validates the
+    qids against the sample sheet and reports what is missing, so a partial
+    paste cannot be mistaken for a complete one.
+    """
+    expected = [g["qid"] for g in
+                json.load(open(SAMPLE_FILE, encoding="utf-8"))["grades"]]
+    grades, bad = {}, []
+    for raw in open(path, encoding="utf-8"):
+        line = raw.strip().lstrip("-*•").strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.replace(":", " ").replace(",", " ").split()
+        if not parts or not re.fullmatch(r"[Qq]\d+", parts[0]):
+            bad.append(raw.rstrip())
+            continue
+        qid = parts[0].lower()
+        label = ALIASES.get(" ".join(parts[1:]).lower().strip("."))
+        if label is None:
+            bad.append(raw.rstrip())
+            continue
+        if qid in grades and grades[qid] != label:
+            raise SystemExit(f"{qid} graded twice, differently: "
+                             f"{grades[qid]} then {label}")
+        grades[qid] = label
+
+    unknown = sorted(set(grades) - set(expected))
+    missing = [q for q in expected if q not in grades]
+    for line in bad:
+        print(f"  could not parse: {line!r}")
+    if unknown:
+        print(f"  not in the sample sheet: {unknown}")
+    print(f"parsed {len(grades)} of {len(expected)} sampled questions")
+    if missing:
+        print(f"still ungraded ({len(missing)}): {' '.join(missing)}")
+    json.dump({"grades": [{"qid": q, "grade": grades[q]} for q in expected
+                          if q in grades]},
+              open(HAND_FILE, "w"), indent=1)
+    print(f"written to {HAND_FILE}")
+    return len(grades), len(expected)
+
+
 def kappa(a, b):
     """Cohen's kappa for two raters over the same items."""
     cats = sorted(set(a) | set(b))
@@ -252,6 +311,13 @@ def cmd_agreement():
     missing = sorted(set(hand) - {q for q, _, _ in pairs})
     if missing:
         print(f"no usable judge grade for: {missing}")
+    expected = [g["qid"] for g in
+                json.load(open(SAMPLE_FILE, encoding="utf-8"))["grades"]]
+    if len(pairs) < len(expected):
+        print(f"\n*** PARTIAL: {len(pairs)} of {len(expected)} sampled "
+              f"questions are graded. The figures below are a check that the "
+              f"harness runs, not the measurement. Cohen's kappa on a handful "
+              f"of items is noise. ***")
     h = [x for _, x, _ in pairs]
     j = [y for _, _, y in pairs]
     po, k = kappa(h, j)
@@ -278,15 +344,20 @@ if __name__ == "__main__":
                    help="pick or extend the sample to this size")
     p.add_argument("--run", action="store_true")
     p.add_argument("--agreement", action="store_true")
+    p.add_argument("--ingest", metavar="FILE",
+                   help="read pasted hand grades into "
+                        + HAND_FILE)
     p.add_argument("--model", default=None, help="override the judge model")
     a = p.parse_args()
     if a.model:
         pipeline.MODEL = a.model
-    if a.sample:
+    if a.ingest:
+        cmd_ingest(a.ingest)
+    elif a.sample:
         cmd_sample(a.sample)
     elif a.run:
         cmd_run()
     elif a.agreement:
         cmd_agreement()
     else:
-        p.error("give --sample, --run or --agreement")
+        p.error("give --sample, --run, --ingest or --agreement")
