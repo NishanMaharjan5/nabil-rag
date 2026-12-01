@@ -18,6 +18,7 @@
     "https://www.nabilbank.com/nabilbank/products/individual-deposits",
     "https://www.nabilbank.com/interest-rate"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -32,6 +33,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -46,6 +48,7 @@
     "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
     "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -60,6 +63,7 @@
     "https://www.nabilbank.com/service/nabil-foneloan",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -74,6 +78,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -88,6 +93,7 @@
     "https://www.nabilbank.com/interest-rate",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -102,6 +108,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -116,6 +123,7 @@
     "https://www.nabilbank.com/product/education-loan",
     "https://www.nabilbank.com/product/housing-loan"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -130,6 +138,7 @@
     "https://www.nabilbank.com/product/nabil-dhukka-ghar-karja",
     "https://www.nabilbank.com/product/auto-loan"
    ],
+   "numeric": true,
    "grade": null
   },
   {
@@ -144,6 +153,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -158,6 +168,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/content/result"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -172,6 +183,7 @@
     "https://www.nabilbank.com/product/-nabilnet-internet-banking",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -186,6 +198,7 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -200,6 +213,7 @@
     "https://www.nabilbank.com/product/nabil-gen-n-account",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
    "grade": null
   },
   {
@@ -214,6 +228,157 @@
     "https://www.nabilbank.com/faqs",
     "https://www.nabilbank.com/faqs"
    ],
+   "numeric": false,
+   "grade": null
+  },
+  {
+   "qid": "q15",
+   "category": "process",
+   "question": "steps to confirm my own acount in the app",
+   "answer": "To self-verify your account, follow these steps:\n1. Go to the \"Bank Account > Manage Account\" section in the app.\n2. Click on the pending bank account in the list and select the \"Self-Verify Account\" option.\n3. Follow the automated process, which includes receiving an OTP on your verified mobile number and email address.\n4. Verify the micro-deposits sent to your account.\nOnce verified, your account will be activated for normal transactions. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/service/corporate-nbank",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q17",
+   "category": "features",
+   "question": "how much can foneloan give me and for how many months",
+   "answer": "Nabil FoneLoan provides a loan amount up to NPR 1, 00,000 and a loan tenure ranging from 1 day to 30 days. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-foneloan",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q35",
+   "category": "process",
+   "question": "customer says payment went wrong how is it sorted out",
+   "answer": "If a payment goes wrong, the customer should follow the procedure for paying to merchants as described [passage 3]. If the issue persists, the customer can contact Nabil Bank's customer care at 01-5970015 or through email at customercare@nabilbank.com for further assistance. [passage 5]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/pos",
+    "https://www.nabilbank.com/faqs"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q40",
+   "category": "process",
+   "question": "what time do branches shut on weekdays",
+   "answer": "On weekdays, branches of Nabil Bank normally shut at 4:00 PM. However, some branches have extended hours until 5:30 PM on weekdays. For specific branch hours, you can refer to the business hours provided on the Nabil Bank website or contact the bank directly. [https://www.nabilbank.com/content/business-hours]",
+   "sources": [
+    "https://www.nabilbank.com/content/business-hours",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/content/business-hours",
+    "https://www.nabilbank.com/content/business-hours",
+    "https://www.nabilbank.com/product/payments-for-convera"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q43",
+   "category": "features",
+   "question": "how fast do i get cash against gold",
+   "answer": "You can receive funds within 1 hour of loan approval with Nabil Instant Gold Loan. [https://www.nabilbank.com/product/nabil-instant-gold-loan]",
+   "sources": [
+    "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+    "https://www.nabilbank.com/calculator",
+    "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+    "https://www.nabilbank.com/nabilbank/products/individual-loans",
+    "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q42",
+   "category": "process",
+   "question": "forgot my card pin how to make a new one at the atm",
+   "answer": "To generate a new PIN at an ATM, follow these steps:\n1. Insert your Nabil Card into the ATM.\n2. Select your preferred language.\n3. Use the \"Generate OTP for PIN\" option.\n4. Receive the OTP on your registered mobile number and re-insert your card.\n5. Re-select your preferred language.\n6. Enter the OTP in the \"Enter OTP to change your PIN\" option.\n7. Set/Reset the desired PIN and confirm.\n8. Remove the card after the PIN change is successful.\n\nFor detailed steps, refer to [https://www.nabilbank.com/service/green-pin].",
+   "sources": [
+    "https://www.nabilbank.com/service/green-pin",
+    "https://www.nabilbank.com/service/green-pin",
+    "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-smart-debit-card"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q25",
+   "category": "eligibility",
+   "question": "im not nepali can i still bank with nabil",
+   "answer": "The passages do not specify eligibility for non-Nepalese citizens to open accounts at Nabil Bank. The FAQ mentions that Nabil Gen-N Account is for Nepalese citizens 18 years and above, but it does not cover other account types. Therefore, it is unclear from the provided information whether non-Nepalese citizens can bank with Nabil. You may need to contact Nabil Bank directly for specific eligibility rules for non-Nepalese customers. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/product/current-account-individual",
+    "https://www.nabilbank.com/product/nabil-jestha-bachat-khata",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/current-account-individual",
+    "https://www.nabilbank.com/product/call-account-business"
+   ],
+   "numeric": true,
+   "grade": null
+  },
+  {
+   "qid": "q16",
+   "category": "process",
+   "question": "my sending cap is small after verifying myself how to increase",
+   "answer": "To increase the transaction limit for your self-verified Nabil account, you will need to visit the bank and fill out a downloaded form after going to the \"update limit\" option within the manage account section. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/connect-ips",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+    "https://www.nabilbank.com/service/connect-ips"
+   ],
+   "numeric": false,
+   "grade": null
+  },
+  {
+   "qid": "q22",
+   "category": "features",
+   "question": "whats the point of foneloan if i already carry a credit card",
+   "answer": "Nabil FoneLoan offers a contactless, paper-free banking service with a virtual credit card linked to a loan, unlike traditional credit cards which allow multiple transactions within a credit limit. FoneLoan requires each loan to be settled completely before another can be applied for, providing a different lending experience compared to credit cards. [https://www.nabilbank.com/faqs]",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nepal-now"
+   ],
+   "numeric": false,
+   "grade": null
+  },
+  {
+   "qid": "q20",
+   "category": "process",
+   "question": "can i clear the loan before time",
+   "answer": "No, prepayment of the loan is not allowed. According to the passage for FoneLoan, prepayment before the maturity date is not permitted [https://www.nabilbank.com/faqs]. For auto loans, prepayment change will not be applicable in case of visa rejection [https://www.nabilbank.com/product/auto-loan]. The passages do not provide information on prepayment eligibility for other loan types.",
+   "sources": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/education-loan",
+    "https://www.nabilbank.com/product/auto-loan"
+   ],
+   "numeric": false,
    "grade": null
   }
  ]

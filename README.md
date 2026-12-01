@@ -712,7 +712,7 @@ the eval set's expected URLs, whether retrieval succeeded, or the hand grades.
 
 The protocol, which is the point of the exercise:
 
-1. 15 of the 39 answered questions are sampled and graded **by hand** — by the
+1. 25 of the 39 answered questions are sampled and graded **by hand** — by the
    project's author, not by me. The sheet is
    [data/hand_grade_sheet.md](data/hand_grade_sheet.md), with all five
    passages per question.
@@ -729,11 +729,29 @@ The protocol, which is the point of the exercise:
 Judge run: **0 of 39 outputs failed to parse**, median 12.9s per grade, 499s
 total. The schema held as reliably as the gate's.
 
-Sample composition is deliberately fee-weighted — 9 fees, 2 documents,
-2 eligibility, 1 features, 1 process — because q38 and the fee questions were
-required inclusions, fees being where the flattened tables live. That makes
-the 15 unrepresentative of the 39, which is acceptable for measuring agreement
-and not acceptable for estimating a correctness rate.
+The sample is **25 questions**, built in two passes. The first 15 were
+deliberately fee-weighted — q38 plus every answered fees question — because
+fees is where the flattened rate tables live. That left process at 1 of its 13
+answered questions and features at 1 of 7, so 10 more were added, allocated to
+the categories furthest below their share of the answered set and taking
+numeric answers first within each (q38, the one misattribution found by hand,
+was numeric). The first 15 are byte-identical across the two passes, which the
+history shows.
+
+| category | answered | in sample |
+|---|---:|---:|
+| fees | 9 | 9 |
+| process | 13 | 7 |
+| features | 7 | 4 |
+| eligibility | 6 | 3 |
+| documents | 4 | 2 |
+| **total** | **39** | **25** |
+
+13 of the 25 state a figure. The sample is still **not** representative of the
+39 — fees is over-weighted on purpose — so it can measure agreement between
+two raters and cannot estimate a correctness rate. With n=25 and four labels,
+kappa will still have a wide interval: enough to detect a badly broken judge,
+not enough to certify a good one.
 
 Agreement and the correctness breakdown are pending the hand grades.
 

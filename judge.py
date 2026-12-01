@@ -2,7 +2,7 @@
 LLM-as-judge for answer correctness, plus agreement against hand grades.
 
 Usage:
-    python judge.py --sample          pick the hand-grading sample, write a blank sheet
+    python judge.py --sample [N]      pick/extend the sample to N (default 15)
     python judge.py --run             run the judge over every answered question
     python judge.py --agreement       compare the judge against data/hand_grades.json
 
@@ -118,43 +118,94 @@ def hits_of(record, by_id=None):
     return rehydrate(record["retrieved"], by_id)
 
 
-def cmd_sample(n=15):
-    """Pick the hand-grading sample: spread across categories, forced inclusions.
+def numeric(record):
+    """Does this answer state a figure? (Citations and URLs excluded.)"""
+    from numeric_check import numbers_in
+    return bool(numbers_in(record["answer"])[0])
 
-    Deterministic — no RNG — so the sheet can be regenerated and the choice
-    audited. q38 and the fee questions are required by the grading plan
-    because that is where the flattened rate tables are expected to show.
+
+def cmd_sample(n=15):
+    """Pick (or extend) the hand-grading sample.
+
+    Deterministic — no RNG — so the sheet can be regenerated and every choice
+    audited. Two phases, because the sample grew after the first 15 were
+    already graded:
+
+    Phase 1 (n=15): q38 plus every answered fees question, which the grading
+    plan required because fees is where the flattened rate tables live, then
+    round-robin over the other categories.
+
+    Phase 2 (n=25): the first 15 are kept exactly as they were. The 10
+    additions are allocated to the categories most under-represented relative
+    to how many answers each has, and inside each category the numeric answers
+    are taken first — q38, the one misattribution found by hand, was numeric,
+    so numbers are where the judge most needs checking. Ties break on qid.
+
+    The sample is therefore NOT representative of the 39: fees is deliberately
+    over-weighted. It is built to measure judge agreement, not to estimate a
+    correctness rate.
     """
     _, answered = load_run()
     by_qid = {r["qid"]: r for r in answered}
-    forced = ["q38"] + [r["qid"] for r in answered if r["category"] == "fees"]
-    picked = []
-    for qid in forced:
-        if qid in by_qid and qid not in picked:
-            picked.append(qid)
-    # then round-robin the remaining categories so no category is unrepresented
-    rest = {}
-    for r in answered:
-        if r["qid"] not in picked:
-            rest.setdefault(r["category"], []).append(r["qid"])
-    for cat in rest:
-        rest[cat].sort()
-    while len(picked) < n and any(rest.values()):
-        for cat in sorted(rest):
-            if rest[cat] and len(picked) < n:
-                picked.append(rest[cat].pop(0))
-    picked = picked[:n]
+
+    existing = []
+    if os.path.exists(SAMPLE_FILE):
+        existing = [g["qid"] for g in
+                    json.load(open(SAMPLE_FILE, encoding="utf-8"))["grades"]]
+        existing = [q for q in existing if q in by_qid]
+
+    if not existing:
+        forced = ["q38"] + [r["qid"] for r in answered if r["category"] == "fees"]
+        picked = []
+        for qid in forced:
+            if qid in by_qid and qid not in picked:
+                picked.append(qid)
+        rest = {}
+        for r in answered:
+            if r["qid"] not in picked:
+                rest.setdefault(r["category"], []).append(r["qid"])
+        for cat in rest:
+            rest[cat].sort()
+        while len(picked) < n and any(rest.values()):
+            for cat in sorted(rest):
+                if rest[cat] and len(picked) < n:
+                    picked.append(rest[cat].pop(0))
+        picked = picked[:n]
+    else:
+        picked = list(existing)
+        # how many of each category are still ungraded, and how short of
+        # proportional representation each category is
+        pool = {}
+        for r in answered:
+            if r["qid"] not in picked:
+                pool.setdefault(r["category"], []).append(r)
+        for cat in pool:  # numeric answers first, then by qid
+            pool[cat].sort(key=lambda r: (not numeric(r), r["qid"]))
+        total = len(answered)
+        while len(picked) < n and any(pool.values()):
+            # pick the category whose share of the sample most lags its share
+            # of the answered set
+            def deficit(cat):
+                have = sum(1 for q in picked if by_qid[q]["category"] == cat)
+                want = sum(1 for r in answered if r["category"] == cat)
+                return have / want
+            cat = min((c for c in pool if pool[c]), key=lambda c: (deficit(c), c))
+            picked.append(pool[cat].pop(0)["qid"])
 
     sheet = [{"qid": q, "category": by_qid[q]["category"],
               "question": by_qid[q]["question"],
               "answer": by_qid[q]["answer"],
               "sources": [h["url"] for h in by_qid[q]["retrieved"]],
+              "numeric": numeric(by_qid[q]),
               "grade": None} for q in picked]
     json.dump({"labels": list(LABELS), "grades": sheet},
               open(SAMPLE_FILE, "w"), indent=1)
-    print(f"{len(sheet)} questions written to {SAMPLE_FILE}")
-    for row in sheet:
-        print(f"  {row['qid']} [{row['category']}]")
+    added = [r for r in sheet if r["qid"] not in existing]
+    print(f"{len(sheet)} questions in {SAMPLE_FILE} "
+          f"({len(existing)} kept, {len(added)} added)")
+    for row in added:
+        print(f"  + {row['qid']} [{row['category']:11}] "
+              f"{'numeric' if row['numeric'] else '       '}")
 
 
 def cmd_run():
@@ -223,7 +274,8 @@ def cmd_agreement():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--sample", action="store_true")
+    p.add_argument("--sample", nargs="?", const=15, type=int,
+                   help="pick or extend the sample to this size")
     p.add_argument("--run", action="store_true")
     p.add_argument("--agreement", action="store_true")
     p.add_argument("--model", default=None, help="override the judge model")
@@ -231,7 +283,7 @@ if __name__ == "__main__":
     if a.model:
         pipeline.MODEL = a.model
     if a.sample:
-        cmd_sample()
+        cmd_sample(a.sample)
     elif a.run:
         cmd_run()
     elif a.agreement:
