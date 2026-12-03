@@ -1,0 +1,129 @@
+{
+ "grades": [
+  {
+   "qid": "q38",
+   "grade": "wrong",
+   "reason": "Incorrect currency rates and potentially misattributed NRN rate."
+  },
+  {
+   "qid": "q01",
+   "grade": "correct",
+   "reason": "NPR 200 registration fee and waived transaction fee are explicitly stated."
+  },
+  {
+   "qid": "q02",
+   "grade": "partially_correct",
+   "reason": "Correctly identifies that machine setup cost isn't provided, but misses the relevant POS merchant service charges (MSF)."
+  },
+  {
+   "qid": "q03",
+   "grade": "correct",
+   "reason": "All four FoneLoan charges are explicitly listed."
+  },
+  {
+   "qid": "q05",
+   "grade": "partially_correct",
+   "reason": "Rs. 500 minimum is correct, but misses the Rs. 15,000 threshold for earning savings interest."
+  },
+  {
+   "qid": "q06",
+   "grade": "partially_correct",
+   "reason": "Accrual conditions are correct, but quarterly payment frequency is specific to a scheme and shouldn't be generalized."
+  },
+  {
+   "qid": "q07",
+   "grade": "correct",
+   "reason": "NPR 1,000 enrollment fee is explicitly stated."
+  },
+  {
+   "qid": "q36",
+   "grade": "correct",
+   "reason": "All three prepayment rates and the fixed-rate condition match the housing loan passage."
+  },
+  {
+   "qid": "q37",
+   "grade": "correct",
+   "reason": "Loan administration fee of 0.75% is explicitly stated."
+  },
+  {
+   "qid": "q09",
+   "grade": "partially_correct",
+   "reason": "Documents listed are supported, but the answer omits other relevant documentation requirements."
+  },
+  {
+   "qid": "q18",
+   "grade": "correct",
+   "reason": "Eligibility checking procedure accurately matches the FAQ."
+  },
+  {
+   "qid": "q13",
+   "grade": "partially_correct",
+   "reason": "Lists several correct features but misses other available SmartBank features."
+  },
+  {
+   "qid": "q14",
+   "grade": "partially_correct",
+   "reason": "Initial setup is correct, but the actual Viber registration steps and OTP process are missing."
+  },
+  {
+   "qid": "q11",
+   "grade": "correct",
+   "reason": "All five Gen-N account documents match the passage."
+  },
+  {
+   "qid": "q19",
+   "grade": "correct",
+   "reason": "FoneLoan is explicitly described as collateral-free."
+  },
+  {
+   "qid": "q15",
+   "grade": "partially_correct",
+   "reason": "Correct general procedure, but omits OTP verification and entering the two micro-deposit amounts."
+  },
+  {
+   "qid": "q17",
+   "grade": "correct",
+   "reason": "NPR 100,000 maximum and 1\u201330-day tenure match exactly."
+  },
+  {
+   "qid": "q35",
+   "grade": "wrong",
+   "reason": "Gives the merchant payment procedure instead of the actual transaction dispute procedure."
+  },
+  {
+   "qid": "q40",
+   "grade": "correct",
+   "reason": "Normal closing time and extended weekday hours are supported."
+  },
+  {
+   "qid": "q43",
+   "grade": "correct",
+   "reason": "One-hour disbursement after loan approval is explicitly stated."
+  },
+  {
+   "qid": "q42",
+   "grade": "correct",
+   "reason": "Green PIN generation instructions accurately match the passage."
+  },
+  {
+   "qid": "q25",
+   "grade": "partially_correct",
+   "reason": "Overlooks references to foreign nationals and passport documentation, although eligibility isn't explicitly confirmed."
+  },
+  {
+   "qid": "q16",
+   "grade": "correct",
+   "reason": "Accurately describes the process for increasing the transaction limit."
+  },
+  {
+   "qid": "q22",
+   "grade": "correct",
+   "reason": "Correctly explains the virtual credit card and the difference in loan settlement requirements."
+  },
+  {
+   "qid": "q20",
+   "grade": "wrong",
+   "reason": "Claims other loan types aren't covered, despite the education loan passage containing prepayment conditions."
+  }
+ ]
+}

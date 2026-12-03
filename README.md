@@ -753,7 +753,75 @@ two raters and cannot estimate a correctness rate. With n=25 and four labels,
 kappa will still have a wide interval: enough to detect a badly broken judge,
 not enough to certify a good one.
 
-Agreement and the correctness breakdown are pending the hand grades.
+### Agreement: the judge is not usable
+
+All 25 were hand-graded, with a written reason per grade
+([data/hand_grades.json](data/hand_grades.json); the reasons are kept because
+they are what makes a disagreement readable).
+
+| | correct | partially correct | wrong | unsupported |
+|---|---:|---:|---:|---:|
+| hand | 14 | 8 | 3 | 0 |
+| judge (same 25) | 23 | 0 | 1 | 1 |
+
+- **raw agreement 0.600** (15/25)
+- **Cohen's kappa 0.167**
+
+That is poor — barely above chance for this label distribution — so the judge
+is **not used**, and the breakdown over all 39 is not reported as a
+correctness measure. The whole point of measuring agreement first was to be
+able to say that.
+
+The failure has a shape, and it is not randomness:
+
+- **9 of the 10 disagreements are the judge being more lenient**, 1 stricter.
+  It is biased, not noisy.
+- **The judge never once used `partially_correct`** — not on these 25, and
+  only once across all 39. Its working definition of `correct` is "every claim
+  I can check is in the passages", which is the *faithfulness* half of the
+  label. It does not ask whether the answer covered the question. Seven of the
+  eight answers hand-graded partially correct were called correct, and in each
+  case the judge's own reason confirms the claims it did check rather than
+  noticing what was left out (q05: the Rs. 500 minimum is right, the
+  Rs. 15,000 interest threshold in the same passage is missing; q15: the
+  verification steps are right, the OTP and the two micro-deposit amounts are
+  not there).
+- **Two of the three answers hand-graded wrong were called correct**, both for
+  the same reason: the judge accepted the answer's claim that the passages
+  lack something they contain (q20, prepayment, where the education loan
+  passage states the conditions) or answered-the-wrong-question (q35, which
+  gives the merchant payment procedure instead of the dispute procedure). The
+  rubric covers both cases in words; the model does not apply them.
+- It agreed on **q38**, the one misattribution found by hand — the most
+  obvious error in the set, where a fixed-deposit rate is quoted as a savings
+  rate. Catching the blatant case is not evidence of a usable grader.
+
+Collapsing to a binary (correct / not correct) does not rescue it: agreement
+0.640, kappa 0.199. On the 13 numeric answers it agreed on 9.
+
+Three readings are consistent with this, and the measurement does not separate
+them: the 7B model is too weak to grade; the rubric's four labels need the
+`partially_correct` boundary stated far more concretely than prose definitions
+manage; or completeness is simply not checkable from the passages without
+knowing what else the page said. The honest next step is a stronger judge on
+the *same* 25 hand grades — which is a second use of the same ground truth, so
+it measures that judge and nothing more.
+
+### What the hand grades say on their own
+
+They are 25 of 39, fee-weighted on purpose, so this is not a correctness rate
+for the pipeline. As a description of the sample:
+
+| label | n | what it looks like |
+|---|---:|---|
+| correct | 14 | fees and documents questions where the figure sits in one passage |
+| partially correct | 8 | right as far as it goes; omits a threshold, a step, or an OTP stage present in the retrieved passages |
+| wrong | 3 | q38 misattributed rate · q35 wrong procedure · q20 claims the passages lack what they state |
+
+The dominant failure is **incompleteness, not fabrication** — consistent with
+Phase 6d part 1, where 0 of 39 answers cited a URL that was not retrieved and
+all 45 numeric tokens appeared in the sources. The model is not inventing; it
+is under-reading passages it was handed.
 
 ## A labelling error the Phase 5 run exposed, and corrected
 

@@ -243,46 +243,79 @@ ALIASES = {
 }
 
 
-def cmd_ingest(path):
-    """Parse hand grades as pasted — "q14 correct", one per line.
+QID = re.compile(r"\b([Qq]\d+)\b")
+INDEX = re.compile(r"\s*\d*\s*[.)]?\s*")   # a list number ahead of the qid
 
-    Tolerates the spellings a person actually writes ("partially correct",
-    "partial"), ignores blank lines, bullets and a leading "qid grade" header,
-    and refuses anything it cannot map rather than guessing. Validates the
-    qids against the sample sheet and reports what is missing, so a partial
-    paste cannot be mistaken for a complete one.
+
+def split_label(rest):
+    """The longest label alias `rest` starts with, and whatever follows it.
+
+    Hand grades arrive as "q14 correct", as "q14 partially correct", and as a
+    pasted table row whose fourth column is the grader's reason. Trying the
+    longest alias first means "partially correct" is never read as "correct"
+    with a reason that begins "correct".
+    """
+    probe = rest.strip().lstrip(":-|\t ").strip()
+    low = probe.lower()
+    for alias in sorted(ALIASES, key=len, reverse=True):
+        if not low.startswith(alias):
+            continue
+        tail = probe[len(alias):]
+        if tail[:1].isalnum() or tail[:1] == "_":
+            continue                      # "correct" must not match "correctly"
+        return ALIASES[alias], tail.lstrip(" \t:;.|-\u2013\u2014").strip()
+    return None, None
+
+
+def cmd_ingest(path):
+    """Parse hand grades as pasted, and keep the grader's reasons.
+
+    Tolerates the shapes a person actually pastes: "q14 correct" one per line,
+    the spellings ("partially correct", "partial", "incorrect"), bullets, and
+    a numbered table row — "3<TAB>q02<TAB>partially_correct<TAB>because ...".
+    Anything after the label is kept verbatim as that grade's reason; the
+    reasons are never used to decide the label, only stored alongside it, so
+    the disagreements with the judge can be read rather than guessed at.
+
+    Refuses what it cannot map rather than guessing, validates the qids
+    against the sample sheet, and reports what is missing, so a partial paste
+    cannot be mistaken for a complete one.
     """
     expected = [g["qid"] for g in
                 json.load(open(SAMPLE_FILE, encoding="utf-8"))["grades"]]
-    grades, bad = {}, []
+    grades, bad, skipped = {}, [], []
     for raw in open(path, encoding="utf-8"):
-        line = raw.strip().lstrip("-*•").strip()
+        line = raw.strip().lstrip("-*\u2022").strip()
         if not line or line.startswith("#"):
             continue
-        parts = line.replace(":", " ").replace(",", " ").split()
-        if not parts or not re.fullmatch(r"[Qq]\d+", parts[0]):
-            bad.append(raw.rstrip())
+        m = QID.search(line)
+        if not m or not INDEX.fullmatch(line[:m.start()].replace("\t", " ")):
+            skipped.append(raw.rstrip())   # prose, a header row, a stray line
             continue
-        qid = parts[0].lower()
-        label = ALIASES.get(" ".join(parts[1:]).lower().strip("."))
+        label, reason = split_label(line[m.end():])
         if label is None:
-            bad.append(raw.rstrip())
+            bad.append(raw.rstrip())       # a grade line we could not read
             continue
-        if qid in grades and grades[qid] != label:
+        qid = m.group(1).lower()
+        if qid in grades and grades[qid]["grade"] != label:
             raise SystemExit(f"{qid} graded twice, differently: "
-                             f"{grades[qid]} then {label}")
-        grades[qid] = label
+                             f"{grades[qid]['grade']} then {label}")
+        grades.setdefault(qid, {"grade": label, "reason": reason})
 
     unknown = sorted(set(grades) - set(expected))
     missing = [q for q in expected if q not in grades]
     for line in bad:
         print(f"  could not parse: {line!r}")
+    for line in skipped:
+        print(f"  ignored (no question id): {line[:70]!r}")
     if unknown:
         print(f"  not in the sample sheet: {unknown}")
-    print(f"parsed {len(grades)} of {len(expected)} sampled questions")
+    withreason = sum(1 for g in grades.values() if g["reason"])
+    print(f"parsed {len(grades)} of {len(expected)} sampled questions, "
+          f"{withreason} with a reason")
     if missing:
         print(f"still ungraded ({len(missing)}): {' '.join(missing)}")
-    json.dump({"grades": [{"qid": q, "grade": grades[q]} for q in expected
+    json.dump({"grades": [{"qid": q, **grades[q]} for q in expected
                           if q in grades]},
               open(HAND_FILE, "w"), indent=1)
     print(f"written to {HAND_FILE}")
@@ -302,8 +335,9 @@ def cmd_agreement():
     if not os.path.exists(HAND_FILE):
         raise SystemExit(f"{HAND_FILE} not found — hand grades go there, as "
                          f'{{"grades": [{{"qid": "q01", "grade": "correct"}}, …]}}')
-    hand = {g["qid"]: g["grade"] for g in
-            json.load(open(HAND_FILE, encoding="utf-8"))["grades"]}
+    hand_rec = {g["qid"]: g for g in
+                json.load(open(HAND_FILE, encoding="utf-8"))["grades"]}
+    hand = {q: g["grade"] for q, g in hand_rec.items()}
     judged = {g["qid"]: g for g in
               json.load(open(JUDGE_FILE, encoding="utf-8"))["grades"]}
     pairs = [(q, hand[q], judged[q]["label"]) for q in sorted(hand)
@@ -329,6 +363,12 @@ def cmd_agreement():
     for q, x, y in pairs:
         mark = "ok " if x == y else "DIFF"
         print(f"  {mark} {q:4} {x:18} -> {y:18} {judged[q]['reason'][:60]}")
+        if x != y:
+            # both sides' reasoning, for reading the disagreement rather than
+            # guessing at it
+            if hand_rec[q].get("reason"):
+                print(f"         hand:  {hand_rec[q]['reason']}")
+            print(f"         judge: {judged[q]['reason']}")
     print("\nconfusion (rows = hand, cols = judge):")
     cats = sorted(set(h) | set(j))
     print("            " + "".join(f"{c[:9]:>11}" for c in cats))
