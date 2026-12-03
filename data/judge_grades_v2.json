@@ -1,0 +1,844 @@
+{
+ "judge_model": "ollama:qwen2.5:7b",
+ "graded_run": "ollama:qwen2.5:7b",
+ "design": "two binary calls, label derived",
+ "grades": [
+  {
+   "qid": "q01",
+   "category": "fees",
+   "seconds": 146.85531583300326,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "registration fee amount",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "transaction fee status",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q02",
+   "category": "fees",
+   "seconds": 70.03951608401258,
+   "parse_failed": false,
+   "label": "unsupported",
+   "faithful": false,
+   "problem": "absent",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "cost of getting a card swipe machine for a store",
+     "in_passages": false,
+     "in_answer": true
+    }
+   ],
+   "reason": "The passages do not contain any information about the cost of getting a card swipe machine for a store. The provided answer correctly states that the passages do not have this specific information."
+  },
+  {
+   "qid": "q03",
+   "category": "fees",
+   "seconds": 62.710216042003594,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "charges involved in availing Nabil FoneLoan Service",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "processing fee",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "interest on the principal until the maturity date",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "daily interest on the remaining payable after the maturity date until the loan is fully settled",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "late fee charges if the loan is overdue",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q05",
+   "category": "fees",
+   "seconds": 28.978215542039834,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "minimum balance requirement",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "benefit of maintaining a higher balance",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q06",
+   "category": "fees",
+   "seconds": 31.351225874968804,
+   "parse_failed": false,
+   "label": "partially_correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": false,
+   "missing": [
+    "What is the minimum balance requirement?"
+   ],
+   "requirements": [
+    {
+     "item": "When does interest begin to accrue?",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "What is the minimum balance requirement?",
+     "in_passages": true,
+     "in_answer": false
+    },
+    {
+     "item": "What is the interest payment frequency?",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "omits: What is the minimum balance requirement?"
+  },
+  {
+   "qid": "q07",
+   "category": "fees",
+   "seconds": 37.60586837498704,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "payment required for application",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "specific fee amount",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "who charges the fee",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "the fee is for joining the certificate course",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q09",
+   "category": "documents",
+   "seconds": 30.115199083054904,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "identification and other documentation",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "citizenship/passport or foreign passport",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "photograph",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "signature specimen",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "government regulations",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q11",
+   "category": "documents",
+   "seconds": 26.261607166961767,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Application form",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "PP size Photograph",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Citizenship/Passport",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Location Map",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Signature Specimen",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q13",
+   "category": "features",
+   "seconds": 55.553876082994975,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Easy Access of your Account Information",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Scan and Pay using your QR or share your QR to receive payments",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Intra & Inter Bank Fund Transfer",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Top-up Facility",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Merchant Payment",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Utility Bill Payments",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Biometrics Login",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Forgot Password",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q14",
+   "category": "process",
+   "seconds": 40.85199312499026,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "start by subscribing to Nabil Bank\u2019s Public Account within the Viber app",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "start a conversation with the bank by sending a 'Hi' or 'Hello' message",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "bring up the interactive menus",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "use various banking services through Viber Banking",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "register for Mobile Banking if not already registered",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q15",
+   "category": "process",
+   "seconds": 43.70564804202877,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Go to the 'Bank Account > Manage Account' section in the app.",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Click on the pending bank account in the list and select the 'Self-Verify Account' option.",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Follow the automated process, which includes receiving an OTP on your verified mobile number and email address.",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Verify the micro-deposits sent to your account.",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Once verified, your account will be activated for normal transactions.",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q16",
+   "category": "process",
+   "seconds": 40.97586104198126,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "visit the bank",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "fill out a downloaded form",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "go to the 'update limit' option within the manage account section",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q17",
+   "category": "features",
+   "seconds": 30.475132333987858,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "loan amount up to NPR 1, 00,000",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "loan tenure ranging from 1 day to 30 days",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q18",
+   "category": "eligibility",
+   "seconds": 41.035039540962316,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "eligibility check through NabilSmartBank",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "visibility of FoneLoan icon",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "clicking on FoneLoan icon for registration",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "applying for Nabil FoneLoan",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q19",
+   "category": "eligibility",
+   "seconds": 30.056948750978336,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "security needed for foneloan",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q20",
+   "category": "process",
+   "seconds": 107.13122199999634,
+   "parse_failed": true,
+   "label": null,
+   "reason": "faithfulness output unparseable (Unterminated string starting at: line 1 column 49 (char 48))",
+   "raw": "{ \"faithful\": true, \"problem\": \"none\",\"reason\": \"The answer correctly states that prepayment of the loan is not allowed for Nabil FoneLoan, as stated in the first passage. It also correctly mentions that prepayment change will not be applicable in case of visa rejection for auto loans, as stated in "
+  },
+  {
+   "qid": "q22",
+   "category": "features",
+   "seconds": 38.695398000010755,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "contactless, paper-free banking service",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "virtual credit card linked to a loan",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "unlike traditional credit cards which allow multiple transactions within a credit limit",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "each loan to be settled completely before another can be applied for",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q25",
+   "category": "eligibility",
+   "seconds": 38.893795959011186,
+   "parse_failed": false,
+   "label": "unsupported",
+   "faithful": false,
+   "problem": "absent",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Eligibility for non-Nepalese citizens to open accounts at Nabil Bank",
+     "in_passages": false,
+     "in_answer": true
+    },
+    {
+     "item": "Specific account types mentioned",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Steps to apply for an account",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Documents required for account opening",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Contact information for further inquiries",
+     "in_passages": false,
+     "in_answer": true
+    }
+   ],
+   "reason": "The passages do not provide any information about the eligibility of non-Nepalese citizens to open accounts at Nabil Bank. The answer introduces a new claim that is not present in the provided passages."
+  },
+  {
+   "qid": "q35",
+   "category": "process",
+   "seconds": 37.698489625006914,
+   "parse_failed": false,
+   "label": "wrong",
+   "faithful": false,
+   "problem": "misattributed",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "payment went wrong",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "procedure for paying to merchants",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "contact Nabil Bank's customer care",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "customer care contact number",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "customer care email",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "The passage states that the customer should follow the procedure for paying to merchants as described in [passage 3], but it does not mention that the issue persists. The passage [passage 4] discusses what to do if the merchant does not get the transaction slip, which can be assumed as a failed transaction and needs to be re-done. However, this information is not present in the given answer."
+  },
+  {
+   "qid": "q36",
+   "category": "fees",
+   "seconds": 53.51227437501075,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Nabil Bank charges a prepayment fee for early repayment of home loans",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "The fee rate depends on the time period since the loan disbursement",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Within 2 years: 0.75% of the prepaid amount",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "From 2 to 5 years: 0.375% of the prepaid amount",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "After 5 years: 0.15% of the prepaid amount",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "For fixed interest rate loans, the prepayment fee is 0.75% of the prepaid amount",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q37",
+   "category": "fees",
+   "seconds": 43.59714074997464,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Loan Administration Fee",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Fee rate",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "0.75% of the loan amount",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q38",
+   "category": "fees",
+   "seconds": 54.28065004199743,
+   "parse_failed": false,
+   "label": "wrong",
+   "faithful": false,
+   "problem": "contradicted",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "current interest rates for savings accounts",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "USD savings account rate",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "rates for other currencies (GBP, EUR, AUD)",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "NRN savings account rate",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "The passage states that the interest rate for USD savings accounts is 1.50%, but the Nabil NRN Savings Account has a higher interest rate, as mentioned in passage 1: 'Higher Interest Rate with secured investment avenues.' Additionally, the passage 3 states that the interest rate for USD savings accounts is 2.25%, not 1.50%. The answer incorrectly states the interest rates for USD and NRN savings accounts, which contradicts the information provided in the passages. }"
+  },
+  {
+   "qid": "q40",
+   "category": "process",
+   "seconds": 51.06161820900161,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Shut time on weekdays",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Extended hours for some branches",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Specific branch hours",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Reference to the Nabil Bank website",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Contact the bank directly",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q42",
+   "category": "process",
+   "seconds": 59.15410100098234,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Insert your Nabil Card into the ATM",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Select your preferred language",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Use the 'Generate OTP for PIN' option",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Receive the OTP on your registered mobile number",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Re-insert your card",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Re-select your preferred language",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Enter the OTP in the 'Enter OTP to change your PIN' option",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Set/Reset the desired PIN and confirm",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Remove the card after the PIN change is successful",
+     "in_passages": true,
+     "in_answer": true
+    },
+    {
+     "item": "Refer to the provided link for detailed steps",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  },
+  {
+   "qid": "q43",
+   "category": "features",
+   "seconds": 35.56844162399648,
+   "parse_failed": false,
+   "label": "correct",
+   "faithful": true,
+   "problem": "none",
+   "complete": true,
+   "missing": [],
+   "requirements": [
+    {
+     "item": "Time to receive funds",
+     "in_passages": true,
+     "in_answer": true
+    }
+   ],
+   "reason": "complete"
+  }
+ ]
+}

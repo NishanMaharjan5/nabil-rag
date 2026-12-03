@@ -9,5 +9,6 @@ data/*
 !data/hand_grade_sheet.md
 !data/hand_grades.json
 !data/judge_grades.json
+!data/judge_grades_v2.json
 __pycache__/
 .env

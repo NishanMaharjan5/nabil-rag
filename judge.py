@@ -4,8 +4,11 @@ LLM-as-judge for answer correctness, plus agreement against hand grades.
 Usage:
     python judge.py --sample [N]      pick/extend the sample to N (default 15)
     python judge.py --run             run the judge over every answered question
+    python judge.py --run2            run the two-call judge over the sample
     python judge.py --ingest FILE     read pasted hand grades, normalise, validate
-    python judge.py --agreement       compare the judge against data/hand_grades.json
+    python judge.py --agreement [FILE]
+                                      compare a judge run against
+                                      data/hand_grades.json
 
 The judge sees the question, the retrieved passages and the answer. It does
 NOT see the eval set's expected_url, the hand grades, or whether retrieval
@@ -243,6 +246,185 @@ ALIASES = {
 }
 
 
+JUDGE2_FILE = os.path.join("data", "judge_grades_v2.json")
+
+# ---------------------------------------------------------------------------
+# Judge v2: two binary calls, labels derived mechanically
+#
+# v1 asked for one four-way label and scored kappa 0.167 against 25 hand
+# grades. Its failure had a shape: it checked faithfulness and ignored
+# coverage, and never once used partially_correct. So the judgment is split
+# into the two questions it was conflating, each a yes/no with its own call
+# and its own schema, and the four labels are computed from the answers
+# instead of being asked for.
+#
+# One principled redesign, one measurement. The same 25 hand grades are the
+# yardstick a second time, which makes the result weaker evidence than the
+# first run -- see the README.
+# ---------------------------------------------------------------------------
+
+FAITHFUL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "faithful": {"type": "boolean"},
+        "problem": {"type": "string",
+                    "enum": ["none", "contradicted", "misattributed",
+                             "absent"]},
+        "reason": {"type": "string"},
+    },
+    "required": ["faithful", "problem", "reason"],
+    "additionalProperties": False,
+}
+
+FAITHFUL_SYSTEM = """You check one thing: is every factual claim in the \
+answer stated in the source passages, and attached to the right product?
+
+Answer faithful=true if every claim is in the passages and describes the \
+thing the answer says it describes. Answer faithful=false otherwise, and say \
+which kind of problem it is:
+
+- contradicted: a claim conflicts with what a passage says.
+- misattributed: the figure or rule is in the passages, but it belongs to a \
+different product, currency, account type or scheme than the answer attaches \
+it to -- or a product-specific figure is stated as a general one.
+- absent: a claim does not appear in the passages at all.
+
+Check numbers digit by digit, and check what each number is attached to.
+
+Judge only against the passages shown. Do not use your own knowledge of \
+banking, of Nepal, or of what this bank's website probably says.
+
+Do NOT judge whether the answer is complete. If the answer leaves something \
+out, or says the passages do not cover something, that is a coverage \
+question and is checked separately. An answer that states only part of what \
+the passages contain is still faithful, as long as the part it states is \
+right."""
+
+COMPLETE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "requirements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "item": {"type": "string"},
+                    "in_passages": {"type": "boolean"},
+                    "in_answer": {"type": "boolean"},
+                },
+                "required": ["item", "in_passages", "in_answer"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["requirements"],
+    "additionalProperties": False,
+}
+
+COMPLETE_SYSTEM = """You check one thing: does the answer include everything \
+the question asks for that the passages actually contain?
+
+Work in two steps.
+
+1. List what the question requires -- one item per distinct piece of \
+information a complete answer would state. Be concrete: a specific fee, a \
+threshold, a document, a step, a time limit, an eligibility rule. Do not \
+invent requirements the question does not ask for.
+
+2. For each item, say whether the passages contain it (in_passages) and \
+whether the answer states it (in_answer).
+
+Judge only against the passages shown. An item the question asks for but the \
+passages do not contain is in_passages=false -- the answer cannot be blamed \
+for omitting it, and you should still list it.
+
+If the answer says the passages do not cover something that they do cover, \
+that item is in_passages=true and in_answer=false.
+
+Do not judge whether the answer's claims are correct; that is checked \
+separately."""
+
+
+def judge_two(question, hits, text):
+    """Two binary calls; the four-way label is computed, never asked for."""
+    passages = pipeline.format_passages(hits)
+    prompt = (f"Customer question:\n{question}\n\n"
+              f"Source passages the answer was written from:\n{passages}\n\n"
+              f"Answer to check:\n{text}")
+    out = {"seconds": 0.0, "parse_failed": False}
+
+    (raw, _, s1), _ = pipeline.call_model(
+        FAITHFUL_SYSTEM, prompt, schema=FAITHFUL_SCHEMA, effort="low")
+    out["seconds"] += s1
+    try:
+        faith = json.loads(raw)
+        assert isinstance(faith.get("faithful"), bool)
+    except (json.JSONDecodeError, AssertionError) as e:
+        return {**out, "label": None, "parse_failed": True,
+                "reason": f"faithfulness output unparseable ({e})",
+                "raw": raw[:300]}
+
+    (raw, _, s2), _ = pipeline.call_model(
+        COMPLETE_SYSTEM, prompt, schema=COMPLETE_SCHEMA, effort="low")
+    out["seconds"] += s2
+    try:
+        comp = json.loads(raw)
+        reqs = comp["requirements"]
+        assert isinstance(reqs, list)
+    except (json.JSONDecodeError, KeyError, AssertionError) as e:
+        return {**out, "label": None, "parse_failed": True,
+                "reason": f"completeness output unparseable ({e})",
+                "raw": raw[:300]}
+
+    # derived, not asked for: a gap is an item the passages have and the
+    # answer does not state
+    missing = [r["item"] for r in reqs
+               if r.get("in_passages") and not r.get("in_answer")]
+    complete = not missing
+
+    if not faith["faithful"]:
+        label = "unsupported" if faith.get("problem") == "absent" else "wrong"
+    else:
+        label = "correct" if complete else "partially_correct"
+
+    return {**out, "label": label, "faithful": faith["faithful"],
+            "problem": faith.get("problem"), "complete": complete,
+            "missing": missing, "requirements": reqs,
+            "reason": (faith["reason"] if not faith["faithful"]
+                       else ("complete" if complete
+                             else "omits: " + "; ".join(missing)))}
+
+
+def cmd_run2(only_sampled=True):
+    """Run the two-call judge. Default scope is the hand-graded sample only:
+    the point of this run is the agreement figure, and running the other 14
+    would spend inference on numbers nothing can check."""
+    model, answered = load_run()
+    if only_sampled:
+        keep = {g["qid"] for g in
+                json.load(open(SAMPLE_FILE, encoding="utf-8"))["grades"]}
+        answered = [r for r in answered if r["qid"] in keep]
+    print(f"judging {len(answered)} answers from a {model} run\n"
+          f"judge model: {pipeline.MODEL} (two calls per answer)\n")
+    by_id = chunks_by_id()
+    grades, t0 = [], time.perf_counter()
+    for r in answered:
+        v = judge_two(r["question"], hits_of(r, by_id), r["answer"])
+        grades.append({"qid": r["qid"], "category": r["category"], **v})
+        print(f"  {r['qid']} [{r['category']:11}] {str(v['label']):18}"
+              f"{v['seconds']:5.1f}s  {v['reason'][:62]}")
+    bad = [g for g in grades if g["parse_failed"]]
+    print(f"\njudge JSON unparseable: {len(bad)}/{len(grades)}")
+    for g in bad:
+        print(f"  {g['qid']}: {g['reason']}  raw={g.get('raw','')[:100]!r}")
+    print(f"total {time.perf_counter() - t0:.0f}s, "
+          f"median {statistics.median(g['seconds'] for g in grades):.1f}s each")
+    json.dump({"judge_model": pipeline.MODEL, "graded_run": model,
+               "design": "two binary calls, label derived",
+               "grades": grades}, open(JUDGE2_FILE, "w"), indent=1)
+    print(f"written to {JUDGE2_FILE}")
+
+
 QID = re.compile(r"\b([Qq]\d+)\b")
 INDEX = re.compile(r"\s*\d*\s*[.)]?\s*")   # a list number ahead of the qid
 
@@ -331,7 +513,7 @@ def kappa(a, b):
     return po, (po - pe) / (1 - pe) if pe != 1 else float("nan")
 
 
-def cmd_agreement():
+def cmd_agreement(path=JUDGE_FILE):
     if not os.path.exists(HAND_FILE):
         raise SystemExit(f"{HAND_FILE} not found — hand grades go there, as "
                          f'{{"grades": [{{"qid": "q01", "grade": "correct"}}, …]}}')
@@ -339,7 +521,8 @@ def cmd_agreement():
                 json.load(open(HAND_FILE, encoding="utf-8"))["grades"]}
     hand = {q: g["grade"] for q, g in hand_rec.items()}
     judged = {g["qid"]: g for g in
-              json.load(open(JUDGE_FILE, encoding="utf-8"))["grades"]}
+              json.load(open(path, encoding="utf-8"))["grades"]}
+    print(f"judge grades: {path}")
     pairs = [(q, hand[q], judged[q]["label"]) for q in sorted(hand)
              if q in judged and judged[q]["label"] is not None]
     missing = sorted(set(hand) - {q for q, _, _ in pairs})
@@ -383,7 +566,12 @@ if __name__ == "__main__":
     p.add_argument("--sample", nargs="?", const=15, type=int,
                    help="pick or extend the sample to this size")
     p.add_argument("--run", action="store_true")
-    p.add_argument("--agreement", action="store_true")
+    p.add_argument("--run2", action="store_true",
+                   help="the two-call judge, over the hand-graded sample")
+    p.add_argument("--agreement", nargs="?", const=JUDGE_FILE,
+                   metavar="JUDGE_FILE",
+                   help=f"compare a judge run against {HAND_FILE} "
+                        f"(default {JUDGE_FILE})")
     p.add_argument("--ingest", metavar="FILE",
                    help="read pasted hand grades into "
                         + HAND_FILE)
@@ -397,7 +585,9 @@ if __name__ == "__main__":
         cmd_sample(a.sample)
     elif a.run:
         cmd_run()
+    elif a.run2:
+        cmd_run2()
     elif a.agreement:
-        cmd_agreement()
+        cmd_agreement(a.agreement)
     else:
-        p.error("give --sample, --run, --ingest or --agreement")
+        p.error("give --sample, --run, --run2, --ingest or --agreement")

@@ -823,6 +823,100 @@ Phase 6d part 1, where 0 of 39 answers cited a URL that was not retrieved and
 all 45 numeric tokens appeared in the sources. The model is not inventing; it
 is under-reading passages it was handed.
 
+### Judge v2 — two binary calls, with the label derived
+
+One principled redesign off the v1 diagnosis, one measurement, no iterating —
+the same rule the gate prompt got. v1 conflated two questions into one
+four-way label, so v2 asks them separately, each its own call with its own
+schema, and the label is computed in Python rather than requested:
+
+| call | asks | schema |
+|---|---|---|
+| faithfulness | is every claim in the passages, and attached to the right product? | `faithful` bool + `problem` ∈ none/contradicted/misattributed/absent |
+| completeness | list what the question requires, then mark each item `in_passages` / `in_answer` | array of items; **no** boolean asked for |
+
+`complete` is derived as "no item the passages contain and the answer omits".
+The four labels follow mechanically: unfaithful+absent → `unsupported`,
+unfaithful otherwise → `wrong`, faithful+complete → `correct`,
+faithful+incomplete → `partially_correct`. The faithfulness call is told
+explicitly not to judge coverage, and that an answer stating only part of what
+the passages contain is still faithful.
+
+**This is a second use of the same 25 hand grades, so the result is weaker
+evidence than the first measurement.** The first run was a clean test: the
+judge was built before the grades existed. This one was built after reading
+where v1 failed, and v1's failures were read off these same items. Nothing
+here was tuned per-question, and the one obvious carve-out was deliberately
+not made (see q20 below) — but the design was chosen with knowledge of the
+yardstick, and no amount of care undoes that. Only fresh hand grades can test
+v2 properly.
+
+| | raw agreement | Cohen's kappa |
+|---|---:|---:|
+| v1, one four-way label | 0.625 | 0.188 |
+| v2, two binary calls | **0.708** | **0.436** |
+
+(Both on the 24 items v2 could grade, so the v1 figures differ slightly from
+the 25-item run above.) Bootstrap 95% interval on v2's kappa: **0.14 to
+0.71** — the point estimate moved a long way, and the interval still spans
+"useless" to "good". n=24 cannot settle it.
+
+**The first parse failure in the project.** q20's faithfulness call returned a
+truncated JSON string (`Unterminated string`), so q20 has no v2 label. 1 of 25
+calls, counted and not retried, same rule as the gate. The gate held 50/50 and
+v1 held 39/39; the difference here is that v2's prompts ask for free-text
+reasons and a requirement list, so the outputs are long enough to hit the
+generation cap.
+
+Confusion (rows = hand, cols = judge):
+
+| | correct | partially | unsupported | wrong |
+|---|---:|---:|---:|---:|
+| correct (14) | 14 | 0 | 0 | 0 |
+| partially correct (8) | 5 | 1 | 2 | 0 |
+| wrong (2 gradable) | 0 | 0 | 0 | 2 |
+
+What improved, and it is not nothing:
+
+- **Both hand-wrong answers it could grade came back wrong** — q38's
+  misattributed rate and q35's wrong-procedure answer. v1 caught 1 of 3.
+- **It used `partially_correct`**, once (q06, omitting the minimum balance),
+  having never used it in 39 v1 grades.
+- **Two disagreements are now in the strict direction** (q02 and q25, called
+  `unsupported`), where v1's 10 disagreements ran 9 lenient to 1 strict.
+
+What did not improve, and the requirement lists say exactly why. Across the 24
+answers the completeness call listed **98 requirement items** — a median of 4
+per answer, concrete and mostly well-chosen — and marked **exactly one** of
+them `in_answer: false`. The per-item check is a near-constant yes. On q15 it
+listed "receiving an OTP on your mobile" and "verify the micro-deposits sent
+to your account" as requirements, which is precisely what the hand grade says
+the answer omits, and then marked both as present in the answer. The
+decomposition did not remove the leniency; it pushed it down one level of
+structure, from a four-way label to a boolean per item, where it is now at
+least visible. Listing what the question requires is a task this model can
+do. Checking a list against a text it was also given is not.
+
+One residual disagreement is the design working as specified rather than
+failing: q20's answer claims the passages lack prepayment conditions that the
+education loan passage states. Under this split that is a coverage failure,
+not a faithfulness one, so v2 would call it `partially_correct` where the hand
+grade says `wrong`. A carve-out routing "wrongly denies the passages cover X"
+to `wrong` would have raised agreement, and would have been written after
+seeing the grade it fixes, so it was not written.
+
+Cost of the redesign: **41s median per answer against v1's 12.9s**, 1129s of
+inference for 24 answers. Two calls, both producing longer output.
+
+**Verdict: kappa 0.436 is better than chance-adjacent and still not good
+enough to use.** The judge is not run over the 39 as a correctness measure,
+and this is where the judge work stops — a third design tested against these
+same 25 grades would be fitting a grader to a yardstick I have now read twice.
+What the project needs next is not a better judge prompt but more ground
+truth: a second hand-graded sample, drawn from the 14 answers never graded,
+with v2 run on it unchanged. Until then the only correctness figures this
+project can stand behind are the 25 hand grades.
+
 ## A labelling error the Phase 5 run exposed, and corrected
 
 **q46 "whats the minimum age to get a credit card" was labelled out-of-scope
