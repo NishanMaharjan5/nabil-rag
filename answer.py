@@ -124,7 +124,20 @@ stating a fee, rate, age, amount, document, step or eligibility rule ends \
 with a bracketed URL.
 - If the passages only partly answer the question, answer that part and say \
 plainly what they do not cover.
-- Be brief. Two or three sentences is usually right.
+- A line beginning "- " is one item of a list on the page, and an indented \
+one belongs to the item above it. If the passages give several ALTERNATIVE \
+ways to do something — "either of the procedures below", separate routes the \
+customer picks between — present them as options, not as one sequence of \
+steps. Only call something a sequence if the passage presents it as one.
+- If the passages list the requirements, documents, fees or eligibility rules \
+the question asks about, give that list. Never summarise a list that is in \
+front of you as "varies", "depends on the type" or "contact the bank": if a \
+passage names five documents, name the five.
+- Answer only what was asked. Do not bring in other products or accounts \
+unless the question is ambiguous about which one it means, in which case say \
+which one you are answering for.
+- Be brief. Two or three sentences is usually right, but a list the question \
+asks for is not padding — give it in full.
 - Do not open with pleasantries or restate the question."""
 
 
