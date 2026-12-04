@@ -1572,3 +1572,24 @@ In context: ~0.7s of reranking against a ~12s gate and ~13s of generation is
 **under 3% of what a customer waits for**, for +1 question at recall@5 and
 +0.02 MRR. That is a real trade, not a free one, and it is the user's call —
 **the server's mode was not changed.**
+
+### Adopted: rerank_b is the default, with one known regression
+
+`RETRIEVAL_MODE` now defaults to `rerank_b`. The reranker is warmed at server
+startup alongside the embedder, so the demo's first question does not pay the
+3.2s model load plus a cold first call.
+
+**Known regression, carried knowingly: q41 "can i rent a vault for my
+jewellery" no longer retrieves its answer at all.** Under dense,
+`/product/safe-deposit-locker` was at rank 4 (cosine 0.3968). Under rerank_b
+the cross-encoder promotes `calculator#1` (cosine 0.3534) to rank 2 and the
+locker page falls outside the top 5. That page is the question's only
+acceptable URL, so the gate is never shown the answer and will refuse — the
+same failure shape as the SWIFT bug, now reintroduced on a different question
+while fixing two others. It is the model's judgment, not a candidate-set
+problem: the locker page is in the candidate set and the cross-encoder scored
+it below a loan calculator.
+
+Net effect of adopting, on the frozen 46: q10 and q27 answerable where they
+were not, q41 unanswerable where it was, recall@5 44 → 45, recall@1 32 → 34,
+recall@3 41 → 40, MRR@5 0.808 → 0.830, and ~710ms added to every question.

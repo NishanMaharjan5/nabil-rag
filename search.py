@@ -35,10 +35,15 @@ PREVIEW_CHARS = 200
 
 # "hybrid" fuses BM25 with the dense ranking; "dense" is the original
 # behaviour, kept so the two can be measured against each other.
-# Default is "dense". "hybrid" FAILED its pre-registered test: it lost three
-# questions at recall@5 (44 -> 41 of 46), tripping the stopping rule, and it
-# did not fix the SWIFT query it was built for. The rejected code stays,
-# because the result is worth keeping and recall@1 genuinely improved.
+# Default is "rerank_b", adopted in Phase 7d: recall@5 45/46 against dense's
+# 44/46, MRR@5 0.830 against 0.808, at ~719ms per query against ~9ms. It is
+# also the only mode that retrieves the SWIFT chunk. One known regression
+# came with it — q41, below.
+#
+# "hybrid" FAILED its pre-registered test: it lost three questions at recall@5
+# (44 -> 41 of 46), tripping the stopping rule, and did not fix the SWIFT
+# query it was built for. The rejected code stays, because the result is worth
+# keeping and recall@1 genuinely improved.
 #
 #   dense     cosine over the whole index
 #   hybrid    BM25 fused with dense by RRF (rejected, Phase 7c)
@@ -47,7 +52,7 @@ PREVIEW_CHARS = 200
 #
 # Set RETRIEVAL_MODE to reproduce any of them. See the README.
 MODES = ("dense", "hybrid", "rerank_a", "rerank_b")
-RETRIEVAL_MODE = os.environ.get("RETRIEVAL_MODE", "dense")
+RETRIEVAL_MODE = os.environ.get("RETRIEVAL_MODE", "rerank_b")
 
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_DEPTH_A = 40        # dense candidates fed to the reranker in mode A

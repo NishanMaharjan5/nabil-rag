@@ -74,6 +74,11 @@ async def lifespan(app):
     # retrieval than the rest.
     STATE["embedder"].encode(["warm up"], convert_to_numpy=True,
                              normalize_embeddings=True)
+    # Same reasoning for the reranker, which costs more: 3.2s to load and a
+    # first-call penalty on top. Lazily loading it would charge the demo's
+    # first question for both.
+    if retrieval.RETRIEVAL_MODE.startswith("rerank"):
+        retrieval.reranker().predict([("warm up", "warm up")])
     yield
     STATE.clear()
 
