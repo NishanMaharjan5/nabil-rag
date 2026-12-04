@@ -31,7 +31,12 @@ PREVIEW_CHARS = 200
 
 # "hybrid" fuses BM25 with the dense ranking; "dense" is the original
 # behaviour, kept so the two can be measured against each other.
-RETRIEVAL_MODE = os.environ.get("RETRIEVAL_MODE", "hybrid")
+# Default is "dense" because hybrid FAILED its pre-registered test: it lost
+# three questions at recall@5 (44 -> 41 of 46), tripping the stopping rule,
+# and it did not fix the SWIFT query it was built for. The code stays, since
+# the result is worth keeping and recall@1 genuinely improved — flip this word
+# or set RETRIEVAL_MODE=hybrid to reproduce the measurement. See the README.
+RETRIEVAL_MODE = os.environ.get("RETRIEVAL_MODE", "dense")
 
 RRF_K = 60            # the standard default. Deliberately not tuned: a
                       # smaller k rewards lexical rank 1 much more, which

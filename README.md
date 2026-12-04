@@ -1269,3 +1269,90 @@ BM25 scoring touches only the postings for the query's handful of tokens.
 recall@5, stop and report rather than continuing. And the SWIFT query is not
 allowed to be tuned for — if it still fails under untuned RRF, that gets
 reported as a failure.
+
+### Result: hybrid failed the test, twice over. Not adopted.
+
+Both runs on the same 748-chunk index, same frozen 46. The dense re-run
+reproduced the step-3 numbers exactly, so the comparison is clean.
+
+| mode | recall@1 | recall@3 | recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| dense | 32/46 **0.696** | 41/46 **0.891** | 44/46 **0.957** | **0.808** |
+| hybrid (BM25 + RRF k=60) | 35/46 **0.761** | 39/46 **0.848** | 41/46 **0.891** | **0.811** |
+
+**The stopping rule fired.** Hybrid loses three questions at recall@5, and the
+rule allowed one. Work stopped there: the server was not restarted on hybrid
+and nothing was tuned to recover it.
+
+**And the fix does not fix the bug it was built for.** For "what is the swift
+code of nabil bank", `contactus#0` — the chunk holding `SWIFT Code NARBNPKA` —
+lands at **BM25 rank 11**, fused rank **35**. Still nowhere near the top 5.
+The hybrid top five is instead led by two chunks of
+`/service/terms-and-conditions-for-generative-ai-rfp`, which are BM25 ranks 1
+and 2 because that page mentions SWIFT in its payment instructions and matches
+more of the query's words. BM25 found "swift" and handed back the wrong
+document.
+
+#### Where the prediction was wrong, and how
+
+| prediction | actual | verdict |
+|---|---|---|
+| recall@5 44 or 45, not below 44 | **41** | **wrong**, and outside the stopping rule |
+| recall@1 31-34 questions | **35** | **wrong**, better than predicted |
+| recall@3 40-42 | 39 | **wrong**, just outside |
+| MRR@5 0.78-0.84 | 0.811 | right |
+| q10 fixed, q27 not | **both fixed** (q10 None→1, q27 None→5) | half right |
+| SWIFT chunk at BM25 rank ~1, fused rank 2-4 | **BM25 rank 11, fused 35** | **wrong on the mechanism, not just the outcome** |
+| added latency under 5ms | **+0.9ms** | right |
+
+The prediction got the *direction of the trade* right — recall@1 up, and I
+named the FAQ-wording mechanism correctly: q13 and q31, the two FAQ pairs the
+bulleting change had cost, both came back to rank 1. What it got wrong was the
+size of the cost at recall@5, and the reason is the opposite argument I had
+also written down and then bet against: BM25 rewards keyword overlap on
+*common* banking words, not just rare ones.
+
+| qid | dense | hybrid |
+|---|---|---|
+| q45 "who do i complain to if the branch messes up" | `/grievance-handling` at cosine 0.3236, **rank 1** | out of the top 5 entirely; replaced by `/faqs` chunks at cosine 0.1796-0.2350 that share words like "complain" and "branch" |
+| q38 "what rate do savings accounts pay right now" | `/interest-rate` at 0.5105, **rank 2** | out; replaced by savings-product pages at 0.4480-0.5024 matching "savings" and "rate" lexically |
+
+RRF at k=60 is what lets this happen. Ties share the best rank, so every
+document with *zero* lexical overlap shares one worst rank — which means any
+lexical match at all is a boost, however meaningless. A chunk sitting at dense
+rank 1 with no keyword overlap gets 1/61 and nothing else; a mediocre chunk at
+dense rank 30 with a common-word match gets 1/90 + 1/70 and overtakes it.
+Rank fusion cannot tell a rare-token match from a stopword-ish one, because
+it throws the scores away and keeps only the order.
+
+And the SWIFT case shows the rare-token premise was too simple on its own
+terms: `swift` is not unique to the contact page, and BM25's length
+normalisation favours a long RFP chunk that repeats more of the query's words
+over a short contact block that states the code once.
+
+#### Latency
+
+| | median per query | |
+|---|---:|---|
+| dense | 7.5ms | |
+| hybrid | 8.4ms | **+0.9ms** |
+| BM25 index build | 47ms, once at startup | 4,440-term vocabulary over 748 documents |
+
+As predicted, and irrelevant either way next to a 12-second gate. Cost was
+never the problem with this idea.
+
+#### What is kept, and what the default is
+
+`search.py` keeps both modes; the default is back to **dense**, because the
+pre-registered rule said hybrid was not to be adopted on these numbers and a
+demo should not quietly run the configuration that lost three questions.
+`RETRIEVAL_MODE=hybrid` reproduces everything above.
+
+The useful finding is not "hybrid is bad". It is that **this corpus's
+ground truth is 33 FAQ pairs out of 46, and lexical matching helps find them
+at rank 1 while hurting the long tail at rank 5.** A fusion that kept the
+scores instead of only the ranks — or one that weighted a term by its IDF
+before letting it move a document — would be a different experiment, with a
+different pre-registration. The SWIFT question stays open in
+[data/demo_failures.jsonl](data/demo_failures.jsonl) as an unfixed
+`wrong_refusal`.
