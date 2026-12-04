@@ -12,3 +12,4 @@ data/*
 !data/judge_grades_v2.json
 __pycache__/
 .env
+.pytest_cache/

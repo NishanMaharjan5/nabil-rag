@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabil RAG — retrieval demo</title>
+<style>
+  :root {
+    --ink: #16211c;
+    --muted: #5d6b64;
+    --line: #dfe5e1;
+    --paper: #ffffff;
+    --bg: #f4f6f4;
+    --accent: #0f6b4f;
+    --accent-soft: #e8f1ec;
+    --calm: #4a5f72;
+    --calm-soft: #eef2f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 40px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 23px; letter-spacing: -0.2px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+
+  form { display: flex; gap: 10px; margin-bottom: 8px; }
+  input[type=text] {
+    flex: 1; min-width: 0;
+    padding: 13px 15px;
+    font: inherit; color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line); border-radius: 9px;
+  }
+  input[type=text]:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  button {
+    padding: 13px 20px;
+    font: inherit; font-weight: 550;
+    color: #fff; background: var(--accent);
+    border: 0; border-radius: 9px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #0c5740; }
+  button:disabled { background: #9db3a9; cursor: default; }
+
+  .examples { font-size: 13px; color: var(--muted); margin: 0 0 30px; }
+  .examples button {
+    all: unset; cursor: pointer; color: var(--accent);
+    border-bottom: 1px dotted currentColor;
+  }
+  .examples span { opacity: 0.5; padding: 0 4px; }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .card.hidden { display: none; }
+  .question { font-weight: 550; margin: 0 0 14px; }
+
+  /* loading */
+  .steps { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .steps li {
+    display: flex; align-items: baseline; gap: 10px;
+    color: var(--muted); padding: 3px 0;
+  }
+  .steps li .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--line); flex: none; transform: translateY(-2px);
+  }
+  .steps li.active { color: var(--ink); }
+  .steps li.active .dot { background: var(--accent); animation: pulse 1.1s infinite; }
+  .steps li.done .dot { background: var(--accent); }
+  .steps li .ms { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  /* answer */
+  .answer { white-space: pre-wrap; margin: 0; }
+  .answer .cite {
+    display: inline-block;
+    font-size: 12px; font-weight: 600; line-height: 1;
+    text-decoration: none;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 5px; border-radius: 4px;
+    vertical-align: 1px; margin: 0 1px;
+  }
+  .caret {
+    display: inline-block; width: 7px; height: 1.05em;
+    background: var(--accent); vertical-align: -2px;
+    animation: pulse 1.1s infinite;
+  }
+  .sources { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+  .sources h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin: 0 0 9px; font-weight: 600;
+  }
+  .sources ol { margin: 0; padding-left: 22px; font-size: 14px; }
+  .sources li { margin-bottom: 5px; word-break: break-word; }
+  .sources a { color: var(--accent); }
+
+  /* abstention — deliberately not an error colour */
+  .card.abstained { background: var(--calm-soft); border-color: #dde4ec; }
+  .abstained .headline { color: var(--calm); font-weight: 550; margin: 0; }
+  .abstained .why { color: #697e92; font-size: 14px; margin: 8px 0 0; }
+
+  .card.failed { border-color: #e3c9c9; background: #fcf4f4; }
+  .failed p { margin: 0; color: #8d4141; font-size: 15px; }
+
+  .meta {
+    font-size: 13px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin: 14px 0 0;
+  }
+  footer {
+    margin-top: 36px; padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ask about Nabil Bank</h1>
+    <p class="sub">Retrieval over 743 chunks of nabilbank.com, answered by a
+      local 7B model that is allowed to say it doesn't know.</p>
+  </header>
+
+  <form id="form">
+    <input id="q" type="text" autocomplete="off" required
+           placeholder="e.g. what documents do i need to open an account">
+    <button id="go" type="submit">Ask</button>
+  </form>
+  <p class="examples" id="examples"></p>
+
+  <section id="loading" class="card hidden">
+    <p class="question" id="loading-q"></p>
+    <ul class="steps">
+      <li id="step-retrieve"><span class="dot"></span><span>Searching the site index</span><span class="ms" id="ms-retrieve"></span></li>
+      <li id="step-gate"><span class="dot"></span><span>Checking whether the pages answer it</span><span class="ms" id="ms-gate"></span></li>
+      <li id="step-write"><span class="dot"></span><span>Writing the answer</span><span class="ms" id="ms-write"></span></li>
+    </ul>
+  </section>
+
+  <section id="result" class="card hidden"></section>
+
+  <footer>
+    Answers grounded in nabilbank.com · independent learning project, not
+    affiliated with Nabil Bank
+  </footer>
+</main>
+
+<script>
+const EXAMPLES = [
+  "what documents do i need to open an account",
+  "if i repay my home loan early what do they charge",
+  "can i buy bitcoin through nabil",
+];
+
+const $ = (id) => document.getElementById(id);
+const form = $("form"), box = $("q"), go = $("go");
+const loading = $("loading"), result = $("result");
+
+const examples = $("examples");
+EXAMPLES.forEach((text, i) => {
+  if (i) examples.append(Object.assign(document.createElement("span"), { textContent: "·" }));
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  b.onclick = () => { box.value = text; form.requestSubmit(); };
+  examples.append(b);
+});
+
+const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// The model cites a full URL in brackets after each factual claim. Showing
+// those inline would bury the sentence, so they are rendered as numbered
+// links and listed in full underneath. The answer text itself is untouched.
+function renderAnswer(text) {
+  const order = [];
+  return escapeHtml(text).replace(/\[\s*(https?:\/\/[^\s\]]+?)\s*\]/g, (_, url) => {
+    if (!order.includes(url)) order.push(url);
+    const n = order.indexOf(url) + 1;
+    return `<a class="cite" href="${url}" target="_blank" rel="noopener"` +
+           ` title="${url}">${n}</a>`;
+  });
+}
+
+function step(id, state, ms) {
+  $("step-" + id).className = state;
+  if (ms !== undefined) $("ms-" + id).textContent = (ms / 1000).toFixed(ms < 1000 ? 3 : 1) + "s";
+}
+
+function startLoading(question) {
+  $("loading-q").textContent = question;
+  ["retrieve", "gate", "write"].forEach((s) => { step(s, ""); $("ms-" + s).textContent = ""; });
+  step("retrieve", "active");
+  loading.classList.remove("hidden");
+  result.classList.add("hidden");
+  result.innerHTML = "";
+  go.disabled = true;
+  box.disabled = true;
+}
+
+function stopLoading() {
+  loading.classList.add("hidden");
+  go.disabled = false;
+  box.disabled = false;
+  box.focus();
+}
+
+function timingLine(d) {
+  const t = d.timings_ms || {};
+  return `${(d.latency_ms / 1000).toFixed(1)}s total — retrieval ` +
+         `${t.retrieval}ms · gate ${(t.gate / 1000).toFixed(1)}s · ` +
+         `generation ${(t.generation / 1000).toFixed(1)}s`;
+}
+
+function showAnswer(question, text, done) {
+  result.className = "card";
+  result.classList.remove("hidden");
+  const sources = (done && done.sources) || [];
+  result.innerHTML =
+    `<p class="question">${escapeHtml(question)}</p>` +
+    `<p class="answer">${renderAnswer(text)}${done ? "" : '<span class="caret"></span>'}</p>` +
+    (sources.length
+      ? `<div class="sources"><h2>${done.sources_cited ? "Sources" : "Pages retrieved — the answer cited none"}</h2>` +
+        `<ol>${sources.map((u) => `<li><a href="${u}" target="_blank" rel="noopener">${escapeHtml(u)}</a></li>`).join("")}</ol></div>`
+      : "") +
+    (done ? `<p class="meta">${timingLine(done)}</p>` : "");
+}
+
+function showAbstention(question, reason, done) {
+  result.className = "card abstained";
+  result.classList.remove("hidden");
+  result.innerHTML =
+    `<p class="question">${escapeHtml(question)}</p>` +
+    `<p class="headline">Nabil's website doesn't cover this.</p>` +
+    (reason ? `<p class="why">${escapeHtml(reason)}</p>` : "") +
+    (done ? `<p class="meta">${timingLine(done)}</p>` : "");
+}
+
+function showFailure(message) {
+  result.className = "card failed";
+  result.classList.remove("hidden");
+  result.innerHTML = `<p>${escapeHtml(message)}</p>`;
+}
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const question = box.value.trim();
+  if (!question) return;
+  startLoading(question);
+
+  let answer = "", gateReason = "", answered = null;
+  try {
+    const response = await fetch("/ask/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (!response.ok || !response.body) {
+      throw new Error("The server returned " + response.status + ".");
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      let split;
+      while ((split = buffer.indexOf("\n\n")) !== -1) {
+        const frame = buffer.slice(0, split);
+        buffer = buffer.slice(split + 2);
+        const name = (frame.match(/^event: (.*)$/m) || [])[1];
+        const payload = (frame.match(/^data: (.*)$/m) || [])[1];
+        if (!name || !payload) continue;
+        const d = JSON.parse(payload);
+
+        if (name === "retrieved") {
+          step("retrieve", "done", d.ms);
+          step("gate", "active");
+        } else if (name === "gate") {
+          step("gate", "done", d.ms);
+          answered = d.answered;
+          gateReason = d.reason;
+          if (answered) {
+            step("write", "active");
+          } else {
+            stopLoading();
+            showAbstention(question, gateReason, null);
+          }
+        } else if (name === "delta") {
+          if (!answer) stopLoading();
+          answer += d.text;
+          showAnswer(question, answer, null);
+        } else if (name === "done") {
+          stopLoading();
+          if (d.answered) showAnswer(question, d.answer || answer, d);
+          else showAbstention(question, gateReason, d);
+        } else if (name === "error") {
+          stopLoading();
+          showFailure(d.message);
+        }
+      }
+    }
+  } catch (err) {
+    stopLoading();
+    showFailure(err.message || String(err));
+  }
+};
+
+box.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+"""
+End-to-end tests for POST /ask: one answerable question, one unanswerable.
+
+These run the real pipeline — real embeddings, the real gate, the real local
+model — so each takes 15-40 seconds and both need Ollama running and the index
+built. They are skipped with a reason rather than mocked: a mocked gate would
+test nothing, since the gate's judgment is the only part of this system that
+has ever been the problem.
+
+Both questions come from the frozen eval set (q09 and q47) and both are
+checked against the committed run, so these assert behaviour that was
+measured, not behaviour that would be nice:
+
+    q09  "what id do i need to bring to start a new acount"  -> answered
+    q47  "can i buy bitcoin through nabil"                   -> abstained
+
+Generation is temperature 0, so the wording is stable, but the tests assert
+the contract (answered, sources, latency) rather than any exact sentence.
+
+    pytest -q                 # ~1 minute, needs Ollama
+    pytest -q -k answerable
+"""
+
+import os
+import sys
+
+import pytest
+import requests
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import answer as pipeline                                        # noqa: E402
+from embed import META_FILE, VECTORS_FILE                        # noqa: E402
+
+ANSWERABLE = "what id do i need to bring to start a new acount"
+UNANSWERABLE = "can i buy bitcoin through nabil"
+
+
+def ollama_is_up():
+    try:
+        requests.get(f"{pipeline.OLLAMA_URL}/api/tags", timeout=2)
+        return True
+    except requests.RequestException:
+        return False
+
+
+pytestmark = [
+    pytest.mark.skipif(not os.path.exists(VECTORS_FILE)
+                       or not os.path.exists(META_FILE),
+                       reason=f"{VECTORS_FILE} missing — run python embed.py"),
+    pytest.mark.skipif(not pipeline.MODEL.startswith("ollama:")
+                       or ollama_is_up() is False,
+                       reason=f"{pipeline.MODEL} is not reachable — start "
+                              f"Ollama (brew services start ollama)"),
+]
+
+
+@pytest.fixture(scope="module")
+def client():
+    """One client for the module: the index and the embedder load once."""
+    from fastapi.testclient import TestClient
+
+    from app import app
+
+    with TestClient(app) as c:        # the `with` is what runs the lifespan
+        yield c
+
+
+def ask(client, question):
+    # No timeout= here: TestClient calls the app in-process, and passing one
+    # is deprecated. A 40-second answer is normal and must not be cut off.
+    response = client.post("/ask", json={"question": question})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_answerable_question_is_answered(client):
+    body = ask(client, ANSWERABLE)
+
+    assert body["answered"] is True
+    assert body["answer"] != pipeline.DECLINE
+    assert len(body["answer"]) > 40
+
+    # Every source has to be a real, followable URL on the bank's site --
+    # the citation fix in Phase 6d was specifically about the model emitting
+    # "[passage 1]" instead of something a customer can click.
+    assert body["sources"], "an answered question should carry sources"
+    for url in body["sources"]:
+        assert url.startswith("https://www.nabilbank.com/"), url
+    assert len(set(body["sources"])) == len(body["sources"]), "duplicate source"
+
+    assert body["latency_ms"] > 0
+    timings = body["timings_ms"]
+    assert timings["generation"] > 0
+    # The point of the project, asserted: retrieval is milliseconds and the
+    # model calls are seconds. 2s of retrieval would mean something broke.
+    assert timings["retrieval"] < 2000
+    assert body["latency_ms"] >= timings["gate"] + timings["generation"]
+
+
+def test_unanswerable_question_is_declined(client):
+    body = ask(client, UNANSWERABLE)
+
+    assert body["answered"] is False
+    assert body["answer"] == pipeline.DECLINE
+    # An abstention claims nothing, so it cites nothing. The pages that were
+    # searched are not evidence for a refusal.
+    assert body["sources"] == []
+    assert body["sources_cited"] is False
+    assert body["timings_ms"]["generation"] == 0, \
+        "an abstention must not pay for generation"
+
+
+def test_empty_question_is_rejected(client):
+    assert client.post("/ask", json={"question": "   "}).status_code == 422
+    assert client.post("/ask", json={}).status_code == 422

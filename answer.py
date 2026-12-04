@@ -241,12 +241,63 @@ def gate(question, passages):
     return verdict, usage, seconds
 
 
+def answer_prompt(question, passages):
+    """The generation prompt. Defined once, used by the blocking path and the
+    streaming path, so the web demo cannot drift from what was measured."""
+    return (f"Passages:\n\n{passages}\n\n"
+            f"Customer question: {question}\n\nAnswer:")
+
+
 def generate(question, passages):
-    prompt = (f"Passages:\n\n{passages}\n\n"
-              f"Customer question: {question}\n\nAnswer:")
-    (text, usage, seconds), name = call_model(ANSWER_SYSTEM, prompt,
-                                              effort="medium")
+    (text, usage, seconds), name = call_model(
+        ANSWER_SYSTEM, answer_prompt(question, passages), effort="medium")
     return text.strip(), usage, seconds
+
+
+def generate_stream(question, passages):
+    """Yield {"delta": text} as the answer is produced, then {"done": {...}}.
+
+    Only the Ollama backend streams; any other provider falls back to the
+    blocking call and emits a single delta, so a caller needs no branch. Same
+    system prompt, same user prompt, same temperature 0 as generate() — the
+    text is identical, it just arrives in pieces. That matters: the web demo
+    must not be a second, subtly different pipeline from the measured one.
+    """
+    import requests
+
+    provider, _, name = MODEL.partition(":")
+    if provider != "ollama":
+        text, usage, seconds = generate(question, passages)
+        yield {"delta": text}
+        yield {"done": {"seconds": seconds,
+                        "tokens": [usage.input_tokens, usage.output_tokens]}}
+        return
+
+    body = {
+        "model": name,
+        "stream": True,
+        "options": {"temperature": 0, "num_predict": MAX_TOKENS},
+        "messages": [{"role": "system", "content": ANSWER_SYSTEM},
+                     {"role": "user",
+                      "content": answer_prompt(question, passages)}],
+    }
+    t0 = time.perf_counter()
+    usage = Usage()
+    with requests.post(f"{OLLAMA_URL}/api/chat", json=body,
+                       stream=True, timeout=300) as r:
+        r.raise_for_status()
+        for line in r.iter_lines():
+            if not line:
+                continue
+            event = json.loads(line)
+            piece = event.get("message", {}).get("content", "")
+            if piece:
+                yield {"delta": piece}
+            if event.get("done"):
+                usage = Usage(event.get("prompt_eval_count", 0),
+                              event.get("eval_count", 0))
+    yield {"done": {"seconds": time.perf_counter() - t0,
+                    "tokens": [usage.input_tokens, usage.output_tokens]}}
 
 
 def answer(question, vectors, meta, model, prefetched=None):

@@ -19,6 +19,7 @@ working chatbot but a measured one.
 - [x] Phase 6a/b/c — evaluation set, baseline, experiment 1
 - [ ] Phase 6 — evaluate (continuing)
 - [ ] Model comparison — blocked on an API credential
+- [x] Phase 7a — web demo (FastAPI + one HTML page, local only)
 - [ ] Phase 7 — ship
 
 ## Setup
@@ -38,6 +39,93 @@ In VS Code, point the Python extension at `./venv/bin/python`
 (`.vscode/settings.json` does this; Cmd+Shift+P → "Python: Select
 Interpreter" if it doesn't take). Otherwise the imports get underlined
 in red while the code runs fine.
+
+## Running the demo
+
+A web front end over the same pipeline the rest of this README measures.
+Nothing is deployed; it runs on localhost.
+
+```bash
+source venv/bin/activate
+brew services start ollama          # the gate and the answer both need it
+uvicorn app:app --reload            # then open http://127.0.0.1:8000
+```
+
+Expect **~25 seconds** for an answered question on the local 7B model and
+**~12 seconds** for a refusal, which is the gate alone. The page shows the
+split, because that split is the project's main finding: retrieval is
+milliseconds, the model calls are everything.
+
+Measured through the running server, retrieval came in at **31ms, 535ms and
+267ms** over three consecutive requests — not the 7-10ms the eval runs report.
+The difference is not the search. In a plain process, with the 7B model
+resident on the GPU but idle, ten successive searches took 13, 8, 8, 7, 7, 7,
+7, 7, 7, 7ms; the slow readings in the server all landed immediately after a
+12-second gate call, which is CPU contention on an 8 GB machine, not vector
+maths. A first encode after loading also costs ~170ms of lazy init, so the
+app does one throwaway encode at startup to keep the demo's first question
+from looking twenty times slower than the rest. Either way retrieval is
+**under 2% of what a customer waits for**, which is the point.
+
+| route | |
+|---|---|
+| `GET /` | the page — [static/index.html](static/index.html), one file, plain CSS and JS, no framework |
+| `POST /ask` | `{question}` → `{answered, answer, sources, latency_ms, sources_cited, timings_ms}` |
+| `POST /ask/stream` | the same pipeline as server-sent events, which is what the page uses |
+| `GET /health` | model name and index size |
+
+[app.py](app.py) owns no retrieval, gate or generation logic. It loads the
+index once at startup and calls `answer.py`'s own functions — `answer()` for
+the blocking route, `gate()` plus `generate_stream()` for the streaming one —
+so the demo cannot drift from what was measured. The generation prompt is now
+defined once, in `answer_prompt()`, and shared by both paths for the same
+reason.
+
+**Streaming was worth doing.** Ollama's `/api/chat` streams NDJSON with
+`"stream": true`, so `generate_stream()` is about fifteen lines and the page
+reads it over SSE. The structure of the pipeline makes it only partly useful,
+and that is honest rather than a flaw: retrieval and the gate must both finish
+before a single word can be written, since the gate's entire job is deciding
+whether to write one. So the first ~12 seconds are a three-step progress list
+(search · gate · write) with the measured milliseconds filling in beside each
+step, and the answer then types out token by token. The 25-second wait feels
+like two short waits instead of one long one. Non-Ollama providers fall back
+to the blocking call and emit one chunk, so the route needs no branch.
+
+Three things the page does on purpose:
+
+- **An abstention is not an error.** It gets its own calm slate-blue panel —
+  "Nabil's website doesn't cover this." — with the gate's own one-line reason
+  under it, and no sources, because an abstention claims nothing and the pages
+  that were searched are not evidence for a refusal. Refusing is this
+  system's most-tested behaviour; it should not look like a crash.
+- **Citations are rendered, not rewritten.** The model emits a full URL in
+  brackets after each factual claim. The page shows those as small numbered
+  links and lists the URLs in full underneath; the answer text itself is
+  untouched.
+- **A missing citation is labelled.** 5% of answered questions still cite no
+  URL. When that happens the heading reads "Pages retrieved — the answer cited
+  none" instead of "Sources", so retrieval is never passed off as citation.
+
+One local model and one 8 GB machine, so a lock serialises the model calls: a
+second question waits for the first rather than swapping the weights in and
+out. Concurrency is not a thing this demo claims.
+
+### Testing it
+
+```bash
+pytest -q                 # ~1 minute; needs Ollama running and the index built
+```
+
+[tests/test_app.py](tests/test_app.py) runs `POST /ask` end to end on two
+questions from the frozen eval set — q09 (answerable) and q47 (unanswerable) —
+with real embeddings, the real gate and the real model. Nothing is mocked: a
+mocked gate would test nothing, since the gate's judgment is the only part of
+this system that has ever been the problem. The tests skip with a reason when
+Ollama is not running. They assert the contract rather than the wording —
+answered/declined, that every source is a followable `nabilbank.com` URL, that
+an abstention carries no sources and pays nothing for generation, and that
+retrieval stays under 2 seconds.
 
 ## Corpus
 
