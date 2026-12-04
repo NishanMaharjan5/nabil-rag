@@ -153,20 +153,40 @@ def item_text(li):
 
 
 def render_list(el, lines, depth):
-    """A <ul>/<ol> as marked-up lines: "- item", or "1. item" for <ol>."""
+    """A <ul>/<ol> as marked-up lines: "- item", or "1. item" for <ol>.
+
+    Walks every child, not just the <li>s. Real markup puts text directly
+    inside a <ul> — nabil-gen-alpha has the footnote "*Card to be issued in
+    the name of guardian/parent..." there, outside any item — and an earlier
+    version of this function, which iterated the <li>s alone, silently
+    dropped it. Nothing in a list may be skipped just because it is not an
+    item: content loss in the extractor is invisible downstream, and this one
+    only surfaced because the whole corpus was diffed against the old one.
+    """
     ordered = el.name == "ol"
     number = 0
-    for li in el.find_all("li", recursive=False):
-        number += 1
-        marker = f"{number}. " if ordered else "- "
-        body = item_text(li)
-        if len(body) > 1:
-            lines.append("  " * depth + marker + body)
-        # a nested list may sit inside a wrapper div, so look deeper than the
-        # direct children, but only take the ones this item owns
-        for sub in li.find_all(["ul", "ol"]):
-            if sub.find_parent("li") is li:
-                render_list(sub, lines, depth + 1)
+    for child in el.children:
+        if isinstance(child, NavigableString):
+            if type(child) is not NavigableString:
+                continue                     # a comment, not page text
+            for piece in str(child).splitlines():
+                if len(piece.strip()) > 1:
+                    lines.append(piece.strip())
+        elif child.name == "li":
+            number += 1
+            marker = f"{number}. " if ordered else "- "
+            body = item_text(child)
+            if len(body) > 1:
+                lines.append("  " * depth + marker + body)
+            # a nested list may sit inside a wrapper div, so look deeper than
+            # the direct children, but only take the ones this item owns
+            for sub in child.find_all(["ul", "ol"]):
+                if sub.find_parent("li") is child:
+                    render_list(sub, lines, depth + 1)
+        elif child.name in ("ul", "ol"):
+            render_list(child, lines, depth + 1)   # a list inside a list
+        else:
+            render(child, lines, depth)             # a wrapper, a heading, …
 
 
 def render(node, lines, depth=0):
