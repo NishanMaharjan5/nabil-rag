@@ -1041,3 +1041,46 @@ What changed:
   MRR@5 0.819 → 0.823. Up, because q46 ranks 1 there.
 - So the correction slightly *widens* the title-prepending gap it was
   supposed to be neutral about: recall@1 delta +0.067 → +0.087.
+
+## Phase 7b — list structure in the extractor
+
+The demo answered "how do i open a savings account?" wrongly. The source page
+lists **three alternative ways** to open an account and then a "Required
+Document" list of five; the answer merged the alternatives into one sequence
+of steps and said the required documents "vary". The documents were in the
+retrieved chunk. What was missing was any mark that it was a list:
+`extract()` used `get_text(separator="\n")`, which puts every text fragment
+on its own line, so "do any one of these" and "do all of these in order"
+arrive looking identical. That distinction lived entirely in the `<ul>` the
+extractor discarded.
+
+Fixed in `extract()`: `<li>` gets `- `, `<ol>` items get `1. `, nested lists
+indent two spaces, and an item's own inline fragments join onto one line
+instead of splitting. Outside lists the renderer emits one line per text
+fragment, which is exactly what `get_text(separator="\n")` did, so the
+re-crawl moves list pages and leaves the rest alone — checked by diffing old
+against new extraction on three pages (19, 0 and 40 added lines; every added
+line a list item). Curation rules and the 4s delay unchanged. The raw HTML
+was never saved, so this needed a full ~13-minute re-crawl, then `chunk.py`
+and `embed.py`.
+
+### Prediction, written before the eval run
+
+Recorded here before `evaluate.py` was run on the rebuilt index, and
+committed in its own commit so the order is in the history rather than in my
+telling of it.
+
+**recall@5 stays within noise of 0.957** — within one question either way, so
+0.935 to 0.978. The reasoning: the change adds `- ` markers and joins inline
+fragments inside list items, which shifts chunk boundaries slightly and
+perturbs the embeddings of list-heavy chunks. MiniLM is not sensitive to a
+bullet prefix, and no page gained or lost content. recall@1 is the more
+fragile metric and could move by two or three questions in either direction,
+because rank 1 turns on small score differences. MRR@5 within ±0.02.
+
+The eval set itself is **frozen and untouched** — same 50 questions, same
+acceptable URLs, same q46 correction. The index underneath it changed; that
+is the whole experiment.
+
+The stopping rule, also set in advance: **if recall@5 drops by more than two
+questions, stop and report rather than continuing to the prompt change.**
