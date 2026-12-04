@@ -1593,3 +1593,83 @@ it below a loan calculator.
 Net effect of adopting, on the frozen 46: q10 and q27 answerable where they
 were not, q41 unanswerable where it was, recall@5 44 → 45, recall@1 32 → 34,
 recall@3 41 → 40, MRR@5 0.808 → 0.830, and ~710ms added to every question.
+
+### The senior-citizen refusal: the hypothesis was wrong
+
+Diagnosed before changing anything, and the proposed fix was **not** built,
+because the thing it would add is already there.
+
+**Titles are not hidden from the gate.** `format_passages()` has always
+emitted a `title:` line above each passage's text, and it is the same function
+the gate and the generator both use, so both have always seen the title. Here
+is the literal first passage the gate received for this query:
+
+```
+[passage 1] source: https://www.nabilbank.com/product/nabil-premium-nari-bachat
+title: Nabil Premium Nari Bachat Khata - Best Women's Savings Account
+Loan: 50 % discount on Loan Processing fee
+...
+```
+
+`text_for_embedding()` also prepends the title for the dense index *and* for
+the reranker, so the title is present at all three stages — embedding,
+reranking, and both prompts. There is nothing to add.
+
+**The real cause is a vocabulary gap, and it is upstream of the gate.** The
+gate never saw the page at all:
+
+| chunk | dense rank | BM25 rank | cosine |
+|---|---:|---:|---:|
+| `product-nabil-jestha-bachat-khata#0` | 99 | 664 | 0.3269 |
+| `product-nabil-jestha-bachat-khata#1` | 73 | 275 | 0.3448 |
+| `product-nabil-jestha-bachat-khata#2` | **36** | 527 | 0.3852 |
+
+`rerank_b`'s candidate set is dense top-20 ∪ BM25 top-20, so none of the three
+is a candidate. The page body never contains "senior" and the title says
+"**Sr** Citizen", so BM25 has no signal whatsoever — ranks 275 to 664 — and
+the dense side only gets to rank 36 because the prepended title at least
+mentions a citizen saving scheme. The query's top 5 is filled instead by pages
+that *are* savings accounts with explicit eligibility prose: Nari Bachat (a
+women's account), USD Elite, Gen-N.
+
+**And a deeper candidate set does not fix it.** Probed with dense top-40 ∪
+BM25 top-20 — 52 candidates, the jestha chunk among them — the cross-encoder
+still ranks it outside the top 5. So this is a candidate-depth miss at 20
+*and* a reranker judgment miss at 40. It is not in the top 5 under `dense`,
+`rerank_a` or `rerank_b`.
+
+Step 3 was conditional on the hypothesis holding, so no pre-registration was
+written and no prompt was changed. The natural next experiment is corpus-side:
+expand abbreviations in the indexed text so "Sr Citizen" also reads as "Senior
+Citizen". That is a change to what gets embedded, it would need its own
+pre-registration against the frozen 46, and it is not in this phase.
+
+### Four more demo failures recorded
+
+[data/demo_failures.jsonl](data/demo_failures.jsonl) now holds six entries. The
+three new `wrong_answer` ones each have a different root cause, and only one is
+new:
+
+| question | source page | what went wrong | root cause |
+|---|---|---|---|
+| "can i buy an iphone on emi" | `/product/AppleBNPL` | merged the pre-approved and non-pre-approved procedures; blended working-day figures | the page has two parallel step lists under two headings, and the chunker split them so `#2` holds the "Non Pre Approved Customers" heading *and* a Step 4 line from the other list. The Phase 7b list markers restored item structure but not the heading-to-steps link across a chunk boundary. |
+| "can i open an account without going to the bank" | `/product/video-kyc` | dropped that online accounts open **inactive** until documents are verified; cited `/faqs` for a claim from `/product/video-kyc` | the omission is the incompleteness pattern the hand grades found dominant. **The citation is a new failure class:** every check so far confirmed the model never cites a URL it was not given (0 of 39) — nobody checked whether it cites the *right* one of the URLs it was given. This is the first recorded case of a real, retrieved URL attached to a claim from a different passage. |
+| "what time does the bank open" | `/content/business-hours` | said the 365-day counters apply generally; the page scopes them to named branches and caps them at Rs. 200K | the flattened table, predicted in Phase 1 and still unfixed. `content-business-hours#1` reads "except Teendhara 09:00 AM to 01:00 PM Teendhara Branch 01:00 PM to 04:00 PM Madesh Birgunj Bagmati Teendhara,Lalitpur Gandaki Pokhara…" — which hours belong to which branch is simply not recoverable. Phase 7b fixed lists, not tables. |
+
+Two things fall out of this that are bigger than the three bugs:
+
+- **Citation *precision* has never been measured.** Presence was: 95% of
+  answered questions carry a real URL, and 0 of 39 cite an unretrieved one.
+  Whether the URL attached to a claim is the passage the claim came from is a
+  different question, and this project has no number for it.
+- **Tables are now the largest known defect in the corpus.** Same root cause
+  as q38's misattributed interest rate — the single error that all 25 hand
+  grades and both judge designs agreed on.
+
+The EMI record carries one caveat: "3 working days" does not appear on the
+AppleBNPL page, whose own figure is "T+ 1 working days". The corpus has it on
+`/product/nabil-kisan-karja` and "2-3 working days" on two service pages. If
+the answer stated three days it took that number from a different retrieved
+passage, which would make it a cross-passage blend rather than a within-page
+merge. I did not have the answer text, only the report of it, so the record
+says so.
