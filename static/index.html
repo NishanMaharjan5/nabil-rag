@@ -187,14 +187,24 @@ const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) =>
 // The model cites a full URL in brackets after each factual claim. Showing
 // those inline would bury the sentence, so they are rendered as numbered
 // links and listed in full underneath. The answer text itself is untouched.
+//
+// It also cites the same URL after every line of a list, which renders as
+// [1][1][1][1][1]. Runs of the same marker are collapsed to one. This is
+// display only: the answer string, the API response and every measurement
+// keep the citations exactly as the model wrote them, because how often it
+// repeats itself is a fact about the model, not a rendering bug.
 function renderAnswer(text) {
   const order = [];
-  return escapeHtml(text).replace(/\[\s*(https?:\/\/[^\s\]]+?)\s*\]/g, (_, url) => {
-    if (!order.includes(url)) order.push(url);
-    const n = order.indexOf(url) + 1;
-    return `<a class="cite" href="${url}" target="_blank" rel="noopener"` +
-           ` title="${url}">${n}</a>`;
-  });
+  return escapeHtml(text)
+    .replace(/\[\s*(https?:\/\/[^\s\]]+?)\s*\]/g, (_, url) => {
+      if (!order.includes(url)) order.push(url);
+      const n = order.indexOf(url) + 1;
+      return `<a class="cite" href="${url}" target="_blank" rel="noopener"` +
+             ` title="${url}">${n}</a>`;
+    })
+    // identical markers produce identical anchors, so a backreference finds
+    // a run of them; \s* keeps a run split across a line break together
+    .replace(/(<a class="cite"[^>]*>\d+<\/a>)(?:\s*\1)+/g, "$1");
 }
 
 function step(id, state, ms) {
