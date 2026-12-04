@@ -1201,3 +1201,71 @@ so a future, separately-frozen set could be drawn from the same material.
 
 One line per question, with `verdict` (`wrong_refusal` / `correct_refusal`),
 `expected_url`, what happened, the diagnosis, and `gate_was_at_fault`.
+
+## Phase 7c — hybrid retrieval: BM25 + dense, fused with RRF
+
+The SWIFT-code refusal (see [data/demo_failures.jsonl](data/demo_failures.jsonl))
+was a retrieval failure, not a gate failure: the chunk holding
+`SWIFT Code NARBNPKA` ranked **201 of 748** at cosine 0.4481, so the gate was
+never shown it and refused correctly on the evidence it had. `SWIFT` and
+`NARBNPKA` are rare literal tokens that 384 MiniLM dimensions carry almost
+nothing for; the query's signal collapses onto "nabil bank", which matches any
+page *about* the bank. Exact matching is trivially strong on precisely those
+tokens, so: BM25 over the same text that gets embedded, fused with the dense
+ranking by reciprocal rank fusion, k=60, untuned.
+
+### Prediction, written before the code
+
+Committed before `search.py` was touched.
+
+| metric | dense-only now | predicted hybrid | range I will accept as "as predicted" |
+|---|---:|---:|---|
+| recall@1 | 0.696 (32/46) | 0.717 (33/46) | 31-34 questions, 0.674-0.739 |
+| recall@3 | 0.891 (41/46) | 0.891 | 40-42 questions |
+| recall@5 | 0.957 (44/46) | 0.957 (44/46) | 44 or 45; **not** below 44 |
+| MRR@5 | 0.808 | 0.82 | 0.78-0.84 |
+
+Reasoning, so a wrong prediction is diagnosable rather than just wrong:
+
+- **recall@5 holds, and may gain one question.** The two current failures are
+  q10 ("what papers to submit for a swipe machine signup", wants `/faqs` or
+  `/service/pos`) and q27 ("sending money home to my nabil acount from
+  overseas", wants `/faqs` or `/product/international-remittance`). BM25 has a
+  plausible route to q10: "swipe" and "pos" are rare tokens and the POS
+  service page should carry them. It has no route to q27 — the query never
+  says "international", and "remittance" is in the domestic page too, which is
+  what already beats it. So: q10 maybe, q27 no.
+- **recall@1 improves slightly, if at all.** 33 of 46 ground-truth hits are
+  FAQ pairs, and an FAQ pair is a question followed by its answer — it
+  literally contains the asker's words, which is what BM25 rewards. That
+  should pull FAQ chunks up, and recall@1 is where the current two losses sit
+  (q13 and q31, both FAQ pairs overtaken by page chunks after the bulleting
+  change). The opposing mechanism is real though: BM25 also rewards long
+  keyword-dense page chunks, which is how I argued it would go the other way
+  when proposing the fix. I am predicting the FAQ effect wins, narrowly, and
+  flagging that I can see the argument both ways.
+- **MRR@5 moves with recall@1**, so a point or two up.
+
+**Will the SWIFT chunk reach the top 5? Predicted yes, at rank 2-4 — but it is
+close, and here is the arithmetic.** RRF with k=60 scores a chunk
+`Σ 1/(60 + rank)` across the two lists. `contactus#0` should be at or near
+lexical rank 1, since `swift` is rare and `nabil`/`bank`/`code` are not:
+
+    contactus#0     dense 201 -> 1/261 = 0.0038   lexical ~1 -> 1/61 = 0.0164   = 0.0202
+    current dense 1 dense   1 -> 1/61  = 0.0164   lexical ~100 -> 1/160 = 0.0063 = 0.0226
+    current dense 5 dense   5 -> 1/65  = 0.0154   lexical  ~200 -> 1/260 = 0.0038 = 0.0192
+
+So it lands among the current top five rather than above them: in at rank
+2-4, and a few places of lexical rank or a single well-matching dense chunk
+could push it to 6th. Call it 70% confident. k=60 is deliberately not tuned —
+a smaller k would reward lexical rank 1 far more and would obviously make this
+query pass, which is exactly why it would stop being evidence.
+
+**Added latency: under 5ms per query** (expected 1-3ms), on top of the 7-10ms
+dense search, plus a one-off index build at startup predicted under 1 second.
+BM25 scoring touches only the postings for the query's handful of tokens.
+
+**Stopping rule, set in advance:** if hybrid loses more than one question at
+recall@5, stop and report rather than continuing. And the SWIFT query is not
+allowed to be tuned for — if it still fails under untuned RRF, that gets
+reported as a failure.
