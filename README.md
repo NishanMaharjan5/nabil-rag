@@ -1356,3 +1356,91 @@ before letting it move a document — would be a different experiment, with a
 different pre-registration. The SWIFT question stays open in
 [data/demo_failures.jsonl](data/demo_failures.jsonl) as an unfixed
 `wrong_refusal`.
+
+## Phase 7d — cross-encoder reranking
+
+Hybrid retrieval failed because rank fusion throws the scores away and cannot
+tell a rare-token match from a common-word one. A cross-encoder does the thing
+fusion cannot: it reads the query and the passage *together* and scores that
+pair. Two variants, both ending in a top 5 for the gate:
+
+- **A** — dense top-40 → rerank → top 5
+- **B** — dense top-20 ∪ BM25 top-20, deduped → rerank → top 5
+
+`cross-encoder/ms-marco-MiniLM-L-6-v2`, on the CPU, scoring title + chunk —
+the same string that gets embedded.
+
+### The ceiling, measured before predicting
+
+A reranker can only reorder what it is handed, so the candidate set caps it
+absolutely. Measured first, and disclosed here because it is an input to the
+predictions below rather than a result of the experiment:
+
+| candidate set | contains an acceptable chunk |
+|---|---:|
+| dense top-5 (what ships today) | 44/46 — 0.957 |
+| dense top-20 | **46/46 — 1.000** |
+| dense top-40 | **46/46 — 1.000** |
+| dense top-20 ∪ BM25 top-20 | **46/46 — 1.000** |
+
+**Every one of the 46 questions already has an acceptable chunk in the dense
+top 20.** Both variants therefore have a ceiling of 46/46, and the two
+recall@5 failures (q10, q27) are *ranking* failures, not retrieval failures.
+That reframes the whole phase: nothing needs to be found, only ordered.
+
+### Prediction, written before the code
+
+Committed before `search.py` was touched. Dense is the incumbent at
+R@1 0.696, R@3 0.891, R@5 0.957, MRR@5 0.808.
+
+| metric | A predicted | A accept range | B predicted | B accept range |
+|---|---:|---|---:|---|
+| recall@1 | 0.826 (38/46) | 37-40 | 0.826 (38/46) | 36-40 |
+| recall@3 | 0.935 (43/46) | 42-44 | 0.935 (43/46) | 41-44 |
+| recall@5 | 0.978 (45/46) | 44-46 | 0.978 (45/46) | 44-46 |
+| MRR@5 | 0.88 | 0.86-0.90 | 0.87 | 0.85-0.90 |
+
+Reasoning:
+
+- **A big recall@1 gain is the whole point of a reranker**, and this corpus
+  should suit one: 33 of the 46 ground-truth hits are FAQ pairs, which are a
+  question followed by its answer, and query-passage relevance on exactly that
+  shape is what MS MARCO training is.
+- **recall@5 should go up by about one question**, not to 46/46. The ceiling
+  is 46, but q10 and q27 are hard for a reason — q27's rival is the *domestic*
+  remittance page for a query about sending money from overseas, which is a
+  genuinely close call in meaning, not a keyword accident.
+- **B should land within a question of A, slightly behind on precision.** The
+  cross-encoder scores each pair independently, so lexical junk in the
+  candidate set is mostly inert — but "mostly" is not "entirely", and B's
+  extra candidates are by construction the keyword-dense page chunks that cost
+  hybrid q38 and q45.
+
+**Where does the SWIFT chunk land?**
+
+- **Under A: it cannot be fixed, and this is arithmetic, not a forecast.**
+  `contactus#0` is at dense rank **201**. It is not in the top 40, so it never
+  reaches the reranker. Predicted rank: outside the top 5, with certainty.
+  Variant A is being run knowing it cannot solve the bug that started this.
+- **Under B: predicted rank 1** (60% confident), in the top 5 at 80%. Its
+  BM25 rank is 11, so it does enter the candidate set via the lexical arm, and
+  a cross-encoder reading "what is the swift code of nabil bank" against a
+  passage containing the literal string `SWIFT Code NARBNPKA` is the case
+  these models are best at. Its rival is the generative-AI RFP page, which
+  mentions SWIFT in payment instructions — a pair-reader should prefer the
+  contact page, where fusion could not.
+
+**A risk worth naming in advance:** a better reranker can cause a *new* kind
+of error. "i lost my debit card what do i do" is correctly refused today
+partly because the retrieved passages are weak. If reranking surfaces the
+card-deactivation pages more convincingly, the gate may decide they answer the
+question and produce a confident answer to something the site does not cover.
+Both variants will be checked for that, and recall@5 will not capture it.
+
+**Latency: 400-900ms per query predicted** (point estimate ~600ms for A),
+against 7.5ms dense — a 50-100x increase on retrieval, and still under 5% of
+the ~12s gate. Reranker load predicted 1-3s at startup, ~250-400MB resident.
+
+**Stopping rule:** a variant is rejected if it loses more than one question at
+recall@5 against dense's 44/46 — that is, anything below 43. The SWIFT query
+is not to be tuned for; if it fails under both variants that is the result.
