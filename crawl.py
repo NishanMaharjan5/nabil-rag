@@ -162,11 +162,84 @@ def item_text(li):
             # text, so this does too. They also have no .children to walk.
             if type(node) is NavigableString:
                 parts.append(str(node))
-        elif node.name in ("ul", "ol"):
-            continue
+        elif node.name in ("ul", "ol", "table"):
+            continue                     # rendered separately, with structure
         else:
             parts.append(item_text(node))
     return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+
+def cell_text(cell):
+    """One table cell as one line."""
+    return re.sub(r"\s+", " ", cell.get_text(" ")).strip()
+
+
+def table_rows(table):
+    """A <table> as a list of rows, each a list of cell strings.
+
+    **rowspan** is expanded: a cell spanning several rows writes its text into
+    every one of them, so each row stands alone. That is the whole point.
+    Nabil's business-hours table has a province cell spanning four branch
+    rows, and the flattened version lost which hours belonged to which branch
+    — the answer to "what time does the bank open" cited 365-day counters as
+    if they applied everywhere, when the table scopes them to named branches.
+
+    **colspan** reserves the columns it covers but writes its text once, in
+    the first of them, with the rest left empty. Repeating a value sideways
+    cannot make a line more self-contained — the value is already on the line
+    — and it does real harm here: every rate on /interest-rate sits in a
+    `colspan=2` cell, so duplicating it renders "Nabil General Savings
+    Account | 2.75 | 2.75" and invites a reader to find two figures where the
+    page shows one. In a corpus whose worst known bug is a misattributed
+    interest rate, that is the last thing to add. Reserving the column keeps
+    every later cell under its own header.
+
+    Laid out on a sparse grid rather than row by row, because a cell's column
+    depends on rowspans opened several rows earlier.
+    """
+    def span(cell, attr):
+        try:
+            return max(1, min(int(cell.get(attr, 1)), 100))
+        except (TypeError, ValueError):
+            return 1
+
+    grid = {}
+    for r, tr in enumerate(table.find_all("tr")):
+        # only this row's own cells; a nested table's cells belong to its own
+        # <tr> and are handled when that table is rendered
+        cells = [c for c in tr.find_all(["th", "td"])
+                 if c.find_parent("tr") is tr]
+        col = 0
+        for cell in cells:
+            while (r, col) in grid:        # a rowspan from above owns this column
+                col += 1
+            text = cell_text(cell)
+            rows_spanned, cols_spanned = span(cell, "rowspan"), span(cell, "colspan")
+            for dr in range(rows_spanned):
+                for dc in range(cols_spanned):
+                    # text down every spanned row, but only in the span's
+                    # first column; the others are reserved and blank
+                    grid[(r + dr, col + dc)] = text if dc == 0 else ""
+            col += cols_spanned
+
+    if not grid:
+        return []
+    out = []
+    for r in range(max(row for row, _ in grid) + 1):
+        cols = sorted(c for (row, c) in grid if row == r)
+        cells = [grid[(r, c)] for c in cols]
+        while cells and not cells[-1]:     # drop trailing empties, keep inner
+            cells.pop()
+        if any(cells):
+            out.append(cells)
+    return out
+
+
+def render_table(table, lines):
+    """One line per row, cells joined with " | ". The header row, being the
+    first <tr>, comes first by document order."""
+    for cells in table_rows(table):
+        lines.append(" | ".join(cells))
 
 
 def render_list(el, lines, depth):
@@ -197,11 +270,16 @@ def render_list(el, lines, depth):
                 lines.append("  " * depth + marker + body)
             # a nested list may sit inside a wrapper div, so look deeper than
             # the direct children, but only take the ones this item owns
-            for sub in child.find_all(["ul", "ol"]):
+            for sub in child.find_all(["ul", "ol", "table"]):
                 if sub.find_parent("li") is child:
-                    render_list(sub, lines, depth + 1)
+                    if sub.name == "table":
+                        render_table(sub, lines)
+                    else:
+                        render_list(sub, lines, depth + 1)
         elif child.name in ("ul", "ol"):
             render_list(child, lines, depth + 1)   # a list inside a list
+        elif child.name == "table":
+            render_table(child, lines)             # a table inside a list
         else:
             render(child, lines, depth)             # a wrapper, a heading, …
 
@@ -223,12 +301,20 @@ def render(node, lines, depth=0):
                     lines.append(piece.strip())
         elif child.name in ("ul", "ol"):
             render_list(child, lines, depth)
+        elif child.name == "table":
+            render_table(child, lines)
         else:
             render(child, lines, depth)
 
 
 def extract(html):
     """Return (title, main_text) with page furniture removed.
+
+    List and table structure are both preserved. Lists came first; tables
+    were added after "what time does the bank open" was answered with
+    365-day counters presented as general, when the page's table scopes them
+    to named branches — the row structure that said so had been flattened
+    into a run of bare cells.
 
     List structure is preserved. It was not, until a demo answer merged three
     alternative ways of opening an account into one sequence of steps and
