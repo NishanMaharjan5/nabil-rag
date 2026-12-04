@@ -1678,3 +1678,95 @@ The mistake was in my lookup, not my reasoning: the helper I searched with
 printed only the *first* match per page, so `T+ 1` looked like the page's only
 figure. A tool that shows one hit per document cannot answer "does this page
 contain two different figures".
+
+## Phase 7e — table structure in extraction
+
+"what time does the bank open" was answered with 365-day counters presented as
+general, when `/content/business-hours` scopes them to named branches. The
+structure that said so was a Province/Branch/Hours table, and `extract()`
+rendered it as a run of bare cells. Same root cause as q38's misattributed
+interest rate — the one error all 25 hand grades and both judge designs agreed
+on.
+
+Two changes, and one piece of infrastructure that should have come first.
+
+**Raw HTML is now saved** to `data/raw_html/` with an index of URL, file, byte
+count and fetch time, and `python crawl.py --reextract` rebuilds
+`pages.jsonl` from those bytes with no network access. Phase 7b and 7e each
+cost a 13-minute re-crawl to change the extractor, and that is the smaller
+problem: each re-crawl also silently picked up the bank's edits to live pages,
+so an extractor experiment arrived mixed with a corpus change and had to be
+separated by hand. From now on it can be separated by construction.
+
+**Tables render one line per row**, cells joined with `" | "`, header row
+first, on a sparse grid because a cell's column depends on rowspans opened
+several rows earlier.
+
+| | before | after |
+|---|---|---|
+| `/content/business-hours` | `Koshi` / `Dharan,Itahari, Damak, Birtamod` / `09:00 AM to 01:00 PM` / `Madesh` / … each on its own line | `Koshi \| Dharan,Itahari, Damak, Birtamod \| 09:00 AM to 01:00 PM` |
+| `/interest-rate` | `Nabil Jestha Bachat Khata` / `2.75` on separate lines | `Nabil Jestha Bachat Khata \| 2.75` |
+
+`rowspan` is expanded as specified — a spanning cell writes its text into every
+row it covers, so each line stands alone. **`colspan` is handled differently
+from the specification, deliberately:** it reserves the columns it covers but
+writes its text once, in the first. Every rate on `/interest-rate` sits in a
+`colspan=2` cell, so repeating sideways rendered
+`Nabil General Savings Account | 2.75 | 2.75` — two figures where the page
+shows one, in the corpus whose worst known bug is a misattributed rate.
+Sideways repetition cannot add self-containment, because the value is already
+on the line; reserving the column still keeps later cells under their own
+headers.
+
+### The corpus diff: nothing lost, for the first time
+
+| | |
+|---|---|
+| pages | 154 → 154 |
+| byte-identical | 137 |
+| grew | 17 |
+| shrank | **0** |
+| text present before and missing after | **0 lines** |
+
+Separated offline and exactly, which is the new infrastructure paying for
+itself immediately: every line that the old corpus had was checked against
+*this crawl's own saved HTML*, so "the extractor dropped it" and "the bank
+deleted it" are distinguishable without re-fetching anything and without the
+60-character prefix match that produced three false verdicts in Phase 7b. Both
+counts came back zero — no extractor losses, and no bank edits during this
+crawl either.
+
+Biggest gains: `/content/business-hours` +776 chars, `/content/result` +544,
+then the loan pages (+274 to +316 each — repayment and fee tables).
+743 → 748 → **755 chunks**.
+
+### Prediction, written before the eval run
+
+Committed before `evaluate.py` touched the rebuilt index. Incumbent is
+`rerank_b` at R@1 34/46 0.739, R@3 40/46 0.870, R@5 45/46 0.978, MRR@5 0.830.
+
+| metric | predicted | accept range |
+|---|---:|---|
+| recall@1 | 0.761 (35/46) | 33-37 |
+| recall@3 | 0.891 (41/46) | 39-43 |
+| recall@5 | 0.978 (45/46) | 44-46 |
+| MRR@5 | 0.84 | 0.80-0.87 |
+
+Reasoning:
+
+- **A small gain, not a large one.** Only 17 of 154 pages changed at all, and
+  the frozen set's ground truth is 33 FAQ pairs out of 46 — FAQ pairs bypass
+  the crawler's extractor entirely, so two thirds of the eval cannot move.
+- **q38 should improve.** "what rate do savings accounts pay right now" sits
+  at rank 4, and `/interest-rate` now states
+  `Nabil General Savings Account | 2.75` as a single line instead of a product
+  name and a number two lines apart. Predicted rank 1-2.
+- **q40 "what time do branches shut on weekdays"** should hold or improve on
+  the +776-char business-hours page.
+- **The risk is chunk boundaries.** Table rows are long lines, and 17 pages
+  re-chunked means passages shift under questions that were not about tables
+  at all. That is how Phase 7b lost two questions at recall@1 while fixing
+  what it aimed at, and it could happen again here.
+
+**Stopping rule:** reject if recall@5 loses more than one question against the
+current 45/46 — anything below 44.
