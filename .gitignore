@@ -3,6 +3,7 @@ data/*
 !data/eval_set.jsonl
 !data/eval_results.json
 !data/eval_results_title_prepend.json
+!data/eval_results_listfix.json
 !data/answer_results.json
 !data/answer_results_*.json
 !data/hand_grade_sheet.json

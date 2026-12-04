@@ -1084,3 +1084,76 @@ is the whole experiment.
 
 The stopping rule, also set in advance: **if recall@5 drops by more than two
 questions, stop and report rather than continuing to the prompt change.**
+
+### What the bank changed under us
+
+The raw HTML was never saved, so "re-crawl" means re-fetching live pages, and
+the site is not the site it was. Diffing all 154 pages against the first-crawl
+corpus (kept as `data/pages.2026-11.snapshot.jsonl`) found 7 pages whose text
+the new corpus lacks. Only one was the extractor; the rest the bank edited:
+
+| page | what is gone | cause |
+|---|---|---|
+| `/currency` | 64 lines of rates | a live table, different every day |
+| `/product/nabil-dhukka-bachat-khata` | its whole insurance-benefits block | the bank edited the page |
+| `/product/nabil-gold-payroll-savings` | "Additional Benefits": GPA cover of NPR 10,00,000, 30-day waiting period | the bank edited the page |
+| `/individual` | a Group Personal Accident promo block | the bank edited the page |
+| `/grievance-handling` | the Deputy Grievance Handling Officer and a name | the bank edited the page |
+| `/business`, `/nabilbank/products/individual-deposits` | nothing — a trailing space before a full stop (similarity 0.996) | my diff's false positive |
+
+The bank has evidently pulled insurance-benefit content across several pages.
+
+**Four of the 46 answerable questions have one of the edited pages in their
+ground truth.** Whether each can still be answered from the new corpus:
+
+| qid | question | verdict |
+|---|---|---|
+| q05 | do i need to keep money sitting in the account at all times | **still answerable.** The minimum-balance lines survive on the dhukka page: "Minimum Deposit: NPR 100,000" and "(Subject to lien maintenance of minimum balance)". |
+| q31 | do i get free life cover with my savings | **still answerable, from the other acceptable page.** The dhukka *product* page lost its insurance block, but `insurance-benefits-of-nabil-dhukka-bachat-khata` — also in the ground truth — still states Personal Accident Insurance of NPR 1,000,000 for accidental death and permanent total disability, premium paid by the bank. |
+| q39 | todays dollar buying rate at nabil | **still answerable in kind.** `/currency` still carries USD Cash Buy / Non Cash Buy; only the numbers moved, which is what a daily rate table does. |
+| q45 | who do i complain to if the branch messes up | **still answerable.** The page still names a Grievance Handling Officer with a phone number; it lost the *Deputy* officer and a personal name. |
+
+So no question lost its answer outright. The eval set is untouched, as it must
+be — this is reported, not fixed.
+
+### Result: recall@5 held exactly, recall@1 lost two questions
+
+The index went from 743 chunks to 748. Both runs are the title-prepended
+configuration, which is what is live.
+
+| cut | n | recall@1 | recall@3 | recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|---:|
+| all answerable — before | 46 | 0.739 | 0.891 | **0.957** | 0.823 |
+| all answerable — after | 46 | 0.696 | 0.891 | **0.957** | 0.808 |
+| excl. q05 q31 q39 q45 (edited pages) — before | 42 | 0.714 | 0.881 | 0.952 | 0.806 |
+| excl. q05 q31 q39 q45 — after | 42 | 0.690 | 0.881 | 0.952 | 0.801 |
+| excl. q31 alone — before | 45 | 0.733 | 0.889 | 0.956 | 0.819 |
+| excl. q31 alone — after | 45 | 0.711 | 0.889 | 0.956 | 0.814 |
+
+**The prediction held on all three counts.** recall@5 stayed at exactly 0.957,
+inside the predicted 0.935-0.978; recall@1 moved two questions, inside the
+predicted two or three; MRR@5 moved -0.016, inside the predicted ±0.02.
+Excluding the questions the bank's edits touched changes nothing material —
+the drop is the same size in every cut, so it is not an artefact of the site
+changing.
+
+recall@5 is unchanged but not static: **q10 lost its rank-4 hit and q23 gained
+a rank-5 one.** They cancel.
+
+The two recall@1 losses share one mechanism, and it is the extractor change,
+not the bank's edits:
+
+| qid | before | after |
+|---|---|---|
+| q13 "what things can i do on the smartbank app" | `/faqs` 0.5497 at rank 1 | `/individual` rose 0.5222 → **0.5903** and took rank 1; `/faqs` unchanged at 0.5497, now rank 2 |
+| q31 "do i get free life cover with my savings" | `/faqs` 0.3742 at rank 1 | `/product/nabil-general-savings` rose to **0.3783**; `/faqs` unchanged at 0.3742, now rank 2 |
+
+In both, the *acceptable* chunk is an FAQ pair, whose score did not move at all
+— FAQ pairs bypass the crawler's extractor, so this change cannot touch them.
+What moved is page chunks: bulleting a feature list makes it look much more
+like "what can i do / what do i get" than the same text as bare lines did. The
+change made page chunks better at exactly the questions whose ground truth is
+an FAQ, and recall@1 is where that collision shows. Note also that
+`/individual` plausibly *does* answer q13 — the same narrow-label question
+already flagged for q23 and q27, and still not something to fix after seeing a
+run.
