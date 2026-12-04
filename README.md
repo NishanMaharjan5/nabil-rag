@@ -1189,3 +1189,15 @@ prompt — so this is a demonstration that the bug is gone, not a measurement of
 which fix did it. The 25 hand grades were made against the old index and old
 prompt, so they no longer describe this pipeline; re-grading a fresh sample is
 what would measure it.
+
+## Demo failures, recorded separately from the eval set
+
+[data/demo_failures.jsonl](data/demo_failures.jsonl) collects questions the
+live demo got wrong, plus refusals that were right, with the diagnosis for
+each. It is deliberately **not** the frozen eval set and nothing from it is
+ever moved there: questions written after seeing a system's output cannot
+measure that system. It is a bug list, kept in the same shape as the eval set
+so a future, separately-frozen set could be drawn from the same material.
+
+One line per question, with `verdict` (`wrong_refusal` / `correct_refusal`),
+`expected_url`, what happened, the diagnosis, and `gate_was_at_fault`.
