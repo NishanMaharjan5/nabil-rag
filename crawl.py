@@ -5,11 +5,19 @@ Usage:
     pip install requests beautifulsoup4
     python crawl.py sitemap.xml
 
+    python crawl.py --reextract      rebuild pages.jsonl from saved HTML
+
 Output:
     data/urls_kept.txt   the URLs we decided to index, one per line
     data/pages.jsonl     one JSON object per page: {url, title, text, n_chars}
+    data/raw_html/       every fetched page's HTML, plus index.jsonl
 
 Re-running skips pages already saved, so it's safe to stop and restart.
+
+--reextract re-runs the extractor over the saved HTML with no network access,
+so changing extract() no longer costs a 13-minute crawl — and, more
+importantly, no longer mixes the extractor's effect with whatever the bank
+edited on its live pages since the last crawl.
 """
 
 import json
@@ -24,6 +32,15 @@ from bs4 import BeautifulSoup, NavigableString
 OUT_DIR = "data"
 PAGES_FILE = os.path.join(OUT_DIR, "pages.jsonl")
 URLS_FILE = os.path.join(OUT_DIR, "urls_kept.txt")
+
+# Every fetched page's HTML is kept here, with an index mapping URL to file.
+# Phase 7b and this one each cost a full 13-minute re-crawl to change the
+# extractor, and each re-crawl also silently picked up the bank's edits to
+# live pages, which muddles an extractor experiment with a corpus change.
+# With the HTML on disk, `python crawl.py --reextract` rebuilds pages.jsonl
+# from the bytes a given crawl actually saw.
+RAW_DIR = os.path.join(OUT_DIR, "raw_html")
+RAW_INDEX = os.path.join(RAW_DIR, "index.jsonl")
 
 DELAY_SECONDS = 4.0          # pause between requests — be a polite guest
                              # (1.0 tripped the site's WAF; see README)
@@ -248,6 +265,63 @@ def extract(html):
 
 # --- 4. Run ------------------------------------------------------------------
 
+def raw_filename(url):
+    """A flat, readable filename per URL. Collisions are impossible because
+    the full URL is in the index and the slug keeps the whole path."""
+    slug = re.sub(r"[^a-z0-9]+", "-", url.split("://", 1)[-1].lower()).strip("-")
+    return slug[:180] + ".html"
+
+
+def save_raw(url, html):
+    os.makedirs(RAW_DIR, exist_ok=True)
+    name = raw_filename(url)
+    with open(os.path.join(RAW_DIR, name), "w", encoding="utf-8") as f:
+        f.write(html)
+    with open(RAW_INDEX, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"url": url, "file": name, "n_bytes": len(html),
+                            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
+
+
+def reextract():
+    """Rebuild pages.jsonl from saved HTML. No network, no delay, no crawl.
+
+    The point of saving the HTML: an extractor change can be measured against
+    the exact bytes of an earlier crawl, so a corpus diff shows what the
+    extractor did and not what the bank edited in the meantime.
+    """
+    if not os.path.exists(RAW_INDEX):
+        sys.exit(f"{RAW_INDEX} not found — run a crawl first; only crawls "
+                 f"saved after this feature existed have raw HTML")
+    seen, records = set(), []
+    for line in open(RAW_INDEX, encoding="utf-8"):
+        row = json.loads(line)
+        if row["url"] in seen:          # the index appends, so keep the last
+            records = [r for r in records if r["url"] != row["url"]]
+        seen.add(row["url"])
+        records.append(row)
+
+    saved = skipped = 0
+    with open(PAGES_FILE, "w", encoding="utf-8") as out:
+        for row in records:
+            path = os.path.join(RAW_DIR, row["file"])
+            if not os.path.exists(path):
+                print(f"  !! missing {row['file']}")
+                skipped += 1
+                continue
+            title, text = extract(open(path, encoding="utf-8").read())
+            if len(text) < 200:
+                print(f"  .. only {len(text)} chars — skipping {row['url']}")
+                skipped += 1
+                continue
+            out.write(json.dumps({"url": row["url"], "title": title,
+                                  "text": text, "n_chars": len(text)},
+                                 ensure_ascii=False) + "\n")
+            saved += 1
+    print(f"re-extracted {saved} pages from {RAW_DIR} ({skipped} skipped)")
+    print(f"pages in {PAGES_FILE}")
+    return True
+
+
 def already_done():
     """URLs we've already saved, so re-running resumes instead of restarting."""
     if not os.path.exists(PAGES_FILE):
@@ -304,6 +378,7 @@ def main(sitemap_path):
                 time.sleep(DELAY_SECONDS)
                 continue
 
+            save_raw(url, html)
             title, text = extract(html)
 
             # a page with almost no text is usually a redirect or a JS-only page
@@ -328,6 +403,8 @@ def main(sitemap_path):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 2 and sys.argv[1] == "--reextract":
+        sys.exit(0 if reextract() else 1)
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
