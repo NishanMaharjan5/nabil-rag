@@ -1157,3 +1157,35 @@ an FAQ, and recall@1 is where that collision shows. Note also that
 `/individual` plausibly *does* answer q13 — the same narrow-label question
 already flagged for q23 and q27, and still not something to fix after seeing a
 run.
+
+### The answer that started this, before and after
+
+Before — list structure discarded, so three alternatives read as one sequence
+and a five-item list became "varies":
+
+> To open a savings account at Nabil Bank, you need to visit your nearest
+> branch, download and complete the application form, then submit it with the
+> required documents. The required documents vary depending on the type of
+> account.
+
+After — same question, same model, same temperature, rebuilt index and the
+three new rules:
+
+> You can open a savings account by either:
+>
+> - Opening an account online (Click here)
+> - Visiting your nearest Nabil Bank branch and contacting the Customer Service representative
+> - Downloading the application form (Account Opening Form (individuals)) and submitting it along with the required documents at any branch.
+>
+> The required documents include:
+> - Duly filled account opening form
+> - Citizenship/Passport
+> - Passport size photograph
+> - National Identity Card
+> - Foreign Currency (FCY) income source document (for FCY account) [https://www.nabilbank.com/product/nabil-general-savings]
+
+One source, cited. Two changes are mixed together here — the extractor and the
+prompt — so this is a demonstration that the bug is gone, not a measurement of
+which fix did it. The 25 hand grades were made against the old index and old
+prompt, so they no longer describe this pipeline; re-grading a fresh sample is
+what would measure it.
