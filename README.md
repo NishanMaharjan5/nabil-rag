@@ -1666,10 +1666,15 @@ Two things fall out of this that are bigger than the three bugs:
   as q38's misattributed interest rate — the single error that all 25 hand
   grades and both judge designs agreed on.
 
-The EMI record carries one caveat: "3 working days" does not appear on the
-AppleBNPL page, whose own figure is "T+ 1 working days". The corpus has it on
-`/product/nabil-kisan-karja` and "2-3 working days" on two service pages. If
-the answer stated three days it took that number from a different retrieved
-passage, which would make it a cross-passage blend rather than a within-page
-merge. I did not have the answer text, only the report of it, so the record
-says so.
+A correction to this section as first written: I claimed "3 working days" was
+not on the AppleBNPL page and might have come from a different passage. **It
+is on the page** — `product-applebnpl#3`, "Step 5: ... within T+ 3 working
+days!", in the non-pre-approved section, against "T+ 1 working days" in the
+pre-approved one. So the EMI answer is a **within-page merge of the two
+sections**, which is a cleaner and more damning finding than a cross-passage
+blend: both numbers were right there, each attached to its own procedure.
+
+The mistake was in my lookup, not my reasoning: the helper I searched with
+printed only the *first* match per page, so `T+ 1` looked like the page's only
+figure. A tool that shows one hit per document cannot answer "does this page
+contain two different figures".
