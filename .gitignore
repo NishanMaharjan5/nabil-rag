@@ -8,6 +8,7 @@ data/*
 !data/eval_results_hybrid.json
 !data/eval_results_rerank_a.json
 !data/eval_results_rerank_b.json
+!data/eval_results_tables.json
 !data/answer_results.json
 !data/answer_results_*.json
 !data/hand_grade_sheet.json

@@ -1770,3 +1770,119 @@ Reasoning:
 
 **Stopping rule:** reject if recall@5 loses more than one question against the
 current 45/46 — anything below 44.
+
+### Result: the structure arrived, the question it was for got worse
+
+| index | recall@1 | recall@3 | recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| 748 chunks, lists only | 34/46 0.739 | 40/46 0.870 | **45/46 0.978** | 0.830 |
+| 755 chunks, + tables | 35/46 **0.761** | 40/46 0.870 | **44/46 0.957** | **0.836** |
+
+Only two questions moved, and they moved in opposite directions. The stopping
+rule allowed the loss of one question at recall@5; exactly one was lost, so
+the rule does not reject this — barely.
+
+| prediction | actual | verdict |
+|---|---|---|
+| recall@1 35/46, accept 33-37 | **35** | right, exactly |
+| recall@3 41/46, accept 39-43 | 40 | right, inside |
+| recall@5 45/46, accept 44-46 | **44** | inside the range, at its floor |
+| MRR@5 0.84, accept 0.80-0.87 | 0.836 | right |
+| **q38 improves to rank 1-2** | **rank 4 → outside the top 5** | **wrong, and backwards** |
+| q40 holds or improves | held | right |
+| risk: chunk boundaries move unrelated questions | did not happen | — |
+
+**q38 is the question this phase existed to fix, and it regressed.** The
+diagnosis is not the candidate set — all four `/interest-rate` chunks are
+candidates, at dense ranks 7, 8, 10 and 12. The cross-encoder put them at
+positions 6, 9, 12 and 23, below three `individual-deposits` chunks, an FAQ
+pair and the NRN savings page. **A reranker that reads a question about rates
+and prefers prose about deposits to the actual rate table is the whole
+failure**, and making the table more structured moved it the wrong way: the
+chunk is now a denser run of thirty product-and-rate pairs, which apparently
+reads less like an answer than a paragraph about savings products does.
+
+The gain, q45 "who do i complain to if the branch messes up", went 2 → 1 as
+`/contactus` displaced `/service/pos` at rank 1 — a knock-on from re-chunking,
+not a table effect.
+
+### The finding that matters more: the chunker destroys the rows
+
+The extractor's one-line-per-row output reaches `pages.jsonl` and **not the
+model**. `chunk.py` splits paragraphs on blank lines, so an entire table is a
+single paragraph; above `MAX_ATOM` (650 chars) with no sentence punctuation it
+falls through to `hard_cut`, which does `text.split()` and rejoins with
+spaces. Row newlines are deleted there.
+
+| index | what the model actually sees |
+|---|---|
+| before | `SAVINGS DEPOSITS - NPR % PER ANNUM Nabil General Savings Account 2.75 Nabil Premium Nari Bachat Khata 2.75` |
+| after | `SAVINGS DEPOSITS - NPR \| % PER ANNUM Nabil General Savings Account \| 2.75 Nabil Premium Nari Bachat Khata \| 2.75` |
+
+So the phase delivered half of what it was built for: **cell boundaries are
+visible, row boundaries are not.** The `" | "` is doing real work — a product
+is now joined to its own rate rather than merely adjacent to a loose number —
+which is the part that matters for misattribution. But "each line is
+self-contained" is not what the model receives, and no amount of extractor
+work changes that while `hard_cut` collapses whitespace. That is a `chunk.py`
+change, and it needs its own pre-registration.
+
+### Step 6 — the three questions, verbatim
+
+**"what time does the bank open" — fixed.**
+
+> The bank's normal business/transaction hours are from 09:00 AM to 04:00 PM,
+> Monday to Friday. Extended banking hours are available from 01:00 PM to
+> 04:00 PM on certain branches and days. For specific branch hours, you can
+> refer to the detailed schedule provided in the passages.
+> [https://www.nabilbank.com/content/business-hours]
+
+The false general claim about 365-day counters is gone, and "on certain
+branches and days" is the scoping the flattened table had destroyed. One
+blemish: "refer to the detailed schedule provided in the passages" points the
+customer at something they cannot see, and it brushes against the rule added
+in Phase 7b about not deflecting when the passage carries the list.
+
+**"what rate do savings accounts pay" — still wrong, and it now fails more
+elaborately.**
+
+> Nabil Bank's savings accounts pay the following interest rates:
+> - Nabil General Savings: 2.75%
+> - Nabil Premium Payroll Savings: 2.77%
+> - Nabil Bachat Yojana: 3.01%
+> - Nabil Lok Bachat Khata: 3.01%
+> - Nabil Nari Bachat: 3.01%
+> - Nabil Gold Savings Account: 2.80%
+> - Nabil Dhukka Bachat Khata: 2.80%
+> - Nabil Premium Remittance Savings Account: 3.80%
+> - **Nabil Fixed Deposit (1 Year): 2.80% to 3.80%**
+> - **Nabil Cumulative Fixed Deposit (1 Year): 2.80% to 3.80%**
+>
+> The USD Special Savings Account pays 3.15%
+> [https://www.nabilbank.com/nabilbank/products/individual-deposits]. The
+> Corporate and Employee Savings Accounts have a rate of 2.75%
+> [https://www.nabilbank.com/nabilbank/products/employee-account-services].
+
+`/interest-rate` was never retrieved, so the rebuilt table never reached the
+model. The answer is assembled from `individual-deposits` prose instead — and
+**it lists fixed deposits under a question about savings accounts**, which is
+q38's original misattribution, unchanged, from a different page. A mechanical
+adjacency check against the page it cites supports 4 of 9 product-rate pairs,
+flags 4 where the product name appears but the rate is not near it, and finds
+"Nabil Fixed Deposit (1 Year)" nowhere in either page. Adjacency is a weak
+proxy and this needs hand checking rather than a verdict — but it is the
+citation-precision gap recorded in the previous phase, showing up again on the
+project's worst question.
+
+**"is there a savings account for senior citizens" — still refused**, exactly
+as diagnosed. Its cause is the "Sr Citizen" vocabulary gap, not tables;
+nothing in this phase addressed it, and nothing in this phase should have.
+
+### Where this leaves the decision
+
+Reverting is cheap now and does not need a crawl: `data/pages_prelist_tables.jsonl`
+holds the previous corpus, and with raw HTML saved, reverting `extract()` and
+running `crawl.py --reextract` rebuilds either version offline. The trade as
+measured: **+1 at recall@1, -1 at recall@5, +0.006 MRR, the business-hours
+answer fixed, and the interest-rate question made worse.** The server is
+running on the table index; say the word either way.
