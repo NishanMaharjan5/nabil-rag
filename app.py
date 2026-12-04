@@ -40,6 +40,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 import answer as pipeline
+import search as retrieval
 from embed import load_model
 from search import load_index, search
 
@@ -137,7 +138,11 @@ def hold_the_model():
 
 @app.get("/health")
 def health():
+    # `retrieval` is reported because dense and hybrid are both shipped and
+    # the choice changes the answers. A server that cannot say which one it is
+    # running makes "confirm the mode" a matter of trusting whoever started it.
     return {"ok": bool(STATE), "model": pipeline.MODEL,
+            "retrieval": retrieval.RETRIEVAL_MODE,
             "chunks": len(STATE.get("meta", []))}
 
 
