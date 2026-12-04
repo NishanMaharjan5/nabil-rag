@@ -1444,3 +1444,131 @@ the ~12s gate. Reranker load predicted 1-3s at startup, ~250-400MB resident.
 **Stopping rule:** a variant is rejected if it loses more than one question at
 recall@5 against dense's 44/46 — that is, anything below 43. The SWIFT query
 is not to be tuned for; if it fails under both variants that is the result.
+
+### Result: both variants pass. recall@5 44 -> 45, and it cost a lot of latency
+
+| mode | recall@1 | recall@3 | recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| dense (shipped) | 32/46 **0.696** | 41/46 **0.891** | 44/46 **0.957** | **0.808** |
+| hybrid (rejected, 7c) | 35/46 0.761 | 39/46 0.848 | 41/46 0.891 | 0.811 |
+| **rerank_a** | 34/46 **0.739** | 40/46 **0.870** | 45/46 **0.978** | **0.829** |
+| **rerank_b** | 34/46 **0.739** | 40/46 **0.870** | 45/46 **0.978** | **0.830** |
+
+Neither variant trips the stopping rule — both *gain* a question at recall@5,
+the first thing in this project to do so. Both also lose a question at
+recall@3. A and B are within one MRR point of each other.
+
+#### The prediction was mostly wrong, and wrong in one direction
+
+| prediction | A actual | B actual | verdict |
+|---|---|---|---|
+| recall@1 38/46, accept 37-40 (A) / 36-40 (B) | **34** | **34** | **wrong**, below both ranges |
+| recall@3 43/46, accept 42-44 (A) / 41-44 (B) | **40** | **40** | **wrong**, below both ranges |
+| recall@5 45/46, accept 44-46 | **45** | **45** | **right, exactly** |
+| MRR@5 0.88 (A) / 0.87 (B) | **0.829** | **0.830** | **wrong**, below both ranges |
+| q10 and q27 both reachable | both fixed | both fixed | right |
+| SWIFT unreachable under A — arithmetic | not retrieved | — | right |
+| SWIFT rank 1 under B, 60% / top 5, 80% | — | **rank 2** | top 5 right, rank 1 wrong |
+| latency 400-900ms | **938ms** | **719ms** | B inside, A just outside |
+| reranker may flip the lost-card abstention | did not | did not | risk named, did not fire |
+
+I over-predicted the precision gain and got the recall gain exactly right. The
+error has a single cause: I assumed "cross-encoders are strong at
+query-passage relevance" would translate into pulling the *right* FAQ pair to
+rank 1, and on this corpus it pulls a *topically plausible service page* to
+rank 1 about as often. Five questions that dense answered at rank 1 moved to
+rank 2 for exactly that reason, which is where the recall@1 and recall@3
+shortfalls come from.
+
+### Step 6 — what moved, and why
+
+Taking **B** as the winner (identical eval metrics to A, plus it is the only
+configuration that reaches the SWIFT chunk). 18 of 46 questions changed.
+
+**The eight gains.** Seven are the reranker doing what it is for — reading the
+pair instead of comparing vectors:
+
+| qid | dense rank 1 | reranked rank 1 | what the pair-reader saw |
+|---|---|---|---|
+| q36 "if i repay my home loan early what do they charge" | `/product/auto-loan` | **`/product/housing-loan`** | dense matched "loan ... early repayment" on the wrong product; the cross-encoder read "home loan" and picked the housing page. Rank 5 → 1. |
+| q10 "what papers to submit for a swipe machine signup" | `/content/required-documents-for-remittance-agent…` | **`/service/pos`** | dense matched "required documents" on a page about a different product entirely. None → 1. |
+| q27 "sending money home ... from overseas" | `/product/domestic-remittance` | — | the *domestic* remittance page had out-ranked the international one; the gold FAQ came in at rank 2. None → 2. |
+| q04, q13, q15, q31 | a product or service page | **the correct `/faqs` pair** | the FAQ pair states the fact; the page is merely about the topic. 2 → 1 each. |
+
+**q21 is the one that justifies B over A.** "i missed my instalment what now"
+is answered by an FAQ pair at **dense rank 660 of 748**, cosine **-0.0197** —
+the dense index ranks it as actively dissimilar. It enters the candidate set
+only through the BM25 arm, at lexical rank 20, the last slot that arm
+provides, and the cross-encoder then puts it first. A cannot see this chunk at
+any depth short of 660.
+
+**The ten losses.** Five are rank 1 → 2, which the pipeline does not feel at
+all — the gate is handed all five passages either way, so these cost MRR and
+recall@1 and change nothing a customer sees:
+
+| qid | dense rank 1 | reranked rank 1 |
+|---|---|---|
+| q24 "requirements for starting an acc on the website" | `/faqs` (gold) | `/service/nabil-electronic-payment-gateway-epg` |
+| q28 "how long before i can start using a fresh acc" | `/faqs` (gold) | `/service/nabil-electronic-payment-gateway-epg` |
+| q29 "why do banks need all my personal details" | `/faqs` (gold) | `/product/-nabilnet-internet-banking` |
+| q35 "customer says payment went wrong…" | `/faqs` (gold) | `/service/nabil-qr-code` |
+| q45 "who do i complain to if the branch messes up" | `/grievance-handling` (gold) | `/service/pos` |
+
+The pattern is one thing, repeated: a service page whose *subject* matches the
+question beats the FAQ pair that *answers* it. `/service/pos` outranking the
+grievance page for a complaint question is the clearest case — POS merchant
+pages discuss disputes, so the pair looks relevant, while the grievance page
+is a block of phone numbers that does not read like prose about complaints.
+
+Four more drop from rank 2 to rank 4 (q02, q08, q25, q38) — same mechanism,
+still inside the top 5, still invisible to the gate.
+
+**One genuine loss: q41 "can i rent a vault for my jewellery", rank 4 → out of
+the top 5.** `/product/safe-deposit-locker` at cosine 0.3968 was displaced by
+`calculator#1` at cosine 0.3534, which the cross-encoder promoted to rank 2.
+That page is the only acceptable URL for the question, so this is a real
+regression and the reason recall@5 reached 45 rather than 46. A reranker that
+prefers a loan calculator to the safe-deposit-locker page for a question about
+renting a vault is simply wrong, and no amount of candidate-set engineering
+fixes that — it is the model's judgment.
+
+### Step 4 — the demo-failure questions
+
+| question | dense | rerank_a | rerank_b |
+|---|---|---|---|
+| "what is the swift code of nabil bank" | rank 201, never seen | **not in the candidate set** (dense rank 201 > 40) | **rank 2** — enters at BM25 rank 11, the cross-encoder lifts it over the RFP page that fusion had preferred |
+| "i lost my debit card what do i do" | correctly refused | correctly refused | **correctly refused** |
+
+Nothing was tuned for the SWIFT query. Under A it is unreachable by
+construction; under B the cross-encoder does what rank fusion could not — it
+read the query against `SWIFT Code NARBNPKA` and against the RFP page's
+payment instructions, and preferred the contact page.
+
+The pre-registered abstention risk did not fire. All three modes still refuse
+the lost-card question, and the gate's reason got *sharper* under reranking:
+"None of the passages directly address what to do if a debit card is lost.
+They provide information about the cards but not the procedure for reporting."
+
+### Step 5 — what it costs
+
+| mode | median latency per query | vs dense |
+|---|---:|---|
+| dense | 9.3ms | — |
+| hybrid | 13.4ms | +4ms |
+| rerank_a | **938ms** | **~100x** |
+| rerank_b | **719ms** | **~77x** |
+
+B is faster than A despite the same nominal depth, because de-duplicating the
+two arms usually leaves fewer than 40 unique candidates.
+
+| reranker cost | |
+|---|---|
+| model | `cross-encoder/ms-marco-MiniLM-L-6-v2`, 22.7M parameters |
+| load | **3.2s** cold from cache (the first ever load took 21.5s, which was the download) |
+| peak RSS | torch alone 138MB → **235MB** with the model → **247MB** after scoring 40 pairs, so the model costs ~100MB and inference ~12MB |
+| per 40 pairs | ~1.2s on CPU |
+
+In context: ~0.7s of reranking against a ~12s gate and ~13s of generation is
+**under 3% of what a customer waits for**, for +1 question at recall@5 and
++0.02 MRR. That is a real trade, not a free one, and it is the user's call —
+**the server's mode was not changed.**

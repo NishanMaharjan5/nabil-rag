@@ -8,12 +8,16 @@ Usage:
 Brute-force: one dot product against all 748 vectors. Both sides are
 L2-normalised, so the score IS cosine similarity, in [-1, 1].
 
-Retrieval is hybrid by default: BM25 over the same text that gets embedded,
-fused with the dense ranking by reciprocal rank fusion (k=60). Dense-only
-stays available for comparison, with --mode dense or RETRIEVAL_MODE=dense.
-Dense similarity alone misses rare literal tokens — "SWIFT", "NARBNPKA" — that
-384 MiniLM dimensions carry almost nothing for, and exact matching is trivially
-strong on exactly those.
+Four retrieval modes, selected with --mode or RETRIEVAL_MODE. "dense" is the
+default and the only one that has passed its pre-registered test:
+
+    dense     cosine over the whole index
+    hybrid    BM25 fused with dense by RRF, k=60   (rejected in Phase 7c)
+    rerank_a  dense top-40 -> cross-encoder -> top k
+    rerank_b  dense top-20 + BM25 top-20, deduped -> cross-encoder -> top k
+
+All of them score the same string per chunk, `text_for_embedding` (title plus
+chunk text), so the three stages cannot drift apart.
 """
 
 import argparse
@@ -31,12 +35,23 @@ PREVIEW_CHARS = 200
 
 # "hybrid" fuses BM25 with the dense ranking; "dense" is the original
 # behaviour, kept so the two can be measured against each other.
-# Default is "dense" because hybrid FAILED its pre-registered test: it lost
-# three questions at recall@5 (44 -> 41 of 46), tripping the stopping rule,
-# and it did not fix the SWIFT query it was built for. The code stays, since
-# the result is worth keeping and recall@1 genuinely improved — flip this word
-# or set RETRIEVAL_MODE=hybrid to reproduce the measurement. See the README.
+# Default is "dense". "hybrid" FAILED its pre-registered test: it lost three
+# questions at recall@5 (44 -> 41 of 46), tripping the stopping rule, and it
+# did not fix the SWIFT query it was built for. The rejected code stays,
+# because the result is worth keeping and recall@1 genuinely improved.
+#
+#   dense     cosine over the whole index
+#   hybrid    BM25 fused with dense by RRF (rejected, Phase 7c)
+#   rerank_a  dense top-40 -> cross-encoder -> top k
+#   rerank_b  dense top-20 + BM25 top-20, deduped -> cross-encoder -> top k
+#
+# Set RETRIEVAL_MODE to reproduce any of them. See the README.
+MODES = ("dense", "hybrid", "rerank_a", "rerank_b")
 RETRIEVAL_MODE = os.environ.get("RETRIEVAL_MODE", "dense")
+
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANK_DEPTH_A = 40        # dense candidates fed to the reranker in mode A
+RERANK_DEPTH_B = 20        # per arm in mode B, so up to 40 unique candidates
 
 RRF_K = 60            # the standard default. Deliberately not tuned: a
                       # smaller k rewards lexical rank 1 much more, which
@@ -163,6 +178,39 @@ def rrf(*score_lists, k=RRF_K):
     return fused
 
 
+_RERANKER = []
+
+
+def reranker():
+    """The cross-encoder, loaded once.
+
+    CPU for the same reason the embedder is: a 7B model in Ollama owns the GPU
+    on this 8 GB machine, and a second model on MPS alongside it raises
+    torch.OutOfMemoryError. A 6-layer cross-encoder is small enough that the
+    CPU is merely slow, not unusable.
+    """
+    if not _RERANKER:
+        from sentence_transformers import CrossEncoder
+        _RERANKER.append(CrossEncoder(RERANK_MODEL, device="cpu"))
+    return _RERANKER[0]
+
+
+def rerank(question, rows, meta):
+    """Order candidate rows by cross-encoder relevance, best first.
+
+    Scores (question, title + chunk) pairs — `text_for_embedding`, the same
+    string the dense index and BM25 both use — so all three stages see one
+    document and none of them can drift from the others.
+
+    Unlike rank fusion this reads the pair together, which is the whole point:
+    fusion could not tell that a page mentioning SWIFT in its payment
+    instructions is not the page that states the bank's SWIFT code.
+    """
+    pairs = [(question, text_for_embedding(meta[i])) for i in rows]
+    scores = reranker().predict(pairs)
+    return [rows[j] for j in np.argsort(-np.asarray(scores))]
+
+
 def search(question, vectors, meta, model, k=5, mode=None):
     """Top k as (cosine, chunk) pairs.
 
@@ -180,13 +228,23 @@ def search(question, vectors, meta, model, k=5, mode=None):
     dense = vectors @ query                   # cosine, because both are unit
 
     if mode == "dense":
-        ordering = dense
+        top = np.argsort(-dense)[:k]
     elif mode == "hybrid":
-        ordering = rrf(dense, bm25_index(meta).scores(question))
+        top = np.argsort(-rrf(dense, bm25_index(meta).scores(question)))[:k]
+    elif mode == "rerank_a":
+        candidates = list(np.argsort(-dense)[:RERANK_DEPTH_A])
+        top = rerank(question, candidates, meta)[:k]
+    elif mode == "rerank_b":
+        lexical = np.argsort(-bm25_index(meta).scores(question))
+        # dict.fromkeys keeps first-seen order while de-duplicating, so a
+        # chunk both arms return is scored once, not twice
+        candidates = list(dict.fromkeys(
+            [int(i) for i in np.argsort(-dense)[:RERANK_DEPTH_B]]
+            + [int(i) for i in lexical[:RERANK_DEPTH_B]]))
+        top = rerank(question, candidates, meta)[:k]
     else:
-        sys.exit(f"unknown retrieval mode {mode!r} — use 'dense' or 'hybrid'")
+        sys.exit(f"unknown retrieval mode {mode!r} — use one of {MODES}")
 
-    top = np.argsort(-ordering)[:k]
     return [(float(dense[i]), meta[i]) for i in top]
 
 
@@ -194,7 +252,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
     parser.add_argument("-k", type=int, default=5, help="results to show")
-    parser.add_argument("--mode", choices=("dense", "hybrid"), default=None,
+    parser.add_argument("--mode", choices=MODES, default=None,
                         help=f"retrieval mode (default {RETRIEVAL_MODE!r}, "
                              f"settable with RETRIEVAL_MODE)")
     args = parser.parse_args()

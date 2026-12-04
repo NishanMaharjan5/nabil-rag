@@ -6,6 +6,8 @@ data/*
 !data/eval_results_listfix.json
 !data/eval_results_dense.json
 !data/eval_results_hybrid.json
+!data/eval_results_rerank_a.json
+!data/eval_results_rerank_b.json
 !data/answer_results.json
 !data/answer_results_*.json
 !data/hand_grade_sheet.json
