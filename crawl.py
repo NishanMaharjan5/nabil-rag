@@ -19,7 +19,7 @@ import sys
 import time
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 OUT_DIR = "data"
 PAGES_FILE = os.path.join(OUT_DIR, "pages.jsonl")
@@ -128,8 +128,79 @@ BOILERPLATE_HINTS = re.compile(
 )
 
 
+def item_text(li):
+    """One <li>'s own text, on one line, excluding any nested list.
+
+    get_text() would put every inline fragment on its own line, so a list
+    item reading "Visit your nearest branch and contact the <a>Customer
+    Service representative</a>" arrives as two lines and stops looking like
+    one item. Nested lists are skipped here and rendered separately, one
+    indent deeper.
+    """
+    parts = []
+    for node in li.children:
+        if isinstance(node, NavigableString):
+            # Exact type on purpose: Comment, Doctype and CData all subclass
+            # NavigableString, and get_text() leaves them out of the page
+            # text, so this does too. They also have no .children to walk.
+            if type(node) is NavigableString:
+                parts.append(str(node))
+        elif node.name in ("ul", "ol"):
+            continue
+        else:
+            parts.append(item_text(node))
+    return re.sub(r"\s+", " ", " ".join(parts)).strip()
+
+
+def render_list(el, lines, depth):
+    """A <ul>/<ol> as marked-up lines: "- item", or "1. item" for <ol>."""
+    ordered = el.name == "ol"
+    number = 0
+    for li in el.find_all("li", recursive=False):
+        number += 1
+        marker = f"{number}. " if ordered else "- "
+        body = item_text(li)
+        if len(body) > 1:
+            lines.append("  " * depth + marker + body)
+        # a nested list may sit inside a wrapper div, so look deeper than the
+        # direct children, but only take the ones this item owns
+        for sub in li.find_all(["ul", "ol"]):
+            if sub.find_parent("li") is li:
+                render_list(sub, lines, depth + 1)
+
+
+def render(node, lines, depth=0):
+    """Walk the tree, emitting one line per text fragment.
+
+    Outside lists this is deliberately identical to the old
+    get_text(separator="\n") behaviour — every string node on its own line —
+    so re-crawling changes the list pages and leaves everything else alone.
+    Inside a <ul>/<ol>, render_list takes over.
+    """
+    for child in node.children:
+        if isinstance(child, NavigableString):
+            if type(child) is not NavigableString:
+                continue                     # a comment, not page text
+            for piece in str(child).splitlines():
+                if len(piece.strip()) > 1:
+                    lines.append(piece.strip())
+        elif child.name in ("ul", "ol"):
+            render_list(child, lines, depth)
+        else:
+            render(child, lines, depth)
+
+
 def extract(html):
-    """Return (title, main_text) with page furniture removed."""
+    """Return (title, main_text) with page furniture removed.
+
+    List structure is preserved. It was not, until a demo answer merged three
+    alternative ways of opening an account into one sequence of steps and
+    then called the required-document list "varies" — the list was in the
+    chunk, flattened into bare lines with nothing to mark it as a list. A
+    model reading flat lines cannot tell "do any one of these" from "do all
+    of these in order", because that distinction lived entirely in the <ul>
+    the extractor threw away.
+    """
     soup = BeautifulSoup(html, "html.parser")
 
     title = soup.title.get_text(strip=True) if soup.title else ""
@@ -147,11 +218,8 @@ def extract(html):
     # prefer <main> or <article> if the page has one
     root = soup.find("main") or soup.find("article") or soup.body or soup
 
-    text = root.get_text(separator="\n")
-
-    # collapse whitespace and drop near-empty lines
-    lines = [ln.strip() for ln in text.splitlines()]
-    lines = [ln for ln in lines if len(ln) > 1]
+    lines = []
+    render(root, lines)
     text = "\n".join(lines)
     text = re.sub(r"\n{3,}", "\n\n", text)
 
