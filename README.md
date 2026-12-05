@@ -2372,3 +2372,42 @@ the three misattributions in round 2 (q20, q25, q35) are cases where the right
 passage was retrieved and the wrong one credited. This change could help that
 or do nothing for it; there is no hand grading in this round to tell, and
 re-grading is explicitly not part of it.
+
+### Result: all three predictions held
+
+Same 25 questions, same gate, same retrieval, only the citation format
+changed. 23 answered, 2 refused — identical to the previous run, as it should
+be, since nothing upstream of generation moved.
+
+| | before | predicted | accept | **actual** |
+|---|---:|---:|---|---:|
+| (a) answers with zero citations | 1 | 0 | 0-2 | **0** |
+| (b) answers with "passage"/"context" in the prose | 5 | 2 | 0-4 | **1** |
+| (c) answers with an out-of-range citation number | unknown | 1 | 0-3 | **0** |
+
+**78 citation markers across 23 answers**, a median of 2 distinct passages
+cited per answer, every one of them resolving to a retrieved URL. No answer
+cited nothing, and no number pointed outside the five passages it was given.
+
+The single remaining (b) case is q01, and it is the hedge category the
+prediction named as the part this change does not touch:
+
+> …2.00% for US Domestic, and 3.00% for US International [2]. **The passages
+> do not provide** specific details on the…
+
+That is not a citation. It is the model describing its own inputs mid-answer,
+which the "speak to the customer" rule asks it not to do and which a citation
+format cannot fix.
+
+**The variant mapping never fired.** All 23 answers wrote `[n]` directly, so
+the machinery for `[source: passage 3]` and "According to passage 4" went
+unused. It was built from what the model produced under the *old* prompt;
+asked plainly for a number, it gives a number. The code stays as a guard
+against the regression rather than as something currently earning its place,
+and that is worth saying rather than implying the normaliser did the work.
+
+What this does **not** show is better citation *precision*. The three
+misattributions in round 2 (q20, q25, q35) were cases where the right passage
+was retrieved and the wrong one credited, and pointing at "[2]" instead of a
+URL does nothing about picking the wrong 2. There is no hand grading in this
+round, so that number is unchanged at 3 of 23 until somebody re-grades.
