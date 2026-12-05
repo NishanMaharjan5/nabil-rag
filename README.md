@@ -1996,3 +1996,98 @@ rerank_b is better at recall@1 (36 vs 33) and MRR (0.841 vs 0.825), dense is
 better at recall@3 (42 vs 40), recall@5 (44 vs 43) and answers the project's
 worst question. **Which default is right is now a live question rather than a
 settled one, and it is the user's call.**
+
+### Step 4 — every rate pair checked by exact row lookup
+
+Asked on the 767-chunk index under `rerank_b`:
+
+> Nabil Bank's savings accounts pay the following interest rates:
+> - Nabil General Savings: 2.75%
+> - Nabil Premium Payroll Savings: 2.77%
+> - Nabil Bachat Yojana: 3.15%
+> - Nabil Lok Bachat Khata: 3.01%
+> - Nabil Nari Bachat: 3.01%
+>
+> The USD Special Savings Account has a different rate, but it is targeted
+> towards individuals with foreign currency income sources.
+> [https://www.nabilbank.com/product/nabil-usd-special-savings-account]
+
+**The five retrieved passages contain zero table rows.** `/interest-rate` was
+never retrieved, so the rebuilt table played no part in this answer. Exact
+lookup of each pair, against the retrieved passages and against the
+authoritative table:
+
+| claim | row in the retrieved passages | row in `/interest-rate` |
+|---|---|---|
+| General Savings 2.75% | none — but the prose reads `Nabil General Savings Interest Rate 2.75` | `Nabil General Savings Account \| 2.75` ✓ |
+| Premium Payroll Savings 2.77% | none — prose reads `Nabil Premium Payroll Savings Interest Rate 2.77` | `Nabil Premium Payroll Savings Account \| 2.77` ✓ |
+| Bachat Yojana 3.15% | none — prose reads `Nabil Bachat Yojana Interest Rate 3.15` | **no row with this product name** |
+| Lok Bachat Khata 3.01% | none — prose reads `Nabil Lok Bachat Khata Interest Rate 3.01` | **no row with this product name** |
+| Nari Bachat 3.01% | none — prose reads `Nabil Nari Bachat Interest Rate 3.01` | **no row; the table has `Nabil Premium Nari Bachat Khata \| 2.75`** |
+
+**Every pair is verbatim-supported by the passage the model was given**, in the
+form "<product> Interest Rate <number>" on the `individual-deposits` product
+cards. That is a real improvement on the previous run, which listed fixed
+deposits under a savings question. No misattribution, no invented number.
+
+Two findings that are not the model's fault:
+
+- **The bank's own pages disagree.** `individual-deposits` advertises
+  "Nabil Nari Bachat Interest Rate 3.01" while `/interest-rate` lists
+  "Nabil Premium Nari Bachat Khata | 2.75". Either these are different
+  products with confusingly similar names, or the two pages contradict each
+  other. A reader of either page alone would answer differently, and the
+  retrieval system cannot resolve it.
+- **Three of the five products are absent from the rate table entirely**, so
+  the "authoritative" page is not a superset of the product cards. Fixing the
+  table did not make it the single source of truth, because it is not one.
+
+The answer's own failure is citation: **none of the five pairs carries a URL.**
+Only the USD sentence is cited. The Phase 6d rule requires a source per
+factual claim, and five rate claims went out with none.
+
+### Step 5 — the "never mention the passages" rule, and it failed
+
+**"can i get a loan against my gold" — clean.**
+
+> Yes, you can get a loan against your gold through Nabil Instant Gold Loan.
+> This loan allows you to receive funds within 1 hour of loan approval and
+> requires minimal paperwork. The loan offers up to 70% financing of the
+> gold's fair market value and comes with a competitive interest rate. You
+> will need to provide citizenship copies, photos, and the gold to be pledged
+> as collateral. [https://www.nabilbank.com/product/nabil-instant-gold-loan]
+
+**"what time does the bank open" — still says it.**
+
+> The bank opens from 09:00 AM to 4:00 PM on Monday to Friday at most
+> branches. Some branches have extended hours until 01:00 PM, and there are
+> evening counter services from 04:30 PM to 05:30 PM on weekdays at certain
+> branches. **For specific branch hours, refer to the detailed schedule
+> provided in the passages.**
+
+The rule quoted that sentence verbatim as the one example not to write, and
+the model wrote it anyway — the same words, in the same answer, one run later.
+One of two answers violated a prohibition that named the exact string.
+
+A hypothesis worth stating and not acting on yet: quoting the forbidden
+sentence **in** the prompt may make it more available, not less. The phrase is
+now in the context window as fluent text about this very question. Testing
+that means a second prompt revision measured the same way, and the rule in
+this project is one principled change, one measurement, no iterating against a
+single observation.
+
+**What did improve in that answer, and it is this phase's clearest win:**
+"evening counter services from 04:30 PM to 05:30 PM on weekdays at certain
+branches" is exactly right — `/content/business-hours` has an Evening Counter
+table reading `Koshi | Biratnagar, Birtamode(BNC) | 04:30 PM to 05:30 PM
+(Monday to Friday)` and five more rows. That table was unreadable before this
+phase. Its scoping to "certain branches" is correct too.
+
+Still wrong in it: "Some branches have extended hours until 01:00 PM" inverts
+the page — those rows are *holiday counter* hours, and a 1pm close is shorter
+than the 4pm standard, not extended. And "at most branches" is an
+extrapolation the page does not make.
+
+So the table work is visibly reaching answers even where the retrieval metrics
+cannot see it, and the remaining errors have moved from "invents a figure" to
+"mislabels a column".
