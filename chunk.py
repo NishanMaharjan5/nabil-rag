@@ -85,7 +85,7 @@ def to_atoms(text):
     return atoms
 
 
-# --- 2. Packing atoms into chunks --------------------------------------------
+# --- 2. Overlap helper -------------------------------------------------------
 
 def tail_for_overlap(text):
     """The last ~OVERLAP chars of a chunk, trimmed to start at a word."""
@@ -96,8 +96,111 @@ def tail_for_overlap(text):
     return tail[space + 1:] if space != -1 else tail
 
 
-def chunk_text(text):
-    """Return the page text as a list of overlapping chunk strings."""
+# --- 2a. Tables are chunked differently -------------------------------------
+# extract() emits one line per table row, cells joined with " | ". The
+# ordinary path destroyed that: a table has no blank lines, so it is a single
+# paragraph, and a paragraph over MAX_ATOM with no sentence punctuation falls
+# through to hard_cut(), which does text.split() and rejoins with spaces. The
+# row boundaries were deleted there, which is why Phase 7e's table work never
+# reached the model.
+#
+# So table blocks are split only on row boundaries, and every piece repeats
+# the header row and the heading above the table. A row that lands in the
+# second chunk of /interest-rate still arrives under "% PER ANNUM".
+
+MIN_TABLE_ROWS = 2    # a lone " | " line in prose is prose, not a table
+
+
+def is_row(line):
+    return " | " in line
+
+
+def looks_like_heading(line):
+    """A short line that introduces what follows, rather than a sentence."""
+    line = line.strip()
+    return bool(line) and len(line) <= 100 and not line.endswith((".", "!", "?"))
+
+
+def segment(text):
+    """The page as ("prose", str) and ("table", [rows]) blocks, in order."""
+    blocks = []
+    for line in text.split("\n"):
+        kind = "table" if is_row(line) else "prose"
+        if blocks and blocks[-1][0] == kind:
+            blocks[-1][1].append(line)
+        else:
+            blocks.append((kind, [line]))
+
+    # a table block shorter than MIN_TABLE_ROWS is really prose
+    out = []
+    for kind, lines in blocks:
+        if kind == "table" and len(lines) < MIN_TABLE_ROWS:
+            kind = "prose"
+        if out and out[-1][0] == kind == "prose":
+            out[-1][1].extend(lines)
+        else:
+            out.append((kind, lines))
+    return [(k, "\n".join(v) if k == "prose" else v) for k, v in out]
+
+
+MAX_HEADING_LINES = 3
+MAX_HEADING_CHARS = 150
+
+
+def heading_above(prose):
+    """The trailing run of heading-ish lines above a table.
+
+    More than one, because /interest-rate labels its tables in layers —
+    "B FIXED DEPOSIT-NPR" then "Individual-Normal" then the rows. Taking only
+    the last line stranded the section name in a stub chunk of its own and
+    left the rows under a label that did not say which deposit class they
+    were. Stops at the first line that is not heading-shaped, so prose above
+    a table is never dragged in.
+    """
+    heads = []
+    for line in reversed((prose or "").split("\n")):
+        line = line.strip()
+        if not line:
+            if heads:
+                break          # a blank line ends the run
+            continue
+        if not looks_like_heading(line) or len(heads) >= MAX_HEADING_LINES:
+            break
+        heads.append(line)
+        if sum(len(h) for h in heads) > MAX_HEADING_CHARS:
+            break
+    return list(reversed(heads))
+
+
+def table_chunks(rows, heads):
+    """Split a table on row boundaries only. Never hard_cut inside a table.
+
+    Each piece carries the headings and the header row, so no chunk contains
+    rows whose columns it cannot name. A single row longer than TARGET is
+    emitted whole and over target: cutting it would put a product in one
+    chunk and its rate in another, which is the error this is here to stop.
+    """
+    header = rows[0]
+    prefix = [line for line in list(heads) + [header] if line]
+    body = rows[1:] if len(rows) > 1 else rows
+
+    chunks, current = [], []
+    for row in body:
+        trial = prefix + current + [row]
+        if current and len("\n".join(trial)) > TARGET:
+            chunks.append("\n".join(prefix + current))
+            current = [row]
+        else:
+            current.append(row)
+    if current:
+        chunks.append("\n".join(prefix + current))
+    return chunks
+
+
+# --- 2b. Packing atoms into chunks ------------------------------------------
+
+def prose_chunks(text):
+    """The original path, unchanged, for everything that is not a table."""
     atoms = to_atoms(text)
     if not atoms:
         return []
@@ -113,16 +216,46 @@ def chunk_text(text):
             current = candidate
     if current:
         chunks.append(current)
+    return chunks
+
+
+def chunk_text(text):
+    """Return the page text as a list of chunk strings.
+
+    Prose and tables are chunked separately and a table is a hard boundary,
+    so no chunk is half prose and half table. A page with no " | " lines goes
+    through exactly the path it did before.
+    """
+    blocks = segment(text)
+    pieces = []           # (kind, text)
+    for i, (kind, body) in enumerate(blocks):
+        if kind == "prose":
+            pieces += [("prose", c) for c in prose_chunks(body)]
+        else:
+            previous = blocks[i - 1][1] if i and blocks[i - 1][0] == "prose" else ""
+            heads = heading_above(previous)
+            # The headings are about to be copied into every chunk of this
+            # table. If the prose chunk just before it contains nothing else,
+            # it is pure duplication — a 19-character stub like "365 Days
+            # Counter ##" that can never be retrieved usefully. Drop it.
+            if heads and pieces and pieces[-1][0] == "prose":
+                leftover = [ln.strip() for ln in pieces[-1][1].split("\n")
+                            if ln.strip() and ln.strip() not in heads]
+                if not leftover:
+                    pieces.pop()
+            pieces += [("table", c) for c in table_chunks(body, heads)]
 
     # A final chunk can come out tiny — fold it back rather than emit a stub.
     # (Merging wins over the size target: a merged chunk may exceed TARGET.)
+    # Kinds are never merged across: folding a prose stub into a table chunk
+    # would append rows-less text under a header row.
     merged = []
-    for chunk in chunks:
-        if merged and len(chunk) < MIN_CHARS:
-            merged[-1] = f"{merged[-1]}\n\n{chunk}"
+    for kind, chunk in pieces:
+        if merged and merged[-1][0] == kind and len(chunk) < MIN_CHARS:
+            merged[-1] = (kind, f"{merged[-1][1]}\n\n{chunk}")
         else:
-            merged.append(chunk)
-    return merged
+            merged.append((kind, chunk))
+    return [chunk for _, chunk in merged]
 
 
 # --- 3. Identifiers ----------------------------------------------------------
