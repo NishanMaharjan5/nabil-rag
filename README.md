@@ -2271,3 +2271,50 @@ moved: three of the four worst round-1 failures (q20, q35, q38) are no longer
 wrong, and the two new `wrong` grades (q05, q25) are both the model
 overreaching past what a cited page says — a different failure shape from
 round 1's dominant "incomplete but accurate".
+
+## Citation audit of the 23 answered items
+
+Counted from the round-2 grades and the sheet's own citation data. **Report
+only; nothing here is fixed.**
+
+| failure | items | count | share of 23 |
+|---|---|---:|---:|
+| cites no page at all | q40 | 1 | 4% |
+| cites a page that does not contain the claim | q20, q25, q35 | 3 | 13% |
+| **either** | | **4** | **17%** |
+| borderline: cited page supports the facts but they do not answer the question asked | q01, q05 | 2 | 9% |
+| **either, counting borderline** | | **6** | **26%** |
+
+The three clear misattributions are the grader's own words:
+
+- **q20** — "the cited education-loan passage does not support the answer to
+  this question"; the support is in a retrieved but **uncited** FAQ.
+- **q35** — "the cited contact details relate to Convera payments, not general
+  payment disputes"; the 2-3 working-day detail is in an uncited QR passage.
+- **q25** — "the cited passage does not say non-Nepalese people cannot bank
+  with Nabil."
+
+q20 and q35 share one shape: **the right passage was retrieved and the answer
+cited a different one.** That is the gap recorded in Phase 7e and still
+unmeasured until now — citation *presence* was 95%, and citation *precision*
+is what these two miss.
+
+### Two things this audit turned up that were not asked for
+
+**The passage-number citation bug has regressed.** Phase 6d banned citing "[passage 1]"
+because a customer cannot follow it, and 2 of 23 answers do it again:
+
+- q40: `the standard closing time for most branches from Monday to Friday [source: passage 3]` — this is why q40 has zero URLs and why the strict rule caps it
+- q19: `According to passage 4 [https://www.nabilbank.com/...]`
+
+**And the "speak to the customer" rule holds far less well than I reported.**
+I measured 0 of 6 on two probe questions and called it a win. Across the 25
+answers in this sheet, produced by the same pipeline with the same prompt,
+**5 of 23 mention passages, the context, or the provided information**: q06,
+q19, q36, q38, q40. That is 22%, not 0%.
+
+The two probe questions were not a sample. Both happened to be questions the
+model answers from a single clean passage, and at temperature 0 I ran each
+three times and got byte-identical text, which I reported as a determinism
+check but which also meant the three runs could not surface what one run
+missed. A 23-item check was available the whole time and I did not run it.
