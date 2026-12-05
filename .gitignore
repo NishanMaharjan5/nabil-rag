@@ -18,6 +18,7 @@ data/*
 !data/hand_grade_sheet_v2.md
 !data/hand_grade_sheet_v2.json
 !data/hand_grades.json
+!data/hand_grades_v2.json
 !data/judge_grades.json
 !data/judge_grades_v2.json
 !data/demo_failures.jsonl

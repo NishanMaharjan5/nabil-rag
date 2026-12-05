@@ -1,0 +1,259 @@
+{
+ "source": "data/hand_grade_sheet_v2.md",
+ "grader": "project author; some reasons drafted with AI assistance",
+ "model": "ollama:qwen2.5:7b",
+ "retrieval": "rerank_b",
+ "strict_rule": "strict_grade: an ANSWERED item citing zero pages is capped at partial (q40 only). strict_grade_as_named: the three qids named in the instruction (q09, q40, q02) are all capped, which includes q09 and q02 -- the sheet's two refusals, graded correct. A refusal cites nothing by design, so capping it penalises a correct abstention for failing to source claims it never made. Both fields are recorded; `grade` is untouched in either case.",
+ "grades": [
+  {
+   "qid": "q17",
+   "grade": "partial",
+   "reason": "The maximum is NPR 1 lakh and the tenure is 1\u201330 days, but the answer omits that each eligible customer receives an individually determined loan limit based on the bank\u2019s eligibility assessment.",
+   "strict_grade": "partial",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q36",
+   "grade": "partial",
+   "reason": "The time-based prepayment rates are correct, but the answer omits the separate 0.75% fee that applies to fixed-interest-rate home loans.",
+   "strict_grade": "partial",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q09",
+   "grade": "correct",
+   "reason": "The cited passages do not specify which exact ID is required. Avoiding an unsupported document requirement is appropriate.",
+   "strict_grade": "correct",
+   "cited_pages": 0,
+   "answered": false,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q07",
+   "grade": "correct",
+   "reason": "It correctly distinguishes the course application fee from the NPR 1,000 enrollment fee charged by the partner college.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q15",
+   "grade": "correct",
+   "reason": "The self-verification instructions match the steps in the cited account-verification FAQ.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q25",
+   "grade": "wrong",
+   "reason": "The answer incorrectly generalizes a restriction for Sahuliyat Khata to all Nabil banking services. The cited passage does not say non-Nepalese people cannot bank with Nabil.",
+   "strict_grade": "wrong",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "wrong"
+  },
+  {
+   "qid": "q40",
+   "grade": "correct",
+   "reason": "It gives the standard weekday branch closing time of 4 PM and accounts for branches with extended hours.",
+   "strict_grade": "partial",
+   "cited_pages": 0,
+   "answered": true,
+   "strict_capped": true,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q02",
+   "grade": "correct",
+   "reason": "The cited POS information confirms the service but provides no machine price or charge. The answer appropriately avoids inventing a cost.",
+   "strict_grade": "correct",
+   "cited_pages": 0,
+   "answered": false,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q05",
+   "grade": "wrong",
+   "reason": "The answer confuses the minimum-balance/interest rules with a separate requirement. The FAQ states Rs. 500 minimum balance, no savings interest below Rs. 15,000, and possible closure after three months at nil balance.",
+   "strict_grade": "wrong",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "wrong"
+  },
+  {
+   "qid": "q01",
+   "grade": "partial",
+   "reason": "The NPR 200 QR registration fee is supported, but the answer mixes it with separate POS card-transaction charges that do not answer the QR setup-cost question.",
+   "strict_grade": "partial",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q13",
+   "grade": "correct",
+   "reason": "The listed SmartBank features are supported by the cited FAQ.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q18",
+   "grade": "correct",
+   "reason": "The answer correctly explains that the FoneLoan option is visible to eligible customers and that registration is done through the app.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q35",
+   "grade": "partial",
+   "reason": "The 2\u20133 working-day dispute-resolution detail appears in a retrieved but uncited QR passage; the cited contact details relate to Convera payments, not general payment disputes.",
+   "strict_grade": "partial",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q16",
+   "grade": "correct",
+   "reason": "It correctly describes the option to update the self-verification limit and the requirement to visit a branch with the downloaded form.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q37",
+   "grade": "correct",
+   "reason": "The stated 0.75% loan administration fee matches the cited car-loan information.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q03",
+   "grade": "correct",
+   "reason": "The four additional FoneLoan charges listed in the answer match the cited FAQ.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q06",
+   "grade": "correct",
+   "reason": "It accurately states the account funding and minimum-balance conditions, the Rs. 15,000 interest threshold, and the possible closure after three months with a nil balance.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q19",
+   "grade": "correct",
+   "reason": "The cited FoneLoan FAQ confirms that the loan is collateral-free.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q14",
+   "grade": "correct",
+   "reason": "The Viber Banking setup steps and the requirement to use the same mobile number as mobile banking match the cited instructions.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q42",
+   "grade": "correct",
+   "reason": "All nine Green PIN steps for resetting the card PIN at an ATM match the cited instructions.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q20",
+   "grade": "partial",
+   "reason": "The FoneLoan early-repayment restriction is supported by a retrieved but uncited FAQ passage; the cited education-loan passage does not support the answer to this question.",
+   "strict_grade": "partial",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q43",
+   "grade": "correct",
+   "reason": "The answer\u2019s statement that funds are disbursed within one hour of loan approval matches the cited gold-loan information.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q11",
+   "grade": "correct",
+   "reason": "All five documents listed for opening a Gen-N account are supported by the cited requirements.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q22",
+   "grade": "correct",
+   "reason": "The cited FAQ supports the key differences, including the virtual-card format and the requirement to settle one FoneLoan before applying for another.",
+   "strict_grade": "correct",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q38",
+   "grade": "correct",
+   "reason": "The listed savings rates are supported by the cited interest-rate and deposit-product pages.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  }
+ ]
+}
