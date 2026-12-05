@@ -19,10 +19,11 @@ showing.
 Two notes on honesty, both visible in the response:
 
 - `sources` are the URLs the answer actually cited, not everything retrieved.
-  Phase 6d made every factual claim carry a source URL, and 5% of answered
-  questions still cite none; when that happens `sources_cited` is false and
-  the retrieved pages are returned instead, so the page can say which it is
-  showing rather than passing retrieval off as citation.
+  The model cites a passage number and `answer.map_citations` resolves it, so
+  `citations` gives the {number: url} pairs and `out_of_range` lists any
+  number it invented. When an answer cites nothing at all, `sources_cited` is
+  false and the retrieved pages are returned instead, so the page can say
+  which it is showing rather than passing retrieval off as citation.
 - `timings_ms` splits retrieval from the gate from generation, because the
   headline finding of this project is that retrieval is ~9ms and the model
   calls are ~25 seconds.
@@ -97,9 +98,8 @@ class Answer(BaseModel):
     latency_ms: int
     sources_cited: bool
     timings_ms: dict
-
-
-URL_IN_TEXT = re.compile(r"https?://[^\s\]\)\"'>]+")
+    citations: dict[int, str] = {}
+    out_of_range: list[int] = []
 
 
 def retrieve(question):
@@ -117,21 +117,18 @@ def retrieved_urls(hits):
     return urls
 
 
-def sources_for(text, hits):
-    """(urls, cited) — what to show under an answer, and whether it cited them.
+def resolve(text, hits):
+    """(text, sources, cited, citations, out_of_range) for one answer.
 
-    A cited URL only counts if it is one of the retrieved pages. The model has
-    never cited a URL it was not given (0 of 39 on the eval set), and this is
-    where that would show up rather than reaching the page as a live link.
+    Citation numbers cannot point outside the retrieved set by construction —
+    `map_citations` resolves 1..k and flags anything else — so a fabricated
+    URL can no longer reach the page. What it can no longer catch is the model
+    citing a URL it was never given, because it is no longer asked for URLs;
+    that check moves to the out-of-range flag.
     """
-    retrieved = retrieved_urls(hits)
-    by_key = {u.rstrip("/"): u for u in retrieved}
-    cited = []
-    for raw in URL_IN_TEXT.findall(text or ""):
-        url = by_key.get(raw.rstrip(".,;:)]").rstrip("/"))
-        if url and url not in cited:
-            cited.append(url)
-    return (cited, True) if cited else (retrieved, False)
+    text, citations, cited, bad = pipeline.map_citations(text or "", hits)
+    sources = cited if cited else retrieved_urls(hits)
+    return text, sources, bool(cited), citations, bad
 
 
 def hold_the_model():
@@ -171,14 +168,16 @@ def ask(body: Question):
         MODEL_LOCK.release()
 
     answered = not result["abstained"]
-    sources, cited = sources_for(result["answer"], prefetched[0])
+    text, sources, cited, citations, bad = resolve(result["answer"], prefetched[0])
     return Answer(
         answered=answered,
-        answer=result["answer"],
+        answer=text,
         # An abstention has no sources: nothing was claimed, so nothing
         # supports it. The pages that were searched are not evidence.
         sources=sources if answered else [],
         sources_cited=cited if answered else False,
+        citations=citations if answered else {},
+        out_of_range=bad if answered else [],
         latency_ms=round(result["total_seconds"] * 1000),
         timings_ms={
             "retrieval": round(result["retrieval_seconds"] * 1000),
@@ -216,8 +215,11 @@ def ask_stream(body: Question):
         try:
             t_start = time.perf_counter()
             hits, retrieval_seconds = retrieve(question)
+            # the URLs go out now, in order, so the page can resolve [n] as
+            # the answer streams instead of waiting for the done event
             yield sse("retrieved", {"ms": round(retrieval_seconds * 1000),
-                                    "count": len(hits)})
+                                    "count": len(hits),
+                                    "urls": retrieved_urls(hits)})
 
             passages = pipeline.format_passages(hits)
             verdict, _, gate_seconds = pipeline.gate(question, passages)
@@ -243,10 +245,11 @@ def ask_stream(body: Question):
                     yield sse("delta", {"text": event["delta"]})
                 else:
                     generation_seconds = event["done"]["seconds"]
-            sources, cited = sources_for(text, hits)
+            text, sources, cited, citations, bad = resolve(text, hits)
             yield sse("done", {
                 "answered": True, "answer": text.strip(),
                 "sources": sources, "sources_cited": cited,
+                "citations": citations, "out_of_range": bad,
                 "latency_ms": round((time.perf_counter() - t_start) * 1000),
                 "timings_ms": {"retrieval": round(retrieval_seconds * 1000),
                                "gate": round(gate_seconds * 1000),

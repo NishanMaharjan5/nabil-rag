@@ -19,6 +19,7 @@ than free text we parse hopefully.
 import argparse
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -115,13 +116,13 @@ Rules:
 of Nepali banking, or of banking in general. Do not supply figures, fees, \
 eligibility rules or procedures from outside the passages, even if you are \
 confident they are correct and standard.
-- Every factual claim needs a source, cited as that passage's full `source:` \
-URL in square brackets — for example [https://www.nabilbank.com/faqs]. Copy \
-the URL exactly from the `source:` line of the passage you used.
-- Never cite a passage by its number. "[passage 1]", "[Passage 2]" and the \
-like are not citations, because the customer cannot follow them. Any sentence \
-stating a fee, rate, age, amount, document, step or eligibility rule ends \
-with a bracketed URL.
+- Every factual claim needs a citation: the number of the passage it came \
+from, in square brackets, at the end of the sentence. A fact from \
+[passage 2] is cited [2]. Two passages together are cited [2][4]. Any \
+sentence stating a fee, rate, age, amount, document, step or eligibility rule \
+ends with at least one bracketed number.
+- Cite only the numbers you were given. If five passages are provided, the \
+only valid citations are [1] to [5].
 - If the passages only partly answer the question, answer that part and say \
 plainly what they do not cover.
 - A line beginning "- " is one item of a list on the page, and an indented \
@@ -254,6 +255,56 @@ def gate(question, passages):
     verdict.setdefault("parse_failed", False)
     verdict.setdefault("reason", "")
     return verdict, usage, seconds
+
+
+# --- Citations ---------------------------------------------------------------
+# The model cites a passage number; the code resolves it to that passage's URL.
+# This replaces asking a 7B model to copy 60-character URLs by hand, which it
+# did at 95% and never quite stopped mangling: on the 25-item sheet one answer
+# cited nothing, and two regressed to "[passage 3]" and "According to passage
+# 4" — reaching for the number, because the number is what it is looking at.
+#
+# A number outside the range is flagged, never resolved. Mapping [6] to
+# whatever sits in slot 6, or quietly deleting it, would turn an error the
+# reader can see into one they cannot.
+
+# "[source: passage 3]", "[passage 3]", "[Passage 3]", "[source: 3]" -> "[3]"
+CITE_VARIANT = re.compile(
+    r"\[\s*(?:source\s*:\s*)?(?:passages?\s*)?(\d+(?:\s*(?:,|and|&)\s*\d+)*)\s*\]",
+    re.I)
+# bare prose: "according to passage 4", "see passages 2 and 3" -> "[4]", "[2][3]"
+PROSE_VARIANT = re.compile(
+    r"\bpassages?\s+(\d+(?:\s*(?:,|and|&)\s*\d+)*)\b", re.I)
+CITE_MARKER = re.compile(r"\[(\d+)\]")
+
+
+def normalise_citations(text):
+    """Rewrite every citation variant the model produces into [n] form."""
+    def brackets(match):
+        nums = re.findall(r"\d+", match.group(1))
+        return "".join(f"[{n}]" for n in nums)
+    return PROSE_VARIANT.sub(brackets, CITE_VARIANT.sub(brackets, text))
+
+
+def map_citations(text, hits):
+    """(text, {n: url}, [cited urls in order], [out-of-range numbers]).
+
+    `text` comes back with the variants normalised to [n] and nothing else
+    altered — the wording stays the model's own, so what is graded is what it
+    wrote.
+    """
+    text = normalise_citations(text)
+    urls = [m["url"] for _, m in hits]
+    mapping, ordered, bad = {}, [], []
+    for raw in CITE_MARKER.findall(text):
+        n = int(raw)
+        if 1 <= n <= len(urls):
+            mapping[n] = urls[n - 1]
+            if urls[n - 1] not in ordered:
+                ordered.append(urls[n - 1])
+        elif n not in bad:
+            bad.append(n)
+    return text, mapping, ordered, bad
 
 
 def answer_prompt(question, passages):
