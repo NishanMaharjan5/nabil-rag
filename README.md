@@ -2318,3 +2318,57 @@ model answers from a single clean passage, and at temperature 0 I ran each
 three times and got byte-identical text, which I reported as a determinism
 check but which also meant the three runs could not surface what one run
 missed. A 23-item check was available the whole time and I did not run it.
+
+## Phase 7g — citations by passage number
+
+Asking a 7B model to copy a full URL after every fact has produced, on the
+25-item sheet: 1 answer citing nothing, 3 citing a page that does not contain
+the claim, 5 mentioning "passages" in prose, and 2 regressing to the
+`[passage 3]` form that Phase 6d banned. The model keeps reaching for passage
+numbers because that is what it is actually looking at.
+
+So the format changes to meet it there: **the model cites `[2]`, and the code
+maps `[2]` to the second retrieved passage's URL.** Instructions about writing
+URLs come out of the prompt. The variants it already produces —
+`[source: passage 3]`, `According to passage 4` — are mapped mechanically to
+the same thing. A number outside 1..5 is **flagged in the response, never
+resolved to an invented URL**.
+
+### Prediction, written before the code
+
+Measured on the same 25 sheet questions, same gate, same retrieval.
+
+| | current | predicted | accept range |
+|---|---:|---:|---|
+| (a) answers with zero citations | 1 | **0** | 0-2 |
+| (b) answers with "passage"/"context" in the visible prose after mapping | 5 | **2** | 0-4 |
+| (c) answers containing an out-of-range citation number | unknown | **1** | 0-3 |
+
+Reasoning:
+
+- **(a) should go to zero or near it.** Emitting `[2]` is far less work than
+  copying a 60-character URL exactly, and the one current failure (q40) is a
+  model that *tried* to cite by number and produced `[source: passage 3]`,
+  which the new mapping resolves rather than discards.
+- **(b) will fall but not to zero, and the mapping is doing most of the work.**
+  Two of the five current cases are citation variants that get rewritten
+  (`[source: passage 3]`, `According to passage 4`). The other three are
+  hedges — "the passages do not specify which type", "not specified in the
+  passage", "as of the information provided in the passages" — and nothing in
+  this change targets a hedge. There is also a real risk in the other
+  direction: a prompt that now *asks* for passage numbers licenses the word,
+  so the model may use it more freely in prose. 2 is the midpoint of those two
+  pressures.
+- **(c) is the new failure this format invents.** Nothing stops a model
+  writing `[6]` when it was given five passages, and it has no way to know the
+  count except by looking. One answer in 25 is my guess, and the flag exists
+  because the alternative — resolving `[6]` to whatever happens to be in
+  slot 6, or dropping it silently — would turn a visible error into an
+  invisible one.
+
+Not predicted and worth watching: whether citation *precision* changes.
+Pointing at "passage 2" is a different cognitive act from recalling a URL, and
+the three misattributions in round 2 (q20, q25, q35) are cases where the right
+passage was retrieved and the wrong one credited. This change could help that
+or do nothing for it; there is no hand grading in this round to tell, and
+re-grading is explicitly not part of it.
