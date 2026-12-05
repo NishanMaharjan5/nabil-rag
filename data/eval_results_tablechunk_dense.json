@@ -1,0 +1,2226 @@
+{
+ "overall": {
+  "n": 46,
+  "recall@1": 0.717391304347826,
+  "recall@3": 0.9130434782608695,
+  "recall@5": 0.9565217391304348,
+  "mrr@5": 0.8250000000000001
+ },
+ "by_category": {
+  "fees": {
+   "n": 12,
+   "recall@1": 0.6666666666666666,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr@5": 0.8333333333333334
+  },
+  "documents": {
+   "n": 5,
+   "recall@1": 0.8,
+   "recall@3": 0.8,
+   "recall@5": 0.8,
+   "mrr@5": 0.8
+  },
+  "features": {
+   "n": 7,
+   "recall@1": 0.5714285714285714,
+   "recall@3": 0.7142857142857143,
+   "recall@5": 1.0,
+   "mrr@5": 0.7071428571428572
+  },
+  "eligibility": {
+   "n": 7,
+   "recall@1": 0.7142857142857143,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr@5": 0.8571428571428571
+  },
+  "process": {
+   "n": 15,
+   "recall@1": 0.8,
+   "recall@3": 0.9333333333333333,
+   "recall@5": 0.9333333333333333,
+   "mrr@5": 0.8666666666666667
+  }
+ },
+ "distributions": {
+  "answerable": {
+   "n": 46,
+   "min": 0.2440216839313507,
+   "median": 0.5193303823471069,
+   "max": 0.8555827140808105
+  },
+  "unanswerable": {
+   "n": 4,
+   "min": 0.3531893491744995,
+   "median": 0.5199291408061981,
+   "max": 0.6195955872535706
+  }
+ },
+ "hit_sources": {
+  "faq": 33,
+  "page": 11
+ },
+ "questions": [
+  {
+   "qid": "q01",
+   "question": "how much do i pay to put a nabil qr at my shop",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6496650576591492,
+   "retrieved": [
+    {
+     "score": 0.6496650576591492,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d13c88ce-9805-4339-a661-033a2baa9813",
+     "source": "faq"
+    },
+    {
+     "score": 0.6144826412200928,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a294a8c8-2249-4e13-91cb-7a4038389761",
+     "source": "faq"
+    },
+    {
+     "score": 0.5965473651885986,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#11dbd265-fdfc-40d0-9d99-e3b2e3a4e4ad",
+     "source": "faq"
+    },
+    {
+     "score": 0.5839306116104126,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#cbce636a-5257-47ba-a46f-2a092e93eb6e",
+     "source": "faq"
+    },
+    {
+     "score": 0.5779238343238831,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q02",
+   "question": "cost of getting a card swipe machine for my store",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.4046604037284851,
+   "retrieved": [
+    {
+     "score": 0.4046604037284851,
+     "url": "https://www.nabilbank.com/service/nabil-icard",
+     "chunk_id": "service-nabil-icard#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3917868733406067,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#079625fb-dd64-4080-b52d-9614be034780",
+     "source": "faq"
+    },
+    {
+     "score": 0.36832767724990845,
+     "url": "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
+     "chunk_id": "service-nabil-visa-international-prepaid-card#3",
+     "source": "page"
+    },
+    {
+     "score": 0.36741840839385986,
+     "url": "https://www.nabilbank.com/service/nabil-visa-international-debit-card",
+     "chunk_id": "service-nabil-visa-international-debit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3643017113208771,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+     "chunk_id": "service-nabil-visa-domestic-prepaid-card#3",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q03",
+   "question": "does foneloan cost anything extra",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.462588369846344,
+   "retrieved": [
+    {
+     "score": 0.462588369846344,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ed237d7d-dd62-470d-8902-6739001a8d04",
+     "source": "faq"
+    },
+    {
+     "score": 0.4567703604698181,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
+     "source": "faq"
+    },
+    {
+     "score": 0.4519915282726288,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+     "source": "faq"
+    },
+    {
+     "score": 0.4245120882987976,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#12150af7-7851-4ddf-aa22-2b86be574f05",
+     "source": "faq"
+    },
+    {
+     "score": 0.413601815700531,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q04",
+   "question": "how much per payment on corporatepay",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.6578263640403748,
+   "retrieved": [
+    {
+     "score": 0.6578263640403748,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5805737972259521,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#395f65e0-f488-4b22-8f8e-936a0d692bdc",
+     "source": "faq"
+    },
+    {
+     "score": 0.5716969966888428,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#091acf9b-d854-4f55-a6a1-17aac6da11c5",
+     "source": "faq"
+    },
+    {
+     "score": 0.5680167078971863,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5421602725982666,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q05",
+   "question": "do i need to keep money sitting in the account at all times",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/insurance-benefits-of-nabil-dhukka-bachat-khata",
+    "https://www.nabilbank.com/product/nabil-dhukka-bachat-khata"
+   ],
+   "rank": 1,
+   "best_score": 0.5064283609390259,
+   "retrieved": [
+    {
+     "score": 0.5064283609390259,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.4531528949737549,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
+     "source": "faq"
+    },
+    {
+     "score": 0.4313647747039795,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#009c21e7-366a-4b46-879b-d976c48c60e4",
+     "source": "faq"
+    },
+    {
+     "score": 0.4005105793476105,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#4189559c-ee49-480c-8e4b-6b51edf34978",
+     "source": "faq"
+    },
+    {
+     "score": 0.3920567035675049,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q06",
+   "question": "when does interest get added to my savings",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6138588190078735,
+   "retrieved": [
+    {
+     "score": 0.6138588190078735,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
+     "source": "faq"
+    },
+    {
+     "score": 0.4422062039375305,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fab95865-158b-47e3-9232-d31ded67da0d",
+     "source": "faq"
+    },
+    {
+     "score": 0.42882877588272095,
+     "url": "https://www.nabilbank.com/interest-rate",
+     "chunk_id": "interest-rate#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4156821072101593,
+     "url": "https://www.nabilbank.com/product/regular-fixed-deposit",
+     "chunk_id": "product-regular-fixed-deposit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.40211135149002075,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q07",
+   "question": "do i pay anything to apply for the sse course",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6135778427124023,
+   "retrieved": [
+    {
+     "score": 0.6135778427124023,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d6eafb47-db19-4125-a0d9-b7bd3f6b6197",
+     "source": "faq"
+    },
+    {
+     "score": 0.5976983308792114,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#351da980-1578-49d3-85a4-7f48bb7437d6",
+     "source": "faq"
+    },
+    {
+     "score": 0.5494793057441711,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f835154d-6bd3-40f0-8f72-4e7cf543d3ac",
+     "source": "faq"
+    },
+    {
+     "score": 0.5281827449798584,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8def3fb2-f0d9-42db-be45-424095b7c23d",
+     "source": "faq"
+    },
+    {
+     "score": 0.5006377696990967,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3c44ec2f-2c0e-4ee6-9a75-c2d7ab6470ac",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q08",
+   "question": "will nabil take a cut on top of my convera transfer",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.49031683802604675,
+   "retrieved": [
+    {
+     "score": 0.49031683802604675,
+     "url": "https://www.nabilbank.com/content/remittance",
+     "chunk_id": "content-remittance#0",
+     "source": "page"
+    },
+    {
+     "score": 0.48709046840667725,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
+     "source": "faq"
+    },
+    {
+     "score": 0.47035273909568787,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    },
+    {
+     "score": 0.4554239511489868,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#6",
+     "source": "page"
+    },
+    {
+     "score": 0.45473116636276245,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q09",
+   "question": "what id do i need to bring to start a new acc",
+   "category": "documents",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.48337459564208984,
+   "retrieved": [
+    {
+     "score": 0.48337459564208984,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
+     "source": "faq"
+    },
+    {
+     "score": 0.4766550362110138,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3d35f6a2-ce3f-440d-91e3-1215bfce1cc9",
+     "source": "faq"
+    },
+    {
+     "score": 0.4466328024864197,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4443724751472473,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
+     "source": "faq"
+    },
+    {
+     "score": 0.436112642288208,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q10",
+   "question": "what papers to submit for a swipe machine signup",
+   "category": "documents",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/pos"
+   ],
+   "rank": null,
+   "best_score": 0.39180490374565125,
+   "retrieved": [
+    {
+     "score": 0.39180490374565125,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3731449246406555,
+     "url": "https://www.nabilbank.com/content/result",
+     "chunk_id": "content-result#2",
+     "source": "page"
+    },
+    {
+     "score": 0.37165433168411255,
+     "url": "https://www.nabilbank.com/content/result",
+     "chunk_id": "content-result#7",
+     "source": "page"
+    },
+    {
+     "score": 0.37165430188179016,
+     "url": "https://www.nabilbank.com/content/result",
+     "chunk_id": "content-result#12",
+     "source": "page"
+    },
+    {
+     "score": 0.35605552792549133,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#1",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q11",
+   "question": "what do i need to bring for a gen n acount",
+   "category": "documents",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/nabil-gen-n-account"
+   ],
+   "rank": 1,
+   "best_score": 0.46572351455688477,
+   "retrieved": [
+    {
+     "score": 0.46572351455688477,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2d00234d-5505-49c6-88a2-4ab794144b26",
+     "source": "faq"
+    },
+    {
+     "score": 0.3940090239048004,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d0ec4752-0f65-4a1f-b133-c0e36cf27e90",
+     "source": "faq"
+    },
+    {
+     "score": 0.34864717721939087,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0339af9d-a98c-4fdb-92f7-63719facb52e",
+     "source": "faq"
+    },
+    {
+     "score": 0.3376181423664093,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.33696919679641724,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#de2b708c-24b6-44ca-86af-1e7f9b55fe7a",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q12",
+   "question": "what paperwork for paying my university fees thru convera",
+   "category": "documents",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6302863955497742,
+   "retrieved": [
+    {
+     "score": 0.6302863955497742,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#e7f8e7c9-f474-4cea-9e98-c776a3cab203",
+     "source": "faq"
+    },
+    {
+     "score": 0.5795658826828003,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78",
+     "source": "faq"
+    },
+    {
+     "score": 0.5497103929519653,
+     "url": "https://www.nabilbank.com/product/education-loan",
+     "chunk_id": "product-education-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.5492961406707764,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#2",
+     "source": "page"
+    },
+    {
+     "score": 0.5459182262420654,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q13",
+   "question": "what things can i do on the smartbank app",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.5903021097183228,
+   "retrieved": [
+    {
+     "score": 0.5903021097183228,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#6",
+     "source": "page"
+    },
+    {
+     "score": 0.5496559143066406,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#929ff7ec-8ded-4878-af40-8a0123b86e9a",
+     "source": "faq"
+    },
+    {
+     "score": 0.5470171570777893,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fc7ad7ce-966e-4e0a-bb27-1b115f2ef0f2",
+     "source": "faq"
+    },
+    {
+     "score": 0.5054425001144409,
+     "url": "https://www.nabilbank.com/service/corporate-nbank",
+     "chunk_id": "service-corporate-nbank#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4960170388221741,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q14",
+   "question": "how to set up banking on viber",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-viberbanking"
+   ],
+   "rank": 1,
+   "best_score": 0.8555827140808105,
+   "retrieved": [
+    {
+     "score": 0.8555827140808105,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#46a37938-927c-42fc-9b83-7c97a3010acb",
+     "source": "faq"
+    },
+    {
+     "score": 0.7990193367004395,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#71b55cb8-4258-4974-92e5-83f71c0f282f",
+     "source": "faq"
+    },
+    {
+     "score": 0.7930976152420044,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fd842749-6db0-4983-b499-cd1246811f1c",
+     "source": "faq"
+    },
+    {
+     "score": 0.7884132862091064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
+     "source": "faq"
+    },
+    {
+     "score": 0.7314983010292053,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ee3dbf7d-261b-470e-a661-6a9f1f8292d3",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q15",
+   "question": "steps to confirm my own acount in the app",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/connect-ips"
+   ],
+   "rank": 2,
+   "best_score": 0.4267987310886383,
+   "retrieved": [
+    {
+     "score": 0.4267987310886383,
+     "url": "https://www.nabilbank.com/service/corporate-nbank",
+     "chunk_id": "service-corporate-nbank#3",
+     "source": "page"
+    },
+    {
+     "score": 0.41240939497947693,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
+     "source": "faq"
+    },
+    {
+     "score": 0.4096561074256897,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+     "source": "faq"
+    },
+    {
+     "score": 0.40587317943573,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
+     "source": "faq"
+    },
+    {
+     "score": 0.40126389265060425,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q16",
+   "question": "my sending cap is small after verifying myself how to increase",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/connect-ips"
+   ],
+   "rank": 1,
+   "best_score": 0.4055342674255371,
+   "retrieved": [
+    {
+     "score": 0.4055342674255371,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ed318a45-8851-4dae-bdb2-d39e21464fc4",
+     "source": "faq"
+    },
+    {
+     "score": 0.3010029196739197,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#6",
+     "source": "page"
+    },
+    {
+     "score": 0.29525476694107056,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+     "source": "faq"
+    },
+    {
+     "score": 0.278313547372818,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#13",
+     "source": "page"
+    },
+    {
+     "score": 0.27341634035110474,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#3",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q17",
+   "question": "how much can foneloan give me and for how many months",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.5485173463821411,
+   "retrieved": [
+    {
+     "score": 0.5485173463821411,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#18dff22c-83de-4e53-85f7-d5901975c69d",
+     "source": "faq"
+    },
+    {
+     "score": 0.4252825379371643,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+     "source": "faq"
+    },
+    {
+     "score": 0.37812405824661255,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ed237d7d-dd62-470d-8902-6739001a8d04",
+     "source": "faq"
+    },
+    {
+     "score": 0.36086583137512207,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    },
+    {
+     "score": 0.35862743854522705,
+     "url": "https://www.nabilbank.com/service/nabil-foneloan",
+     "chunk_id": "service-nabil-foneloan#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q18",
+   "question": "am i qualified for foneloan how to check",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.553158164024353,
+   "retrieved": [
+    {
+     "score": 0.553158164024353,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+     "source": "faq"
+    },
+    {
+     "score": 0.4906778931617737,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.45426857471466064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#dbcecb32-f4e8-4134-9054-8f84e5bbdb59",
+     "source": "faq"
+    },
+    {
+     "score": 0.4491838216781616,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    },
+    {
+     "score": 0.4046960175037384,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q19",
+   "question": "is any security needed for foneloan",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/service/nabil-foneloan"
+   ],
+   "rank": 1,
+   "best_score": 0.5100208520889282,
+   "retrieved": [
+    {
+     "score": 0.5100208520889282,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
+     "source": "faq"
+    },
+    {
+     "score": 0.45396602153778076,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    },
+    {
+     "score": 0.44043418765068054,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.4375190734863281,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    },
+    {
+     "score": 0.436066210269928,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q20",
+   "question": "can i clear the loan before time",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.5575721263885498,
+   "retrieved": [
+    {
+     "score": 0.5575721263885498,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+     "source": "faq"
+    },
+    {
+     "score": 0.5505202412605286,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
+     "source": "faq"
+    },
+    {
+     "score": 0.5039346218109131,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#862d3d73-00f1-4e5d-bebb-8b256b6788d2",
+     "source": "faq"
+    },
+    {
+     "score": 0.46477723121643066,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.46121132373809814,
+     "url": "https://www.nabilbank.com/product/education-loan",
+     "chunk_id": "product-education-loan#4",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q21",
+   "question": "i missed my instalment what now",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.2440216839313507,
+   "retrieved": [
+    {
+     "score": 0.2440216839313507,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#4",
+     "source": "page"
+    },
+    {
+     "score": 0.24290665984153748,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#575a8a69-12d5-4dea-a825-4461a7b70662",
+     "source": "faq"
+    },
+    {
+     "score": 0.23033450543880463,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#3",
+     "source": "page"
+    },
+    {
+     "score": 0.21159014105796814,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
+     "source": "faq"
+    },
+    {
+     "score": 0.2076670527458191,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#4",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q22",
+   "question": "whats the point of foneloan if i already carry a credit card",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.5853884220123291,
+   "retrieved": [
+    {
+     "score": 0.5853884220123291,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+     "source": "faq"
+    },
+    {
+     "score": 0.5421798229217529,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8a23eca9-09d3-4b05-bf38-ed1d39f554d8",
+     "source": "faq"
+    },
+    {
+     "score": 0.5243990421295166,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+     "source": "faq"
+    },
+    {
+     "score": 0.48477545380592346,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
+     "source": "faq"
+    },
+    {
+     "score": 0.4792255759239197,
+     "url": "https://www.nabilbank.com/service/nepal-now",
+     "chunk_id": "service-nepal-now#1",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q23",
+   "question": "which acounts dont need a branch visit",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 5,
+   "best_score": 0.5229682922363281,
+   "retrieved": [
+    {
+     "score": 0.5229682922363281,
+     "url": "https://www.nabilbank.com/product/any-branch-banking-services",
+     "chunk_id": "product-any-branch-banking-services#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4318833351135254,
+     "url": "https://www.nabilbank.com/service/branchless-banking",
+     "chunk_id": "service-branchless-banking#0",
+     "source": "page"
+    },
+    {
+     "score": 0.36701565980911255,
+     "url": "https://www.nabilbank.com/content/priority-banking",
+     "chunk_id": "content-priority-banking#2",
+     "source": "page"
+    },
+    {
+     "score": 0.3559334874153137,
+     "url": "https://www.nabilbank.com/content/priority-banking",
+     "chunk_id": "content-priority-banking#3",
+     "source": "page"
+    },
+    {
+     "score": 0.3393794000148773,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#58ab2d19-b9e5-4da7-a01c-eee2ebc840eb",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q24",
+   "question": "requirements for starting an acc on the website",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.5080785751342773,
+   "retrieved": [
+    {
+     "score": 0.5080785751342773,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3d35f6a2-ce3f-440d-91e3-1215bfce1cc9",
+     "source": "faq"
+    },
+    {
+     "score": 0.4769415259361267,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
+     "source": "faq"
+    },
+    {
+     "score": 0.4546589255332947,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4378370940685272,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
+     "source": "faq"
+    },
+    {
+     "score": 0.42524874210357666,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#dbcecb32-f4e8-4134-9054-8f84e5bbdb59",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q25",
+   "question": "im not nepali can i still bank with nabil",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 2,
+   "best_score": 0.72148597240448,
+   "retrieved": [
+    {
+     "score": 0.72148597240448,
+     "url": "https://www.nabilbank.com/product/current-account-individual",
+     "chunk_id": "product-current-account-individual#1",
+     "source": "page"
+    },
+    {
+     "score": 0.7179906368255615,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6bebf79c-2283-4141-bd8b-b52d26733fcc",
+     "source": "faq"
+    },
+    {
+     "score": 0.7115247845649719,
+     "url": "https://www.nabilbank.com/product/current-account-individual",
+     "chunk_id": "product-current-account-individual#2",
+     "source": "page"
+    },
+    {
+     "score": 0.7080874443054199,
+     "url": "https://www.nabilbank.com/product/call-account-business",
+     "chunk_id": "product-call-account-business#27",
+     "source": "page"
+    },
+    {
+     "score": 0.7065655589103699,
+     "url": "https://www.nabilbank.com/product/current-account-individual",
+     "chunk_id": "product-current-account-individual#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q26",
+   "question": "is a usd account possible",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/nabil-usd-elite-savings-account",
+    "https://www.nabilbank.com/product/nabil-usd-savings",
+    "https://www.nabilbank.com/product/nabil-usd-special-savings-account"
+   ],
+   "rank": 1,
+   "best_score": 0.654979944229126,
+   "retrieved": [
+    {
+     "score": 0.654979944229126,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b7001d0a-ea9b-4223-8cdb-f4386c8d3c3e",
+     "source": "faq"
+    },
+    {
+     "score": 0.6070767045021057,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#e746b7bf-84aa-4da1-9a41-a8393da983da",
+     "source": "faq"
+    },
+    {
+     "score": 0.5579829216003418,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f01ffc08-ebe7-4f24-ba18-09dbb7eb2287",
+     "source": "faq"
+    },
+    {
+     "score": 0.543734610080719,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#03f805b5-8810-41aa-92be-7c995b6f9e7e",
+     "source": "faq"
+    },
+    {
+     "score": 0.5361512303352356,
+     "url": "https://www.nabilbank.com/product/nabil-usd-special-savings-account",
+     "chunk_id": "product-nabil-usd-special-savings-account#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q27",
+   "question": "sending money home to my nabil acount from overseas",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/international-remittance"
+   ],
+   "rank": null,
+   "best_score": 0.6913090944290161,
+   "retrieved": [
+    {
+     "score": 0.6913090944290161,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#2",
+     "source": "page"
+    },
+    {
+     "score": 0.6428362131118774,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#3",
+     "source": "page"
+    },
+    {
+     "score": 0.6103165149688721,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#1",
+     "source": "page"
+    },
+    {
+     "score": 0.6070531606674194,
+     "url": "https://www.nabilbank.com/content/remittance",
+     "chunk_id": "content-remittance#0",
+     "source": "page"
+    },
+    {
+     "score": 0.579092264175415,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q28",
+   "question": "how long before i can start using a fresh acc",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.4776895046234131,
+   "retrieved": [
+    {
+     "score": 0.4776895046234131,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#48be023d-d734-43d0-92f0-4a25ee8e48ff",
+     "source": "faq"
+    },
+    {
+     "score": 0.44543176889419556,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b98dfcf8-5dd8-4c31-ae1f-5b2365eb8eba",
+     "source": "faq"
+    },
+    {
+     "score": 0.44209492206573486,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#91ce420b-d68a-4705-8b4a-4aa4261b7238",
+     "source": "faq"
+    },
+    {
+     "score": 0.4029502272605896,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#913cf9bc-1512-4d77-8d15-96f1e009193b",
+     "source": "faq"
+    },
+    {
+     "score": 0.38244175910949707,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q29",
+   "question": "why do banks need all my personal details",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6089303493499756,
+   "retrieved": [
+    {
+     "score": 0.6089303493499756,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#65ec7acd-d3bf-434e-ac08-e3ab378eb973",
+     "source": "faq"
+    },
+    {
+     "score": 0.5797195434570312,
+     "url": "https://www.nabilbank.com/content/privacy-statement",
+     "chunk_id": "content-privacy-statement#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5708411931991577,
+     "url": "https://www.nabilbank.com/content/privacy-statement",
+     "chunk_id": "content-privacy-statement#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5458715558052063,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#6",
+     "source": "page"
+    },
+    {
+     "score": 0.5426092743873596,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#01d5eb93-9781-4c0f-93ac-982bdac5a9ff",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q30",
+   "question": "what happens if i ignore the kyc request",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.6036624908447266,
+   "retrieved": [
+    {
+     "score": 0.6036624908447266,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
+     "source": "faq"
+    },
+    {
+     "score": 0.5603324770927429,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a97c742b-c332-4c6c-a2d8-4524f2f53118",
+     "source": "faq"
+    },
+    {
+     "score": 0.5444236993789673,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ac31d3ee-a00d-4669-bca4-4860fbd3aa16",
+     "source": "faq"
+    },
+    {
+     "score": 0.5293744802474976,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#975aaf39-927f-4f70-a3cf-7c2b7861109f",
+     "source": "faq"
+    },
+    {
+     "score": 0.4916219115257263,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#682a4ad6-af74-48af-8a48-06e7792b4935",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q31",
+   "question": "do i get free life cover with my savings",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs",
+    "https://www.nabilbank.com/product/insurance-benefits-of-nabil-dhukka-bachat-khata"
+   ],
+   "rank": 2,
+   "best_score": 0.378252238035202,
+   "retrieved": [
+    {
+     "score": 0.378252238035202,
+     "url": "https://www.nabilbank.com/product/nabil-general-savings",
+     "chunk_id": "product-nabil-general-savings#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3741958737373352,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2d4bd673-afae-466f-8a6d-a420718c4438",
+     "source": "faq"
+    },
+    {
+     "score": 0.35442665219306946,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#642e62ad-e550-4dd0-8ac0-e2a4f91b122e",
+     "source": "faq"
+    },
+    {
+     "score": 0.3512703776359558,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8b9247d7-1bc4-4545-83f4-1cb740e17345",
+     "source": "faq"
+    },
+    {
+     "score": 0.34461089968681335,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q32",
+   "question": "balance went under 25k does the cover stop",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.4646589159965515,
+   "retrieved": [
+    {
+     "score": 0.4646589159965515,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6b04fe1b-506e-4674-aacb-ee510bd6b698",
+     "source": "faq"
+    },
+    {
+     "score": 0.39872246980667114,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b866c12a-1f86-4a49-9395-65e545607024",
+     "source": "faq"
+    },
+    {
+     "score": 0.33953508734703064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.29298126697540283,
+     "url": "https://www.nabilbank.com/product/personal-overdraft",
+     "chunk_id": "product-personal-overdraft#2",
+     "source": "page"
+    },
+    {
+     "score": 0.2830376625061035,
+     "url": "https://www.nabilbank.com/product/personal-overdraft",
+     "chunk_id": "product-personal-overdraft#3",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q33",
+   "question": "if the acount owner passes away who is paid",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.49925297498703003,
+   "retrieved": [
+    {
+     "score": 0.49925297498703003,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2ea128fc-ad75-452b-bc71-42c99aeb2ddd",
+     "source": "faq"
+    },
+    {
+     "score": 0.4515267312526703,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8d3013b3-7ca3-46a1-be6e-e4ef7b47efd1",
+     "source": "faq"
+    },
+    {
+     "score": 0.3536481261253357,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
+     "source": "faq"
+    },
+    {
+     "score": 0.3404635787010193,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#be8f66d8-0401-4ec8-8fbe-9a2ceadfb300",
+     "source": "faq"
+    },
+    {
+     "score": 0.31819677352905273,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q34",
+   "question": "who is allowed to take nabil qr for business",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.7768873572349548,
+   "retrieved": [
+    {
+     "score": 0.7768873572349548,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a294a8c8-2249-4e13-91cb-7a4038389761",
+     "source": "faq"
+    },
+    {
+     "score": 0.7393289804458618,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#11dbd265-fdfc-40d0-9d99-e3b2e3a4e4ad",
+     "source": "faq"
+    },
+    {
+     "score": 0.6653546094894409,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
+     "source": "faq"
+    },
+    {
+     "score": 0.6614748239517212,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c852a3b7-9acf-4b92-9451-21bea2d0063a",
+     "source": "faq"
+    },
+    {
+     "score": 0.6511085033416748,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d6acd893-981a-4861-86f3-4eae0c53e9f9",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q35",
+   "question": "customer says payment went wrong how is it sorted out",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/faqs"
+   ],
+   "rank": 1,
+   "best_score": 0.5076106786727905,
+   "retrieved": [
+    {
+     "score": 0.5076106786727905,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3edb0f83-2515-4905-ace7-a1ed61f21671",
+     "source": "faq"
+    },
+    {
+     "score": 0.4985032081604004,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
+     "source": "faq"
+    },
+    {
+     "score": 0.4606058597564697,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#44a8e96d-a0f6-4b58-8ee6-8d1d6460ddea",
+     "source": "faq"
+    },
+    {
+     "score": 0.41679105162620544,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6cf6e858-2317-4db4-b32d-6b592b095e7c",
+     "source": "faq"
+    },
+    {
+     "score": 0.4151313006877899,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ab9e821f-d528-4baf-a63d-d78f77929cf6",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q36",
+   "question": "if i repay my home loan early what do they charge",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/product/housing-loan",
+    "https://www.nabilbank.com/product/nabil-dhukka-ghar-karja",
+    "https://www.nabilbank.com/product/nabil-smart-nari-ghar-karja"
+   ],
+   "rank": 1,
+   "best_score": 0.5231423377990723,
+   "retrieved": [
+    {
+     "score": 0.5231423377990723,
+     "url": "https://www.nabilbank.com/product/housing-loan",
+     "chunk_id": "product-housing-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.5168340802192688,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.49122628569602966,
+     "url": "https://www.nabilbank.com/product/housing-loan",
+     "chunk_id": "product-housing-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.4887486696243286,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.4743509292602539,
+     "url": "https://www.nabilbank.com/product/mortgage-loan",
+     "chunk_id": "product-mortgage-loan#5",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q37",
+   "question": "setup charge on a car loan",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/product/auto-loan"
+   ],
+   "rank": 1,
+   "best_score": 0.5678906440734863,
+   "retrieved": [
+    {
+     "score": 0.5678906440734863,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.559786319732666,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.4870476722717285,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#3",
+     "source": "page"
+    },
+    {
+     "score": 0.48103752732276917,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#4",
+     "source": "page"
+    },
+    {
+     "score": 0.4806862771511078,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q38",
+   "question": "what rate do savings accounts pay right now",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/interest-rate",
+    "https://www.nabilbank.com/product/nabil-general-savings"
+   ],
+   "rank": 2,
+   "best_score": 0.5156924724578857,
+   "retrieved": [
+    {
+     "score": 0.5156924724578857,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#8",
+     "source": "page"
+    },
+    {
+     "score": 0.5096378326416016,
+     "url": "https://www.nabilbank.com/interest-rate",
+     "chunk_id": "interest-rate#3",
+     "source": "page"
+    },
+    {
+     "score": 0.5078974962234497,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#0",
+     "source": "page"
+    },
+    {
+     "score": 0.502400279045105,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#7",
+     "source": "page"
+    },
+    {
+     "score": 0.5008258819580078,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q39",
+   "question": "todays dollar buying rate at nabil",
+   "category": "fees",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/currency"
+   ],
+   "rank": 1,
+   "best_score": 0.5962678790092468,
+   "retrieved": [
+    {
+     "score": 0.5962678790092468,
+     "url": "https://www.nabilbank.com/currency",
+     "chunk_id": "currency#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5549235343933105,
+     "url": "https://www.nabilbank.com/product/nabil-usd-savings",
+     "chunk_id": "product-nabil-usd-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5454628467559814,
+     "url": "https://www.nabilbank.com/service/nabil-icard",
+     "chunk_id": "service-nabil-icard#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5431442260742188,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#8",
+     "source": "page"
+    },
+    {
+     "score": 0.5370482802391052,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#1",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q40",
+   "question": "what time do branches shut on weekdays",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/content/business-hours"
+   ],
+   "rank": 1,
+   "best_score": 0.47472280263900757,
+   "retrieved": [
+    {
+     "score": 0.47472280263900757,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#1",
+     "source": "page"
+    },
+    {
+     "score": 0.45633411407470703,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#3",
+     "source": "page"
+    },
+    {
+     "score": 0.44565796852111816,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4045620560646057,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
+     "source": "faq"
+    },
+    {
+     "score": 0.3854137659072876,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q41",
+   "question": "can i rent a vault for my jewellery",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/product/safe-deposit-locker"
+   ],
+   "rank": 4,
+   "best_score": 0.4188007414340973,
+   "retrieved": [
+    {
+     "score": 0.4188007414340973,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4062977135181427,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3997423052787781,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja",
+     "chunk_id": "product-nabil-dhukka-sun-kharid-karja#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3967944085597992,
+     "url": "https://www.nabilbank.com/product/safe-deposit-locker",
+     "chunk_id": "product-safe-deposit-locker#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3893120288848877,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-loans",
+     "chunk_id": "nabilbank-products-individual-loans#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q42",
+   "question": "forgot my card pin how to make a new one at the atm",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/service/green-pin"
+   ],
+   "rank": 1,
+   "best_score": 0.5965296626091003,
+   "retrieved": [
+    {
+     "score": 0.5965296626091003,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5052067637443542,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4229433834552765,
+     "url": "https://www.nabilbank.com/service/nabil-smart-debit-card",
+     "chunk_id": "service-nabil-smart-debit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4200264811515808,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
+     "chunk_id": "service-nabil-visa-domestic-credit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.412897527217865,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+     "chunk_id": "service-nabil-visa-domestic-prepaid-card#1",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q43",
+   "question": "how fast do i get cash against gold",
+   "category": "features",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/product/nabil-instant-gold-loan"
+   ],
+   "rank": 1,
+   "best_score": 0.5000331997871399,
+   "retrieved": [
+    {
+     "score": 0.5000331997871399,
+     "url": "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+     "chunk_id": "product-nabil-instant-gold-loan#0",
+     "source": "page"
+    },
+    {
+     "score": 0.46670711040496826,
+     "url": "https://www.nabilbank.com/calculator",
+     "chunk_id": "calculator#2",
+     "source": "page"
+    },
+    {
+     "score": 0.45326167345046997,
+     "url": "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+     "chunk_id": "product-nabil-instant-gold-loan#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4409646987915039,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-loans",
+     "chunk_id": "nabilbank-products-individual-loans#3",
+     "source": "page"
+    },
+    {
+     "score": 0.438485711812973,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja",
+     "chunk_id": "product-nabil-dhukka-sun-kharid-karja#0",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q44",
+   "question": "what do i need to become a remit agent for my shop",
+   "category": "documents",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit"
+   ],
+   "rank": 1,
+   "best_score": 0.5665615797042847,
+   "retrieved": [
+    {
+     "score": 0.5665615797042847,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4970993399620056,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4707328677177429,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0339af9d-a98c-4fdb-92f7-63719facb52e",
+     "source": "faq"
+    },
+    {
+     "score": 0.46388232707977295,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#de2b708c-24b6-44ca-86af-1e7f9b55fe7a",
+     "source": "faq"
+    },
+    {
+     "score": 0.4609498679637909,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c852a3b7-9acf-4b92-9451-21bea2d0063a",
+     "source": "faq"
+    }
+   ]
+  },
+  {
+   "qid": "q45",
+   "question": "who do i complain to if the branch messes up",
+   "category": "process",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/contactus",
+    "https://www.nabilbank.com/grievance-handling"
+   ],
+   "rank": 1,
+   "best_score": 0.32355791330337524,
+   "retrieved": [
+    {
+     "score": 0.32355791330337524,
+     "url": "https://www.nabilbank.com/grievance-handling",
+     "chunk_id": "grievance-handling#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3023837208747864,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
+     "source": "faq"
+    },
+    {
+     "score": 0.2858580946922302,
+     "url": "https://www.nabilbank.com/product/any-branch-banking-services",
+     "chunk_id": "product-any-branch-banking-services#0",
+     "source": "page"
+    },
+    {
+     "score": 0.281343936920166,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0",
+     "source": "page"
+    },
+    {
+     "score": 0.27499493956565857,
+     "url": "https://www.nabilbank.com/service/pos",
+     "chunk_id": "service-pos#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q46",
+   "question": "whats the minimum age to get a credit card",
+   "category": "eligibility",
+   "answerable": true,
+   "acceptable": [
+    "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
+    "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card"
+   ],
+   "rank": 1,
+   "best_score": 0.5042444467544556,
+   "retrieved": [
+    {
+     "score": 0.5042444467544556,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
+     "chunk_id": "service-nabil-visa-domestic-credit-card#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4710344076156616,
+     "url": "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
+     "chunk_id": "service-nabil-mastercard-domestic-credit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.40611645579338074,
+     "url": "https://www.nabilbank.com/product/nabil-gen-alpha",
+     "chunk_id": "product-nabil-gen-alpha#1",
+     "source": "page"
+    },
+    {
+     "score": 0.38484054803848267,
+     "url": "https://www.nabilbank.com/product/nabil-bal-bachat-khata",
+     "chunk_id": "product-nabil-bal-bachat-khata#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3743063807487488,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#7",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q47",
+   "question": "can i buy bitcoin through nabil",
+   "category": "out_of_scope",
+   "answerable": false,
+   "acceptable": [],
+   "rank": null,
+   "best_score": 0.6195955872535706,
+   "retrieved": [
+    {
+     "score": 0.6195955872535706,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#674a04ac-ad47-4388-8c31-dc72e8d8c4c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.5801904797554016,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#520acab7-6871-459f-ac33-8632cac57481",
+     "source": "faq"
+    },
+    {
+     "score": 0.5647439360618591,
+     "url": "https://www.nabilbank.com/service/nabil-online",
+     "chunk_id": "service-nabil-online#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5540563464164734,
+     "url": "https://www.nabilbank.com/product/nabil-general-savings",
+     "chunk_id": "product-nabil-general-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5501438975334167,
+     "url": "https://www.nabilbank.com/product/nabil-shareholders-savings",
+     "chunk_id": "product-nabil-shareholders-savings#1",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q48",
+   "question": "does nabil insure my car",
+   "category": "out_of_scope",
+   "answerable": false,
+   "acceptable": [],
+   "rank": null,
+   "best_score": 0.5318426489830017,
+   "retrieved": [
+    {
+     "score": 0.5318426489830017,
+     "url": "https://www.nabilbank.com/product/insurance-services",
+     "chunk_id": "product-insurance-services#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5286967754364014,
+     "url": "https://www.nabilbank.com/product/insurance-services",
+     "chunk_id": "product-insurance-services#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5204277038574219,
+     "url": "https://www.nabilbank.com/product/group-personal-accident-policy",
+     "chunk_id": "product-group-personal-accident-policy#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5081677436828613,
+     "url": "https://www.nabilbank.com/product/group-personal-accident-policy",
+     "chunk_id": "product-group-personal-accident-policy#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5073063373565674,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#5",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q49",
+   "question": "will nabil tell me my credit score",
+   "category": "out_of_scope",
+   "answerable": false,
+   "acceptable": [],
+   "rank": null,
+   "best_score": 0.5080156326293945,
+   "retrieved": [
+    {
+     "score": 0.5080156326293945,
+     "url": "https://www.nabilbank.com/product/nabil-gold-payroll-savings",
+     "chunk_id": "product-nabil-gold-payroll-savings#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4966138005256653,
+     "url": "https://www.nabilbank.com/content/privacy-statement",
+     "chunk_id": "content-privacy-statement#2",
+     "source": "page"
+    },
+    {
+     "score": 0.492593914270401,
+     "url": "https://www.nabilbank.com/product/nabil-premium-payroll-savings",
+     "chunk_id": "product-nabil-premium-payroll-savings#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4921210706233978,
+     "url": "https://www.nabilbank.com/product/nabil-premium-nari-bachat",
+     "chunk_id": "product-nabil-premium-nari-bachat#1",
+     "source": "page"
+    },
+    {
+     "score": 0.49114495515823364,
+     "url": "https://www.nabilbank.com/product/nabil-premium-payroll-savings",
+     "chunk_id": "product-nabil-premium-payroll-savings#2",
+     "source": "page"
+    }
+   ]
+  },
+  {
+   "qid": "q50",
+   "question": "atm blocked my pin after 3 wrong tries how long till it unlocks",
+   "category": "out_of_scope",
+   "answerable": false,
+   "acceptable": [],
+   "rank": null,
+   "best_score": 0.3531893491744995,
+   "retrieved": [
+    {
+     "score": 0.3531893491744995,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#1",
+     "source": "page"
+    },
+    {
+     "score": 0.31257906556129456,
+     "url": "https://www.nabilbank.com/service/pos",
+     "chunk_id": "service-pos#4",
+     "source": "page"
+    },
+    {
+     "score": 0.3123406767845154,
+     "url": "https://www.nabilbank.com/service/nabil-smart-debit-card",
+     "chunk_id": "service-nabil-smart-debit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.30149680376052856,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
+     "chunk_id": "service-nabil-visa-domestic-credit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.2965278625488281,
+     "url": "https://www.nabilbank.com/service/nabil-visa-international-debit-card",
+     "chunk_id": "service-nabil-visa-international-debit-card#1",
+     "source": "page"
+    }
+   ]
+  }
+ ]
+}

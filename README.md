@@ -1941,3 +1941,58 @@ q36 "if i repay my home loan early what do they charge" currently sits at rank
 cost q13 and q31 their rank-1 positions.
 
 **Stopping rule:** reject if recall@5 drops below 43/46.
+
+### Result: the rows reached the model, and the reranker still refuses them
+
+| index / mode | recall@1 | recall@3 | recall@5 | MRR@5 | q38 |
+|---|---:|---:|---:|---:|:--:|
+| 755, chunker flattens tables, rerank_b | 35/46 0.761 | 40/46 0.870 | 44/46 0.957 | 0.836 | — |
+| **767, table-aware, rerank_b** | 36/46 **0.783** | 40/46 0.870 | 43/46 **0.935** | **0.841** | — |
+| 767, table-aware, **dense** | 33/46 0.717 | **42/46 0.913** | **44/46 0.957** | 0.825 | **rank 2** |
+
+| prediction | actual | verdict |
+|---|---|---|
+| recall@1 35/46, accept 33-37 | **36** | right, inside |
+| recall@3 41/46, accept 39-42 | 40 | right, inside |
+| recall@5 45/46, accept 43-46 | **43** | inside the range, at its floor — the stopping rule's exact boundary |
+| MRR@5 0.845, accept 0.80-0.88 | 0.841 | right |
+| **q38's `/interest-rate` chunk returns to the top 5 (60%)** | **still outside** | **wrong** |
+| risk: loan-page re-chunking costs q36 its rank 1 | did not happen | — |
+
+Two questions moved: q27 "sending money home from overseas" 2 → 1, and q02
+"cost of getting a card swipe machine" 4 → out of the top 5 (its only
+acceptable URL is `/faqs`, and the POS and card service pages re-ordered
+around it). Neither involves a table. Both are chunk-boundary knock-ons of the
+kind named in the pre-registration.
+
+**The chunker fix worked exactly as designed, and it changed nothing for q38,
+because the cross-encoder will not have the table.** `/interest-rate`'s savings
+chunk is now in the candidate set, perfectly structured — 20 products each on
+their own line under `% PER ANNUM` — and the reranker puts it at **position 6**,
+one place outside the cut. The raw scores:
+
+```
+  +1.113  nabilbank-products-individual-deposits#7     <- prose about deposits
+  -0.993  faqs#fe70474f-...
+  -2.071  product-nabil-nrn-savings-account#0
+  -2.383  nabilbank-products-individual-deposits#8
+  -2.396  nabilbank-products-individual-deposits#0
+  -2.503  interest-rate#0                              <- the savings rate table
+```
+
+A 3.6-logit gap between prose about deposits and the table that actually
+answers the question. This is the Phase 7e finding confirmed with numbers
+rather than inferred from a rank: `ms-marco-MiniLM-L-6-v2` does not regard a
+rate table as an answer, and making the table cleaner moved it no closer. My
+60% was a coin-flip between "it is now obviously right" and "that is what I
+thought last time", and the second one won again.
+
+**The sharper result is what the same index does without the reranker.** Under
+plain dense retrieval q38 hits at **rank 2** (`interest-rate#3` sits at dense
+rank 2); under hybrid, rank 3; under both reranker modes, nowhere. The
+reranker is now the only component standing between this pipeline and the
+correct rate table — and on the frozen set it is a real trade, not a mistake:
+rerank_b is better at recall@1 (36 vs 33) and MRR (0.841 vs 0.825), dense is
+better at recall@3 (42 vs 40), recall@5 (44 vs 43) and answers the project's
+worst question. **Which default is right is now a live question rather than a
+settled one, and it is the user's call.**
