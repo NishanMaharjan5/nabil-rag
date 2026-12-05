@@ -2091,3 +2091,59 @@ extrapolation the page does not make.
 So the table work is visibly reaching answers even where the retrieval metrics
 cannot see it, and the remaining errors have moved from "invents a figure" to
 "mislabels a column".
+
+## Retrieval trade-off, and why it is frozen here
+
+Retrieval is frozen at `rerank_b` — dense top-20 ∪ BM25 top-20, deduped,
+reordered by `cross-encoder/ms-marco-MiniLM-L-6-v2`, top 5 to the gate. Not
+because it is the best configuration, but because **this eval set cannot tell
+the options apart.**
+
+Both modes, same 767-chunk index, same frozen 46:
+
+| mode | recall@1 | recall@3 | recall@5 | MRR@5 | latency |
+|---|---:|---:|---:|---:|---:|
+| dense | 33/46 0.717 | **42/46 0.913** | **44/46 0.957** | 0.825 | **~9ms** |
+| rerank_b | **36/46 0.783** | 40/46 0.870 | 43/46 0.935 | **0.841** | ~719ms |
+
+Every difference is one to three questions out of 46. A single question is
+2.2 percentage points; the gap at recall@5 is one question. **With n=46 these
+two are not distinguishable**, and choosing between them on these numbers
+would be fitting a retrieval stack to 46 strings. The same was true of the
+last four changes, each of which moved recall@5 by exactly ±1.
+
+### The three questions that flip, and why
+
+| question | dense | rerank_b | what the chunk's position shows |
+|---|---|---|---|
+| "what is the swift code of nabil bank" | **missed** | **rank 2** | `contactus#0` is at dense rank **200** of 767 and BM25 rank 13. Dense cannot reach it at any plausible depth; the lexical arm nominates it and the cross-encoder confirms it. |
+| q21 "i missed my instalment what now" | **missed** | **rank 1** | its FAQ pair is at dense rank **674 of 767** — the dense index scores it as all but unrelated — and BM25 rank 20, the last slot that arm provides. |
+| q38 "what rate do savings accounts pay right now" | **rank 2** | **missed** | `interest-rate#3` is at dense rank 2. The reranker demotes the whole rate table: `interest-rate#0` scores **−2.503** against **+1.113** for `individual-deposits` prose, landing at position 6, one place outside the cut. |
+
+**The reason is one property of the reranker: `ms-marco-MiniLM-L-6-v2`
+prefers prose to tables.** MS MARCO is web passages and natural-language
+answers; a column of `product | rate` rows is not what it was trained to call
+relevant. Phases 7e and 7f both made the rate table cleaner and more
+structured, and both times the reranker liked it *less*, with the raw scores
+above as the evidence. That is the cost side of this choice, and it falls on
+exactly the question this project has failed most often.
+
+### Why rerank_b anyway
+
+**It reaches answers dense cannot reach at all.** Dense rank 200 and dense
+rank 674 are not near-misses that a larger `k` would fix; they are chunks the
+embedding model has placed nowhere near the query. The lexical arm nominates
+them and the cross-encoder adjudicates. What dense loses by comparison — q38 —
+is a chunk sitting at dense rank 2, which means it is *recoverable*: a
+reranker that handled tables, or a rule that exempted them, would get it back.
+Recovering a chunk from rank 674 requires the lexical arm.
+
+So the asymmetry decided it, not the scoreboard: rerank_b's failure is one
+the pipeline could plausibly fix later, dense's failures are structural.
+
+**What would actually settle this is more ground truth, not more tuning.** 46
+questions, 4 unanswerable, 33 of the 46 answerable resolving to FAQ pairs. A
+set several times larger, with more table-answered and more lexically-keyed
+questions, would separate these two in a way this one cannot. Until then
+retrieval stays where it is, and the remaining work is in answers, not
+ranking.
