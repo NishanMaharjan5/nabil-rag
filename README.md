@@ -2193,3 +2193,66 @@ Two blemishes remain, both small and both recorded rather than fixed:
   `[https://…]`. The API still extracts the URL, but the page's renderer looks
   for a bracketed URL and will show that one as literal text rather than a
   numbered link.
+
+## Hand grades, round 2: paired against round 1
+
+The same 25 questions, hand-graded again on the current pipeline. Round 1 was
+graded on the 743-chunk index with dense retrieval and the pre-Phase-7b
+prompt; round 2 on 767 chunks with `rerank_b` and every prompt rule added
+since.
+
+| qid | round 1 | round 2 | what changed |
+|---|---|---|---|
+| q02 | partial | **correct** | now a **refusal**. `rerank_b` changed the passage set and the gate declined rather than answering partially; graded correct for not inventing a machine price |
+| q06 | partial | **correct** | the answer now states the Rs. 15,000 interest threshold and the nil-balance closure rule — the Phase 7b "give the list in full, never summarise as varies" rule |
+| q09 | partial | **correct** | now a **refusal**, same mechanism as q02 |
+| q13 | partial | **correct** | `rerank_b` pulls the correct FAQ pair to rank 1 (measured in Phase 7d: q13 went 2 → 1) |
+| q14 | partial | **correct** | same: the FAQ pair carrying the Viber steps reaches rank 1 |
+| q15 | partial | **correct** | same (Phase 7d measured q15 at 2 → 1) |
+| q20 | wrong | **partial** | the false "other loan types aren't covered" claim is gone; the support now comes from a retrieved but **uncited** FAQ |
+| q35 | wrong | **partial** | `rerank_b` surfaced a QR dispute passage carrying the 2-3 working-day detail; the answer still cites the wrong page for it |
+| q38 | wrong | **correct** | the fixed-deposit-rates-as-savings-rates misattribution is gone; each product is now paired with its own rate. **Not** from the rebuilt rate table — `/interest-rate` was still not retrieved; the rates come from `individual-deposits` product cards |
+| q01 | correct | partial | `rerank_b` brought POS card-transaction passages into the set and the answer mixed them into a QR setup-cost question — a scope error the Phase 7b "answer only what was asked" rule did not prevent |
+| q05 | partial | **wrong** | a generation regression: the answer now confuses the minimum-balance and interest rules. Also affected by the rubric change below |
+| q17 | correct | partial | **the rubric, not the pipeline.** Round 1 said "NPR 100,000 maximum and 1-30-day tenure match exactly"; round 2 accepts the same facts and marks it partial for omitting the individually-assessed limit, which round 2's definition of correct requires |
+| q25 | partial | **wrong** | the answer now generalises a Sahuliyat Khata restriction to all of Nabil's services — a new overreach, plausibly from a passage `rerank_b` introduced |
+| q36 | correct | partial | the answer lost the separate 0.75% fixed-rate prepayment fee that round 1 explicitly credited it with. Most likely the loan-page table re-chunking in Phases 7e/7f splitting that fee table — inferred, not proven |
+
+### Counts
+
+| | correct | partial | wrong |
+|---|---:|---:|---:|
+| round 1 (old labels mapped: `unsupported` → wrong) | 14 | 8 | 3 |
+| **round 2, lenient (grades as written)** | **18** | **5** | **2** |
+| round 2, strict (answered item citing nothing capped) | 17 | 6 | 2 |
+| round 2, strict as named (q09, q40, q02 all capped) | 15 | 8 | 2 |
+
+### Is this distinguishable from noise? No.
+
+14 of 25 items changed grade: **9 better, 5 worse**. An exact sign test on the
+14 discordant pairs gives **two-sided p = 0.424**. At n=25 that is
+indistinguishable from a coin landing 9-5, and it would need to be about 12-2
+before the direction meant anything at this sample size.
+
+Three further reasons to take the apparent improvement as unproven:
+
+- **The rubric changed between rounds.** Round 1 used four labels with
+  `unsupported` separate; round 2 uses three, folds `unsupported` into
+  `wrong`, and adds an explicit clause to `correct` — "no condition that
+  changes what the customer should do is missing". **q17 is the proof**: the
+  same facts, praised as an exact match in round 1, are partial in round 2.
+  At least one of the five regressions is the ruler moving, not the thing
+  being measured.
+- **Two of the gains are refusals.** q02 and q09 scored better by declining to
+  answer. That is the right behaviour and it is also not the same achievement
+  as answering well, so a "correct" count that mixes them with answered
+  questions overstates how much the answers improved.
+- **Both rounds are one grader on 25 items drawn to measure judge agreement**,
+  deliberately fee-weighted, not a representative sample of the 39 answerable
+  questions. These counts describe this sample, not the pipeline.
+
+What the comparison does show, without needing significance, is *which* errors
+moved: three of the four worst round-1 failures (q20, q35, q38) are no longer
+wrong, and the two new `wrong` grades (q05, q25) are both the model
+overreaching past what a cited page says — a different failure shape from
+round 1's dominant "incomplete but accurate".
