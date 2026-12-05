@@ -15,6 +15,8 @@ data/*
 !data/answer_results_*.json
 !data/hand_grade_sheet.json
 !data/hand_grade_sheet.md
+!data/hand_grade_sheet_v2.md
+!data/hand_grade_sheet_v2.json
 !data/hand_grades.json
 !data/judge_grades.json
 !data/judge_grades_v2.json
