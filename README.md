@@ -2478,3 +2478,35 @@ Recorded because the first version produced confident, wrong output:
   real figures on q38 and reported them as unsourced — the exact opposite of
   the truth, since all five are in the cited passage. It was caught only
   because a hand verification of q38 earlier in this project said otherwise.
+
+## Known issues
+
+### Lists separated from their heading or sub-steps at a chunk boundary
+
+The chunker protects tables (Phase 7f) and the extractor preserves list markup
+(Phase 7b), but **nothing keeps a list with the heading that introduces it, or
+with its own nested sub-steps.** Two recorded failures share this cause:
+
+| answer | what broke |
+|---|---|
+| "how do i open a savings account?" | `product-nabil-general-savings#1` ends at `Download application form ( Account Opening Form (individuals) .` The sub-steps — "After you download the form, follow these steps", "Print and complete the application form", "Submit the form and the required documents at any of our branches" — are in `#2`. The answer wrote "follow the steps provided [1]" and **[1] contains no steps.** `#2` was retrieved as passage 3 and never cited. |
+| "can i buy an iphone on emi" | `/product/AppleBNPL` has two parallel step lists, "Pre Approved Customers" and "Non Pre Approved Customers". `product-applebnpl#2` holds the second heading *and* a Step 4 line belonging to the first list, so the answer merged the two procedures and blended `T+ 1` with `T+ 3 working days`. |
+
+The shape is the same in both: a reader of one chunk cannot tell which heading
+a step belongs to, or that more steps follow. `extract()` emits the structure
+correctly — `- ` markers, two-space indents for nesting — and `chunk_text()`
+then splits inside it, because its prose path knows about paragraphs and
+sentences and nothing about lists.
+
+**Fix planned as its own round: list-aware chunking** — the same treatment
+tables got. A list block and the heading above it stay together; splitting a
+list happens on item boundaries with the heading repeated, and a nested
+sub-list never separates from its parent item. Pre-registered and measured
+like every other change, because Phases 7e and 7f both showed that making
+structure cleaner can move retrieval the wrong way.
+
+Until then this is a live defect in the demo, recorded in
+[data/demo_failures.jsonl](data/demo_failures.jsonl) as `wrong_citations`
+rather than papered over. The savings-account question was dropped from the
+demo video for this reason; the gold-loan answer, whose four claims all verify
+against the passage it cites, was used instead.
