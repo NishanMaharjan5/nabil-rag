@@ -2194,6 +2194,21 @@ Two blemishes remain, both small and both recorded rather than fixed:
   for a bracketed URL and will show that one as literal text rather than a
   numbered link.
 
+## Hand grades, round 2 — the current correctness numbers
+
+**18 of 25 correct, 5 partial, 2 wrong** on the current pipeline
+(`qwen2.5:7b`, `rerank_b`, 767 chunks), against 14/8/3 in round 1.
+
+Under the strict reading, where an answered item citing no page at all cannot
+count as fully correct however true it is: **17 correct, 6 partial, 2 wrong**.
+One item is capped — q40, whose only citation is the string "passage 3".
+
+*Grades are mine; some reasons were drafted with AI assistance.*
+
+The difference between the rounds is **not** statistically distinguishable from
+noise at n=25 (9 better, 5 worse, p = 0.424), and the rubric changed between
+them. Details below.
+
 ## Hand grades, round 2: paired against round 1
 
 The same 25 questions, hand-graded again on the current pipeline. Round 1 was
