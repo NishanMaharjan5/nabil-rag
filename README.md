@@ -2147,3 +2147,49 @@ set several times larger, with more table-answered and more lexically-keyed
 questions, would separate these two in a way this one cannot. Until then
 retrieval stays where it is, and the remaining work is in answers, not
 ranking.
+
+### A positive instruction worked where a prohibition did not
+
+The prohibition quoted the forbidden sentence verbatim and the model wrote
+that exact sentence anyway. It was replaced by an instruction that never names
+the thing to avoid:
+
+> Write as if speaking directly to a bank customer who cannot see your
+> sources. Give the information itself, and put a citation after each fact.
+
+**0 of 6 answers mention passages, context or sources-as-text**, against 1 of
+2 under the prohibition.
+
+Read that with the caveat it deserves: at temperature 0 the three runs of each
+question returned **byte-identical** text, so this is two observations
+repeated three times, not six independent samples. The repetition confirms
+determinism, which was worth confirming, and adds nothing statistically.
+
+Worth noting about why the prohibition may have failed: the word "passage"
+appears **13 times in `ANSWER_SYSTEM`** and 8 times in the gate's prompt, and
+every passage block begins literally `[passage 1]`. The grounding instructions
+cannot avoid the word — they are about the passages. Adding a rule against
+saying it put the string in the context one more time, in a sentence about
+this exact question. The positive version leaves the grounding language alone
+and simply describes the audience.
+
+Both answers are also factually clean, checked against the pages they cite.
+The gold-loan answer's claims — disbursement within 1 hour, up to 70% of fair
+market value, free insurance, minimal paperwork, citizenship copy, photo, gold
+as collateral — all appear on `/product/nabil-instant-gold-loan`. And the
+business-hours answer now gets a label right that it got backwards last time:
+"For extended hours, some branches offer services from 04:30 PM to 05:30 PM"
+matches the page's own heading, "Evening Counter/Extended Banking Service
+Hours". The previous run had called a 1pm holiday-counter close "extended
+hours".
+
+Two blemishes remain, both small and both recorded rather than fixed:
+
+- The deflection survived in customer-facing form: "You can check the specific
+  hours for your nearest branch based on its location" tells the customer
+  nothing and no longer points at anything invisible. It is vaguer than it
+  should be, given the page lists every branch by province.
+- A new citation format appeared: `[source: https://…]` instead of
+  `[https://…]`. The API still extracts the URL, but the page's renderer looks
+  for a bracketed URL and will show that one as literal text rather than a
+  numbered link.

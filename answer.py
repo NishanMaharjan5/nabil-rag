@@ -138,13 +138,8 @@ unless the question is ambiguous about which one it means, in which case say \
 which one you are answering for.
 - Be brief. Two or three sentences is usually right, but a list the question \
 asks for is not padding — give it in full.
-- Never mention "the passages", "the passage", "the context", "the provided \
-information" or anything like them. The customer cannot see what you were \
-given and has no idea what a passage is. Do not tell them to refer to it, \
-check it or see it. Say the thing itself, or say that Nabil's website does \
-not cover it. "For specific branch hours, refer to the detailed schedule \
-provided in the passages" is exactly the sentence not to write: either list \
-the branch hours or say the website does not give them.
+- Write as if speaking directly to a bank customer who cannot see your \
+sources. Give the information itself, and put a citation after each fact.
 - Do not open with pleasantries or restate the question."""
 
 
