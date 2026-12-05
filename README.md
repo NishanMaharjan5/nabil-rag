@@ -1886,3 +1886,58 @@ running `crawl.py --reextract` rebuilds either version offline. The trade as
 measured: **+1 at recall@1, -1 at recall@5, +0.006 MRR, the business-hours
 answer fixed, and the interest-rate question made worse.** The server is
 running on the table index; say the word either way.
+
+## Phase 7f — table-aware chunking
+
+Phase 7e's row structure reached `pages.jsonl` and not the model: `hard_cut`
+rejoined a table's lines with spaces, so the table change was never really
+tested. `chunk.py` now segments each page into prose and table blocks, splits
+tables only on row boundaries, repeats the header row and up to three lines of
+heading in every table chunk, and never sends a table through `hard_cut`.
+
+| | before | after |
+|---|---|---|
+| `/interest-rate` | 4 chunks; the savings table arrived as `SAVINGS DEPOSITS - NPR \| % PER ANNUM Nabil General Savings Account \| 2.75 Nabil Premium Nari…` on one line | 9 chunks; a single 787-char chunk holding the whole savings table, one product per line under `% PER ANNUM` |
+| `/content/business-hours` | 4 chunks, rows run together | 5 chunks; the 365-day counter table gets its own chunk under its own label and header |
+
+Two things the first version got wrong, both caught before measuring: taking
+only *one* heading line stranded `B FIXED DEPOSIT-NPR` in a stub and left its
+rows labelled only `Individual-Normal`; and the kind-preserving stub merge
+produced 19-, 31- and 37-character chunks and fragmented `/interest-rate` into
+17 pieces. Headings now carry up to three lines, and a prose chunk that holds
+nothing but the carried headings is dropped as duplication.
+
+All 137 table-free pages chunk byte-identically to the current index; exactly
+the 17 pages with tables change.
+
+### Prediction, written before the eval run
+
+Incumbent is the 755-chunk index at R@1 35/46 0.761, R@3 40/46 0.870,
+R@5 44/46 0.957, MRR@5 0.836.
+
+| metric | predicted | accept range |
+|---|---:|---|
+| recall@1 | 0.761 (35/46) | 33-37 |
+| recall@3 | 0.891 (41/46) | 39-42 |
+| recall@5 | 0.978 (45/46) | 43-46 |
+| MRR@5 | 0.845 | 0.80-0.88 |
+
+**Will q38's `/interest-rate` chunk return to the top 5? Predicted yes, at
+about 60% confidence** — deliberately not higher, because Phase 7e taught the
+opposite lesson. The chunk is now unambiguously an answer to the question: 20
+savings products each paired with a rate, under a `% PER ANNUM` header, with
+no competing prose inside it. But the reason q38 regressed last time was that
+the cross-encoder preferred `individual-deposits` *prose* to a dense table,
+and this change makes the table denser and more purely tabular. The competitor
+chunks are unchanged. If structure is what the reranker dislikes, this makes
+it worse, not better; 60% is my honest split between "it is now obviously the
+right passage" and "that is exactly what I thought last time".
+
+**The named risk:** the loan pages gained tables too (`/product/housing-loan`,
+`auto-loan`, `mortgage-loan`, `education-loan`, `nabil-dhukka-ghar-karja`,
+each +274 to +316 chars in Phase 7e), so their chunk boundaries all move.
+q36 "if i repay my home loan early what do they charge" currently sits at rank
+1 and could lose it for reasons unrelated to tables — the same way Phase 7b
+cost q13 and q31 their rank-1 positions.
+
+**Stopping rule:** reject if recall@5 drops below 43/46.
