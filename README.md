@@ -2411,3 +2411,70 @@ misattributions in round 2 (q20, q25, q35) were cases where the right passage
 was retrieved and the wrong one credited, and pointing at "[2]" instead of a
 URL does nothing about picking the wrong 2. There is no hand grading in this
 round, so that number is unchanged at 3 of 23 until somebody re-grades.
+
+## Where the numbers come from, and what that cannot catch
+
+`numeric_trace.py`, run offline over the 23 answered v2 items — the answers
+the hand grading was done on, before the citation redesign. For every figure:
+is it in a passage the answer **cited**, only in another **retrieved**
+passage, or in **none**?
+
+| | numbers | share |
+|---|---:|---:|
+| in a cited passage | 26 | 76.5% |
+| only in another retrieved passage | 8 | 23.5% |
+| **in no passage at all** | **0** | **0%** |
+
+**Nothing is fabricated.** Every one of the 34 figures traces to something the
+model was shown. That matches the Phase 6d finding (45/45 numeric tokens
+present) and extends it: it now also holds for *which* passage, not just
+whether the number existed somewhere.
+
+### Does "number in no passage" catch the two wrong answers? No.
+
+| hand-graded wrong | flagged | why not |
+|---|---|---|
+| q05 | no | the figures (Rs. 500, Rs. 15,000) are real and in the cited passage. The error is which rule they attach to — minimum balance versus interest eligibility |
+| q25 | no | the answer contains **no numbers at all**. Its error is generalising a Sahuliyat Khata restriction to all of Nabil's services |
+
+Zero detections, zero false alarms. The checker measures something real and
+has no power over the failures this grading round actually found, because
+neither is an invented figure. **The remaining errors are about attribution
+and scope, not arithmetic** — which is the same conclusion the hand grades
+reached from the other direction.
+
+### The signal that does work: "retrieved but not cited"
+
+The 8 numbers in that middle category are not spread across the set. They sit
+in exactly two answers, and both are the citation failures:
+
+| qid | grade | numbers only in an uncited passage |
+|---|---|---|
+| q35 | partial | 2, 3 — the "2-3 working days" dispute detail, which is in a retrieved QR passage the answer did not cite |
+| q40 | correct | 4, 00, 4, 30, 5, 30 — the branch hours, from a passage the answer credited as "passage 3" and therefore cited nowhere |
+
+So **"this figure is in a passage you retrieved but did not cite" flags 2 of
+the 3 citation problems**, where "no passage at all" flags none. It misses
+q20 and q25 because neither contains a number. If any of this gets wired in
+later, that is the signal to wire — and it is a flag for a human, not a
+blocker, since q40 was graded correct.
+
+Two limits worth recording before anyone trusts it. The tokenizer splits
+`04:30` into `4` and `30`, so times inflate the count and read oddly. And a
+number appearing in a passage does not mean the passage *supports the claim*
+— `2.75` appears beside a dozen products, and this checker cannot tell which
+one the answer meant. It is provenance, not verification.
+
+### Two bugs in the checker, both found by disagreeing with a hand check
+
+Recorded because the first version produced confident, wrong output:
+
+- It reported **7 of q14's step numbers and 2 citation numbers** as figures
+  with no source. List numbering and citations are not claims; the fix routes
+  the answer through `normalise_citations()` and strips enumerations first.
+- Worse, its enumeration pattern matched `2.` at the start of a line holding
+  `2.75` and **ate the integer part of every line-leading decimal**. In this
+  corpus rates sit on their own line (`Interest Rate\n2.75`), so it hid five
+  real figures on q38 and reported them as unsourced — the exact opposite of
+  the truth, since all five are in the cited passage. It was caught only
+  because a hand verification of q38 earlier in this project said otherwise.
