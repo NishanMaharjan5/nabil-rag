@@ -2569,3 +2569,44 @@ at rank 1 from a page with both lists and a table, which is the category where
 13 of 13 pages re-chunked.
 
 **Stopping rule:** reject if recall@5 drops below 42/46.
+
+### Result: recall@5 held, recall@1 lost two, and the prediction was right
+
+| index | recall@1 | recall@3 | recall@5 | MRR@5 |
+|---|---:|---:|---:|---:|
+| 767, table-aware only | 36/46 **0.783** | 40/46 0.870 | 43/46 **0.935** | **0.841** |
+| 768, + list-aware | 34/46 0.739 | 41/46 **0.891** | 43/46 **0.935** | 0.819 |
+
+| prediction | actual | verdict |
+|---|---|---|
+| recall@1 36/46, accept 34-38 | **34** | inside, at the floor |
+| recall@3 40/46, accept 38-42 | **41** | inside |
+| recall@5 43/46, accept 42-45 | **43** | right, exactly |
+| MRR@5 0.845, accept 0.80-0.88 | 0.819 | inside |
+| "churn of one or two questions each way with no net gain" | 1 better, 3 worse, recall@5 flat | **right** |
+| risk: q36 loses rank 1 | did not move | — |
+
+The stopping rule allowed a drop to 42 at recall@5; it held at 43. **Accepted.**
+
+Four questions moved, and the pattern is one already seen in Phase 7b:
+
+| qid | | what happened |
+|---|---|---|
+| q23 "which acounts dont need a branch visit" | 5 → **3** | `product-western-union#1` dropped out of the top 3 and an acceptable `/faqs` pair rose into it |
+| q26 "is a usd account possible" | 1 → 2 | `nabilbank-products-individual-deposits` took rank 1 from `product-nabil-usd-special-savings-account` |
+| q27 "sending money home … from overseas" | 1 → 2 | `service-nabil-icard#0` took rank 1 from the acceptable `/faqs` pair |
+| q35 "customer says payment went wrong…" | 2 → 3 | `product-payments-for-convera` pushed the acceptable `/faqs` pair down one |
+
+**In three of the four, the acceptable chunk is an FAQ pair and a page chunk
+displaced it.** FAQ pairs bypass the chunker and did not change at all; what
+changed is that page chunks now carry a heading plus a complete list, which
+makes them denser and better matches for "which accounts…", "sending money
+home…", "payment went wrong…". That is the same trade Phase 7b made and the
+same one Phase 7f made: **structure that makes a chunk a better answer makes
+it a better competitor, and on this eval set two thirds of the right answers
+are FAQ pairs.**
+
+So recall@1 is the metric that keeps paying for structural fixes, and it is
+also the metric the pipeline cares about least — the gate is handed all five
+passages regardless of order. q26 at rank 2, q27 at rank 2 and q35 at rank 3
+are all still in front of the gate. Nothing a customer sees changed for them.

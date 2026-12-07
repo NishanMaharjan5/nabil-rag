@@ -10,6 +10,7 @@ data/*
 !data/eval_results_rerank_b.json
 !data/eval_results_tables.json
 !data/eval_results_tablechunk.json
+!data/eval_results_listchunk.json
 !data/eval_results_tablechunk_dense.json
 !data/answer_results.json
 !data/answer_results_*.json
