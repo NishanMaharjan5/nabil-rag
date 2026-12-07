@@ -8,6 +8,15 @@ or rejected on the result.
 It runs entirely on a laptop — a local 7B model, no API key, no vector
 database — and it is allowed to say "I don't know".
 
+![The demo answering "can i get a loan against my gold?" — the answer carries
+numbered citations, the source URL is listed beneath it, and the footer breaks
+the time down into retrieval, gate and generation.](docs/demo.png)
+
+*Each bracketed number is a citation the server resolved to the passage's own
+URL; the footer separates retrieval from the two model calls. This capture is
+from an earlier 743-chunk index and a cold model — a warm run answers in
+about 25 seconds.*
+
 ---
 
 ## How it works
