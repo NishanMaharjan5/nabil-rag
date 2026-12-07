@@ -347,6 +347,7 @@ function stopLoading() {
 
 function showCards(list) {
   passageUrls = list.map((c) => c.url);
+  sourcesHead.textContent = "Pages found";
   sourcesHead.classList.remove("hidden");
   cards.innerHTML = list.map((c) => `
     <li><a class="card" data-n="${c.n}" href="${c.url}" target="_blank" rel="noopener">
@@ -379,13 +380,17 @@ function showAnswer(question, text, done) {
 function showRefusal(question, reason, done) {
   result.className = "panel refusal";
   result.classList.remove("hidden");
+  // The gate's own reason is deliberately not shown: it is written for the
+  // pipeline ("None of the passages mention…"), and a customer has no idea
+  // what a passage is. It stays in the API response for anyone debugging.
   result.innerHTML =
     `<p class="question">${escapeHtml(question)}</p>` +
     `<p class="headline">The website doesn't cover this.</p>` +
-    (reason ? `<p class="why">${escapeHtml(reason)}</p>` : "") +
     `<p class="try">It can answer questions about accounts, loans, cards and
       remittance — try one of those.</p>` +
     (done ? `<p class="meta">${timingLine(done)}</p>` : "");
+  // the cards below are what was checked, not what answered
+  sourcesHead.textContent = "Pages checked — none of them answer this";
 }
 
 function showFailure(message) {
