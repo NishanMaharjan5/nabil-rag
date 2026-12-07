@@ -33,6 +33,21 @@ MODEL = "ollama:qwen2.5:7b"
 
 TOP_K = 5
 MAX_TOKENS = 1024
+
+# The gate returns {"answers_question": bool, "reason": "one sentence"}. Across
+# 200 gate calls in four saved runs its output ran to at most 110 tokens, with
+# a 95th percentile of 82, so 192 is roughly twice the worst case ever seen.
+# This is a bound on a runaway, not a speed trick: generation stops at the stop
+# token either way, and the cap only bites if the model fails to emit one --
+# in which case a truncated object fails to parse and the gate abstains, which
+# is the safe direction.
+GATE_MAX_TOKENS = 192
+
+# Ollama unloads a model after 5 minutes idle by default, and reloading
+# qwen2.5:7b costs about 5 seconds on the next question. Holding it for 30
+# minutes spans a demo without changing a single token of output.
+OLLAMA_KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "30m")
+
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 
 
@@ -162,7 +177,8 @@ class Usage:
                 + self.output_tokens * out_price) / 1_000_000
 
 
-def call_anthropic(model, system, prompt, schema=None, effort="medium"):
+def call_anthropic(model, system, prompt, schema=None, effort="medium",
+                   max_tokens=None):
     import anthropic                        # imported lazily: optional dep
 
     client = anthropic.Anthropic()
@@ -173,7 +189,7 @@ def call_anthropic(model, system, prompt, schema=None, effort="medium"):
     t0 = time.perf_counter()
     response = client.messages.create(
         model=model,
-        max_tokens=MAX_TOKENS,
+        max_tokens=max_tokens or MAX_TOKENS,
         system=system,
         output_config=output_config,
         messages=[{"role": "user", "content": prompt}],
@@ -189,13 +205,15 @@ def call_anthropic(model, system, prompt, schema=None, effort="medium"):
     return text, usage, seconds
 
 
-def call_ollama(model, system, prompt, schema=None, effort=None):
+def call_ollama(model, system, prompt, schema=None, effort=None,
+                max_tokens=None):
     import requests
 
     body = {
         "model": model,
         "stream": False,
-        "options": {"temperature": 0, "num_predict": MAX_TOKENS},
+        "keep_alive": OLLAMA_KEEP_ALIVE,
+        "options": {"temperature": 0, "num_predict": max_tokens or MAX_TOKENS},
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": prompt}],
     }
@@ -212,12 +230,14 @@ def call_ollama(model, system, prompt, schema=None, effort=None):
     return data["message"]["content"], usage, seconds
 
 
-def call_model(system, prompt, schema=None, effort="medium"):
+def call_model(system, prompt, schema=None, effort="medium", max_tokens=None):
     provider, _, name = MODEL.partition(":")
     if provider == "anthropic":
-        return call_anthropic(name, system, prompt, schema, effort), name
+        return call_anthropic(name, system, prompt, schema, effort,
+                              max_tokens), name
     if provider == "ollama":
-        return call_ollama(name, system, prompt, schema), name
+        return call_ollama(name, system, prompt, schema,
+                           max_tokens=max_tokens), name
     sys.exit(f"unknown provider {provider!r} in MODEL={MODEL!r}")
 
 
@@ -236,7 +256,8 @@ def gate(question, passages):
               f"Retrieved passages:\n\n{passages}\n\n"
               f"Do these passages contain the answer?")
     (text, usage, seconds), name = call_model(
-        GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low")
+        GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
+        max_tokens=GATE_MAX_TOKENS)
     try:
         verdict = json.loads(text)
     except json.JSONDecodeError as e:
@@ -342,6 +363,7 @@ def generate_stream(question, passages):
     body = {
         "model": name,
         "stream": True,
+        "keep_alive": OLLAMA_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": MAX_TOKENS},
         "messages": [{"role": "system", "content": ANSWER_SYSTEM},
                      {"role": "user",
