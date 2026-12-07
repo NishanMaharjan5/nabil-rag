@@ -8,14 +8,16 @@ or rejected on the result.
 It runs entirely on a laptop — a local 7B model, no API key, no vector
 database — and it is allowed to say "I don't know".
 
-![The demo answering "can i get a loan against my gold?" — the answer carries
-numbered citations, the source URL is listed beneath it, and the footer breaks
-the time down into retrieval, gate and generation.](docs/demo.png)
+![The demo answering "can i get a loan against my gold" — numbered citation
+chips in the answer, the time split into finding, checking and writing, and
+the five pages retrieval found shown as cards beneath it.](docs/demo.png)
 
-*Each bracketed number is a citation the server resolved to the passage's own
-URL; the footer separates retrieval from the two model calls. This capture is
-from an earlier 743-chunk index and a cold model — a warm run answers in
-about 25 seconds.*
+*Each numbered chip is a citation the server resolved to that passage's own
+URL; hovering one highlights its source card. The cards appear about a second
+in, while the model is still deciding whether they answer the question at all.
+Captured warm on the current 768-chunk index: 16.6 s. The
+[empty page](docs/demo-empty.png) and a [refusal](docs/demo-refusal.png) are
+captured too.*
 
 ---
 
