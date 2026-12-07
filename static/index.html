@@ -136,8 +136,9 @@
 <main>
   <header>
     <h1>Ask about Nabil Bank</h1>
-    <p class="sub">Retrieval over 743 chunks of nabilbank.com, answered by a
-      local 7B model that is allowed to say it doesn't know.</p>
+    <p class="sub">Retrieval over <span id="chunk-count">the</span> chunks of
+      nabilbank.com, answered by a local 7B model that is allowed to say it
+      doesn't know.</p>
   </header>
 
   <form id="form">
@@ -340,6 +341,16 @@ form.onsubmit = async (e) => {
     showFailure(err.message || String(err));
   }
 };
+
+// The chunk count was hardcoded in the sub-line above and went stale the
+// first time the index was rebuilt: the README screenshot still says 743 when
+// the index holds 768. Read it from the server so it cannot drift again.
+fetch("/health")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (d && d.chunks) $("chunk-count").textContent = d.chunks.toLocaleString();
+  })
+  .catch(() => {});
 
 box.focus();
 </script>
