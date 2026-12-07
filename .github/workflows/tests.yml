@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    # Only the model-free tests: extraction, chunking, citation mapping.
+    # tests/test_app.py is end-to-end and skips itself without Ollama and a
+    # built index, neither of which exists on a runner -- running it here
+    # would report green for 3 skips and prove nothing.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the few dependencies these tests need
+        # not requirements.txt: that pins torch, transformers and
+        # sentence-transformers for the real pipeline, ~2GB of wheels that
+        # none of the unit tests import
+        run: pip install pytest beautifulsoup4 requests
+
+      - name: Unit tests
+        run: pytest -q tests/test_units.py

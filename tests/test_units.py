@@ -1,0 +1,236 @@
+"""
+Unit tests for the deterministic parts: extraction, chunking, citations.
+
+No model, no Ollama, no network. These are the pieces whose bugs were
+invisible in the end-to-end numbers -- every case below is either a rule the
+project relies on or a bug that actually shipped and was caught later by
+diffing a corpus or hand-checking an answer.
+
+    pytest tests/test_units.py
+"""
+
+import os
+import sys
+
+import pytest
+from bs4 import BeautifulSoup
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import answer as pipeline                                        # noqa: E402
+import chunk as chunker                                          # noqa: E402
+import crawl                                                     # noqa: E402
+
+
+def extract_body(html):
+    return crawl.extract(f"<html><body>{html}</body></html>")[1]
+
+
+# --- the extractor: lists -----------------------------------------------------
+
+def test_list_items_get_markers_and_nesting_is_indented():
+    text = extract_body("""
+      <p>How To Apply</p>
+      <ul>
+        <li>Open an account online</li>
+        <li>Visit your nearest branch
+          <ul><li>Print the form</li><li>Submit it</li></ul>
+        </li>
+      </ul>""")
+    assert "- Open an account online" in text
+    assert "- Visit your nearest branch" in text
+    assert "  - Print the form" in text, text
+    assert "  - Submit it" in text
+
+
+def test_ordered_list_items_are_numbered():
+    text = extract_body("<ol><li>First</li><li>Second</li><li>Third</li></ol>")
+    assert "1. First" in text and "2. Second" in text and "3. Third" in text
+
+
+def test_inline_tags_do_not_split_an_item():
+    """get_text() put every fragment on its own line, so an item containing a
+    link arrived as two lines and stopped looking like one item."""
+    text = extract_body(
+        "<ul><li>Contact the <a href='/x'>Customer Service representative</a>"
+        " today</li></ul>")
+    assert "- Contact the Customer Service representative today" in text
+
+
+def test_text_inside_a_list_but_outside_any_item_survives():
+    """Shipped bug: render_list iterated the <li>s only, so nabil-gen-alpha's
+    footnote -- which sits directly in the <ul> -- was deleted."""
+    text = extract_body(
+        "<ul><li>Debit Card: Available*</li>*Card issued to the guardian</ul>")
+    assert "*Card issued to the guardian" in text
+
+
+def test_html_comments_are_not_page_text():
+    """isinstance(node, NavigableString) also matches Comment, which pulled an
+    HTML comment into the savings page."""
+    assert "hidden" not in extract_body("<p>Visible</p><!-- hidden -->")
+
+
+# --- the extractor: tables ----------------------------------------------------
+
+def table_rows(html):
+    return crawl.table_rows(BeautifulSoup(html, "html.parser").table)
+
+
+def test_table_row_becomes_one_line_of_cells():
+    rows = table_rows("<table><tr><th>Province</th><th>Hours</th></tr>"
+                      "<tr><td>Koshi</td><td>09:00 to 13:00</td></tr></table>")
+    assert rows[0] == ["Province", "Hours"]
+    assert rows[1] == ["Koshi", "09:00 to 13:00"]
+
+
+def test_rowspan_repeats_down_so_each_row_stands_alone():
+    """The business-hours table spans a province over several branch rows;
+    flattening lost which hours belonged to which branch."""
+    rows = table_rows("<table>"
+                      "<tr><td rowspan='2'>Koshi</td><td>Biratnagar</td></tr>"
+                      "<tr><td>Itahari</td></tr></table>")
+    assert rows == [["Koshi", "Biratnagar"], ["Koshi", "Itahari"]]
+
+
+def test_colspan_reserves_columns_without_duplicating_the_value():
+    """Every rate on /interest-rate is in a colspan=2 cell. Repeating it
+    rendered "Nabil General Savings | 2.75 | 2.75" -- two figures where the
+    page shows one, in the corpus whose worst bug is a misattributed rate."""
+    rows = table_rows("<table><tr><th>Product</th><th>Rate</th><th></th></tr>"
+                      "<tr><td>Nabil General Savings</td>"
+                      "<td colspan='2'>2.75</td></tr></table>")
+    assert rows[1] == ["Nabil General Savings", "2.75"]
+
+
+# --- the chunker: tables ------------------------------------------------------
+
+def test_a_table_is_never_split_mid_row():
+    rows = "\n".join(f"Product {i} | {i}.75" for i in range(60))
+    for piece in chunker.chunk_text(f"Rates\n{rows}"):
+        for line in piece.splitlines():
+            if "Product" in line:
+                assert " | " in line, line
+
+
+def test_every_table_chunk_repeats_the_header_and_heading():
+    rows = "\n".join(f"Product {i} | {i}.75" for i in range(60))
+    pieces = [p for p in chunker.chunk_text(f"Interest Rates\nProduct | Rate\n{rows}")
+              if "Product " in p]
+    assert len(pieces) > 1, "the table should need more than one chunk"
+    for piece in pieces:
+        assert piece.startswith("Interest Rates\nProduct | Rate"), piece[:80]
+
+
+# --- the chunker: lists -------------------------------------------------------
+
+SAVINGS = """How To Apply
+To open a General Savings account, you just have to follow either of the procedures mentioned below:
+- Open an account online ( Click here )
+- Visit your nearest Nabil Bank branch and contact the Customer Service representative
+- Download application form ( Account Opening Form (individuals) .
+  - Print and complete the application form
+  - Submit the form and the required documents at any of our branches"""
+
+
+def test_a_list_stays_with_its_heading_and_its_sub_steps():
+    """The shipped bug behind demo-v1: the sub-steps landed in the next chunk,
+    so "follow the steps provided [1]" pointed at nothing."""
+    whole = [p for p in chunker.chunk_text(SAVINGS) if "How To Apply" in p]
+    assert len(whole) == 1
+    piece = whole[0]
+    assert "either of the procedures" in piece
+    assert "- Open an account online" in piece
+    assert "  - Print and complete the application form" in piece
+    assert "  - Submit the form and the required documents" in piece
+
+
+def test_a_long_list_splits_between_top_level_items_with_the_heading_repeated():
+    """Note the chunker also prepends a 150-char overlap tail to each chunk
+    after the first, so a piece need not *begin* with the heading -- but every
+    piece must contain it, and no item may be cut in half."""
+    items = [f"- Step {i:02d}: " + "word " * 25 for i in range(20)]
+    pieces = [p for p in chunker.chunk_text("How to apply\n" + "\n".join(items))
+              if "Step " in p]
+    assert len(pieces) > 1, "this list should need more than one chunk"
+    for piece in pieces:
+        assert "How to apply" in piece, piece[:60]
+    for item in items:                       # every item survives intact
+        assert any(item in piece for piece in pieces), item[:40]
+
+
+def test_a_nested_sub_list_never_leaves_its_parent_item():
+    """Every item keeps its sub-steps in at least one chunk.
+
+    Stated that way rather than "no chunk holds an orphaned sub-step",
+    because the packer prepends a 150-char overlap tail and that tail can cut
+    an item's own line in half -- the sub-steps then sit under a truncated
+    parent line in the *copy*, while the authoritative placement one chunk
+    earlier is intact. Labels are zero-padded: "of 1" is a substring of
+    "of 11", which made an earlier version of this test fail on its own
+    string matching rather than on the chunker.
+    """
+    items = []
+    for i in range(12):
+        items.append(f"- Option {i:02d}: " + "word " * 20)
+        items.append(f"  - sub-step A of {i:02d}")
+        items.append(f"  - sub-step B of {i:02d}")
+    pieces = chunker.chunk_text("Choices\n" + "\n".join(items))
+    for i in range(12):
+        together = [p for p in pieces
+                    if f"- Option {i:02d}:" in p
+                    and f"  - sub-step A of {i:02d}" in p
+                    and f"  - sub-step B of {i:02d}" in p]
+        assert together, f"no chunk holds Option {i:02d} with both its sub-steps"
+
+
+def test_pages_without_lists_or_tables_are_unaffected():
+    prose = "Nabil Bank. " * 200
+    assert chunker.chunk_text(prose) == chunker.prose_chunks(prose)
+
+
+# --- citations ----------------------------------------------------------------
+
+HITS = [(0.9, {"url": f"https://www.nabilbank.com/p{i}", "title": "t", "text": "x"})
+        for i in range(1, 6)]
+
+
+@pytest.mark.parametrize("written,expected", [
+    ("The fee is NPR 200 [1].", "The fee is NPR 200 [1]."),
+    ("Both apply [2][4].", "Both apply [2][4]."),
+    ("Rates differ [2, 3].", "Rates differ [2][3]."),
+    ("Closing time is 4 PM [source: passage 3].", "Closing time is 4 PM [3]."),
+    ("According to passage 4 you need ID.", "According to [4] you need ID."),
+    ("See passages 2 and 3.", "See [2][3]."),
+    ("[Passage 5] says so.", "[5] says so."),
+])
+def test_citation_variants_normalise_to_bracketed_numbers(written, expected):
+    assert pipeline.normalise_citations(written) == expected
+
+
+def test_citation_numbers_map_to_the_matching_passage_url():
+    _, mapping, sources, bad = pipeline.map_citations("a [1] b [3]", HITS)
+    assert mapping == {1: "https://www.nabilbank.com/p1",
+                       3: "https://www.nabilbank.com/p3"}
+    assert sources == ["https://www.nabilbank.com/p1",
+                       "https://www.nabilbank.com/p3"]
+    assert bad == []
+
+
+def test_an_out_of_range_number_is_flagged_and_never_resolved():
+    """Resolving [6] to whatever sits in slot 6, or dropping it silently,
+    would turn an error the reader can see into one they cannot."""
+    text, mapping, sources, bad = pipeline.map_citations("limit is 1 lakh [6].", HITS)
+    assert bad == [6]
+    assert mapping == {} and sources == []
+    assert "[6]" in text
+
+
+def test_valid_and_invalid_numbers_in_one_sentence():
+    _, mapping, sources, bad = pipeline.map_citations("mixed [2] and [9].", HITS)
+    assert sorted(mapping) == [2] and bad == [9]
+
+
+def test_an_answer_citing_nothing_yields_no_sources():
+    text, mapping, sources, bad = pipeline.map_citations("No citation here.", HITS)
+    assert (mapping, sources, bad) == ({}, [], [])
