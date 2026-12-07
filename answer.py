@@ -102,6 +102,23 @@ GATE_SCHEMA = {
     "additionalProperties": False,
 }
 
+# --- One prefix, two tasks ---------------------------------------------------
+# Both calls read the same five passages. They used to share nothing: the gate
+# sent GATE_SYSTEM with the question first, generation sent ANSWER_SYSTEM with
+# the passages first, so Ollama could reuse no cached prefix and the second
+# call re-read ~1,500 tokens it had already processed.
+#
+# Now the system prompt, the passages and the question are byte-identical
+# across the two calls, and only a trailing instruction block differs. The
+# rules below keep their exact wording; only their position moved, out of the
+# system prompt and into the tail. See Phase 7i in docs/EXPERIMENTS.md for the
+# pre-registered prediction and what the gate decisions did.
+
+SHARED_SYSTEM = """You work with passages retrieved from Nabil Bank's public \
+website. Use only what the passages say. You have no other knowledge of Nabil \
+Bank, of Nepali banking, or of banking in general. The instruction at the end \
+of the message tells you what to do with them."""
+
 GATE_SYSTEM = """You judge whether retrieved passages from a bank's website \
 contain the answer to a customer's question.
 
@@ -251,12 +268,25 @@ def format_passages(hits):
     return "\n\n".join(blocks)
 
 
+def shared_prefix(question, passages):
+    """The identical opening of both calls: passages, then the question.
+
+    Byte-identical between the gate and generation, so the second call can
+    reuse the first call's cached KV prefix instead of re-reading the
+    passages. Anything appended after this differs; nothing before it may.
+    """
+    return f"Passages:\n\n{passages}\n\nCustomer question: {question}\n"
+
+
+GATE_TASK = "\nTask: decide whether the passages above contain the answer.\n\n"
+
+ANSWER_TASK = "\nTask: answer the question above.\n\n"
+
+
 def gate(question, passages):
-    prompt = (f"Customer question: {question}\n\n"
-              f"Retrieved passages:\n\n{passages}\n\n"
-              f"Do these passages contain the answer?")
+    prompt = shared_prefix(question, passages) + GATE_TASK + GATE_SYSTEM
     (text, usage, seconds), name = call_model(
-        GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
+        SHARED_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
         max_tokens=GATE_MAX_TOKENS)
     try:
         verdict = json.loads(text)
@@ -330,14 +360,17 @@ def map_citations(text, hits):
 
 def answer_prompt(question, passages):
     """The generation prompt. Defined once, used by the blocking path and the
-    streaming path, so the web demo cannot drift from what was measured."""
-    return (f"Passages:\n\n{passages}\n\n"
-            f"Customer question: {question}\n\nAnswer:")
+    streaming path, so the web demo cannot drift from what was measured.
+
+    Opens with the same prefix the gate used, so the passages are not read
+    twice."""
+    return (shared_prefix(question, passages) + ANSWER_TASK
+            + ANSWER_SYSTEM + "\n\nAnswer:")
 
 
 def generate(question, passages):
     (text, usage, seconds), name = call_model(
-        ANSWER_SYSTEM, answer_prompt(question, passages), effort="medium")
+        SHARED_SYSTEM, answer_prompt(question, passages), effort="medium")
     return text.strip(), usage, seconds
 
 
@@ -365,7 +398,7 @@ def generate_stream(question, passages):
         "stream": True,
         "keep_alive": OLLAMA_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": MAX_TOKENS},
-        "messages": [{"role": "system", "content": ANSWER_SYSTEM},
+        "messages": [{"role": "system", "content": SHARED_SYSTEM},
                      {"role": "user",
                       "content": answer_prompt(question, passages)}],
     }
