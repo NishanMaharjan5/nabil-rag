@@ -2605,3 +2605,60 @@ So recall@1 is the metric that keeps paying for structural fixes, and it is
 also the metric the pipeline cares about least — the gate is handed all five
 passages regardless of order. q26 at rank 2, q27 at rank 2 and q35 at rank 3
 are all still in front of the gate. Nothing a customer sees changed for them.
+
+## Phase 7i — a shared prefix for the gate and the answer
+
+Every answered question makes two model calls over the **same five passages**.
+Today they share nothing: the gate sends `GATE_SYSTEM` with
+`"Customer question: … Retrieved passages: … Do these passages contain the
+answer?"`, and generation sends `ANSWER_SYSTEM` with
+`"Passages: … Customer question: … Answer:"` — different system prompts, and
+the passages in a different position. Ollama can reuse a cached KV prefix only
+where the token sequences match from the very first token, so the second call
+re-reads roughly 1,500 tokens of passages it has already processed.
+
+The change: one identical prefix — **the same system prompt, then the
+passages, then the question** — with the two calls differing only in a final
+instruction block appended at the end.
+
+That moves the gate's rules and the answer's rules out of the system prompt
+and into their respective tails. **The rules themselves are unchanged in
+wording; only their position moves.** Position is not nothing to a 7B model,
+hence the stopping rule.
+
+### Prediction, written before the code
+
+Latency, measured as the median total on the 25 hand-grade sheet questions
+through the full pipeline:
+
+| | predicted | accept range |
+|---|---:|---|
+| median total latency | **−15%** | −5% to −35% |
+
+Reasoning: generation re-reads the passages today, and prompt evaluation for
+~1,500 tokens is a visible slice of a call that takes ~12 s for the gate and
+~13 s for generation. Reusing the prefix should remove most of the second
+call's prompt-eval time, not its decoding time, and decoding dominates — so a
+useful cut rather than a dramatic one. If prefix reuse does not engage at all
+the honest result is 0%, which is outside the accept range and would be
+reported as a failed prediction rather than a wash.
+
+Gate decisions on the frozen 50:
+
+| | predicted | accept |
+|---|---:|---|
+| correct abstentions on the 4 unanswerable | **4 / 4** | 4 / 4, no exceptions |
+| decisions changed vs the current prompts | **0–2 of 50** | ≤ 2 |
+
+**Stopping rule, set in advance: revert if any correct abstention is lost, or
+if more than 2 of 50 gate decisions change.** Either means the move of the
+rules changed the gate's judgment, and a faster pipeline that refuses
+differently is not the same pipeline.
+
+The risk is specific and worth naming. The gate's whole discipline lives in
+one paragraph — "Being wrong in the direction of false costs the customer one
+unanswered question. Being wrong in the direction of true produces a confident
+answer to a question the bank never answered, which is worse." Moving it from
+the system prompt to the end of a 1,500-token user message may weaken it,
+and the failure mode would be the gate answering more freely, which costs
+correct abstentions. That is exactly what the stopping rule watches.
