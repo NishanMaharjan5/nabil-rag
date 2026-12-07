@@ -81,9 +81,12 @@ dense retrieval):
 | figures traceable to a passage the answer was given | **34 / 34** |
 | answers citing a page that does not contain the claim | **3 / 23** |
 
-**Latency**, per question: retrieval ~9 ms · reranking ~719 ms · gate ~12 s ·
-generation ~13 s. About **25 s** for an answer, **5–12 s** for a refusal.
-Cost: nothing per token, on a 7B model that fills a 4.6 GB GPU.
+**Latency**, per question with the model already loaded: retrieval ~9 ms ·
+reranking ~719 ms · gate ~5–8 s · generation ~7–40 s depending on answer
+length. A median of **15 s** over the three demo questions, **5 s** for a
+refusal. The model is held in memory for 30 minutes, because the first
+question after an unload costs **60 s more** than the next one. Cost: nothing
+per token, on a 7B model that fills a 4.6 GB GPU.
 
 ## Key decisions, and what they cost
 

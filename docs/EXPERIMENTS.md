@@ -2662,3 +2662,58 @@ answer to a question the bank never answered, which is worse." Moving it from
 the system prompt to the end of a 1,500-token user message may weaken it,
 and the failure mode would be the gate answering more freely, which costs
 correct abstentions. That is exactly what the stopping rule watches.
+
+## Phase 7j — speed that changes no answers
+
+Two changes, both chosen so that no output could move: hold the model in
+memory, and bound the gate's generation length.
+
+### Warm latency: unchanged, and the benchmark cannot show otherwise
+
+Three demo questions, three runs each, through the API:
+
+| question | before | after |
+|---|---:|---:|
+| can i get a loan against my gold | 14.1s | 17.1s |
+| can i buy an iphone on emi | 55.3s | 45.5s |
+| can i buy bitcoin through nabil (refused) | 7.7s | 5.4s |
+| **overall median, 9 runs** | **15.0s** | **17.1s** |
+
+Mixed, and the movement is machine noise: one question up, two down, on a
+laptop also running an embedder and a reranker. **The honest reading is that
+warm latency did not change**, which is what should happen. The benchmark
+never idles, so it cannot show what `keep_alive` buys, and the token cap only
+bites on a runaway the schema already prevents.
+
+**All three answers are byte-identical before and after**, and identical
+across the three runs within each condition — the determinism check that makes
+"changes no answers" a measurement rather than a hope.
+
+### What keep_alive actually buys: 60 seconds on the first question
+
+Measured directly by unloading the model and asking once:
+
+| | total | gate | generation |
+|---|---:|---:|---:|
+| cold, model unloaded | **72.8s** | 51.5s | 20.4s |
+| warm, immediately after | **12.7s** | 5.0s | 6.8s |
+| **reload cost paid by the first question** | **60.1s** | | |
+
+The answer is identical in both cases. `ollama ps` confirms the setting is in
+effect — `UNTIL 29 minutes from now`, against roughly 4 on the default.
+
+This is far larger than expected and it reframes several earlier numbers in
+this log. Gate times of 33–45 s recorded in earlier runs, including the one in
+the README screenshot's 76.8 s, were a cold model being loaded, not the gate
+thinking. For a demo this is the single biggest latency item: without it, the
+first question after a coffee break takes a minute longer than every question
+after it.
+
+### The gate cap
+
+192 tokens, against an observed maximum of 110 across 200 gate calls and a
+95th percentile of 82. It did not change latency and was not expected to —
+schema-constrained generation stops at the stop token. It bounds the case
+where the model fails to stop, and in that case a truncated object fails to
+parse and the gate abstains, which is the direction that costs an answer
+rather than inventing one.
