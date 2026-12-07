@@ -117,6 +117,27 @@ def retrieved_urls(hits):
     return urls
 
 
+def source_cards(hits):
+    """What the page shows per passage while the gate is still thinking.
+
+    Presentational only — title, path and a snippet of the chunk the model
+    was handed. Nothing here feeds retrieval, the gate or generation; it
+    exists so a viewer can see which pages were found during the ~12 seconds
+    before a single word of the answer can exist.
+    """
+    cards = []
+    for n, (score, m) in enumerate(hits, 1):
+        text = " ".join(m["text"].split())
+        cards.append({
+            "n": n,
+            "url": m["url"],
+            "title": m.get("title") or m["url"].rsplit("/", 1)[-1],
+            "path": "/" + m["url"].split("//", 1)[-1].split("/", 1)[-1],
+            "snippet": text[:180] + ("…" if len(text) > 180 else ""),
+        })
+    return cards
+
+
 def resolve(text, hits):
     """(text, sources, cited, citations, out_of_range) for one answer.
 
@@ -219,7 +240,8 @@ def ask_stream(body: Question):
             # the answer streams instead of waiting for the done event
             yield sse("retrieved", {"ms": round(retrieval_seconds * 1000),
                                     "count": len(hits),
-                                    "urls": retrieved_urls(hits)})
+                                    "urls": retrieved_urls(hits),
+                                    "cards": source_cards(hits)})
 
             passages = pipeline.format_passages(hits)
             verdict, _, gate_seconds = pipeline.gate(question, passages)
