@@ -2481,7 +2481,7 @@ Recorded because the first version produced confident, wrong output:
 
 ## Known issues
 
-### Lists separated from their heading or sub-steps at a chunk boundary
+### ~~Lists separated from their heading or sub-steps at a chunk boundary~~ — fixed in Phase 7h
 
 The chunker protects tables (Phase 7f) and the extractor preserves list markup
 (Phase 7b), but **nothing keeps a list with the heading that introduces it, or
@@ -2505,11 +2505,37 @@ sub-list never separates from its parent item. Pre-registered and measured
 like every other change, because Phases 7e and 7f both showed that making
 structure cleaner can move retrieval the wrong way.
 
-Until then this is a live defect in the demo, recorded in
-[data/demo_failures.jsonl](data/demo_failures.jsonl) as `wrong_citations`
-rather than papered over. The savings-account question was dropped from the
-demo video for this reason; the gold-loan answer, whose four claims all verify
-against the passage it cites, was used instead.
+**Fixed in Phase 7h** (`demo-v1` predates the fix). The AppleBNPL answer is
+now clean: both procedures appear separately under their own headings, every
+claim traces to an AppleBNPL passage, and `T+ 3 working days` is attached to
+the non-pre-approved branch with no blending of `T+ 1`. The savings answer now
+carries the sub-steps under the right alternative. Measured cost on the frozen
+46: recall@5 held at 43, recall@1 fell 36 → 34.
+
+### Still open: a product's own list can be out-ranked by a sibling product's
+
+The savings answer, re-asked after the fix, is **still not clean** — with
+different faults from the ones Phase 7h removed:
+
+| problem | detail |
+|---|---|
+| unsupported claim | "Proof of identity and address of the account holder" appears in **no retrieved passage**. The page lists Citizenship/Passport, a photograph, a National Identity Card and an FCY income document |
+| conflation | "For online application, you will not be charged for nBank Web (Internet Banking)" — the passages state nBank Web is free as a standing feature, with no link to applying online |
+| wrong product | the document list is drawn from `product-nabil-bal-bachat-khata#1`, a **child** savings account, because `product-nabil-general-savings#2` — which holds this product's own "Required Document" list and sits at **dense rank 5** — was dropped from the top 5 by the reranker |
+| citation | one `[1]` at the very end; the document claims carry none |
+
+The chunker did not cause this. `bal-bachat-khata#1` was in the retrieved set
+before the fix too, one place higher; the old answer simply never attempted a
+document list. What changed is that the answer got more ambitious once the
+procedure was complete, and reached for documents from whatever page offered
+them.
+
+This is the reranker-versus-tables problem in another costume: the right
+chunk exists, ranks 5th on cosine, and a cross-encoder trained on web prose
+prefers a different page. It is recorded in
+[data/demo_failures.jsonl](data/demo_failures.jsonl) rather than fixed, and it
+is why the savings question stays out of the demo video; the gold-loan answer,
+whose four claims all verify against the passage it cites, is used instead.
 
 ## Phase 7h — list-aware chunking
 
