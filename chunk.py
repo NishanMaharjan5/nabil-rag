@@ -62,8 +62,132 @@ def hard_cut(text):
     return pieces
 
 
+# --- 1a. Lists are atoms, not paragraphs -------------------------------------
+# extract() emits "- item" lines with two-space indents for nesting, and the
+# prose path then tore them apart: these pages have no blank lines at all, so
+# PARAGRAPH_BREAK never matches, the whole page is one paragraph, and anything
+# over MAX_ATOM falls through to hard_cut().
+#
+# Two answers were wrong because of it. The savings-account answer cited a
+# chunk whose "How To Apply" list ended at "Download application form" while
+# the print-and-submit sub-steps sat in the next chunk, so "follow the steps
+# provided [1]" pointed at no steps. The AppleBNPL answer merged two parallel
+# procedures because one chunk held the second heading and a step line from
+# the first list.
+#
+# So a list plus the lines introducing it is one atom. The packer never splits
+# an atom, so the list survives. If the list is too big to be an atom it is
+# split between TOP-LEVEL items only, with the heading repeated, and a nested
+# sub-list always stays with the item it belongs to.
+
+LIST_LINE = re.compile(r"^\s*(?:-|\d+\.)\s")
+TOP_LEVEL_ITEM = re.compile(r"^(?:-|\d+\.)\s")
+LEAD_IN_LINES = 2       # "How To Apply", then "To open an account you ...:"
+LEAD_IN_CHARS = 170
+
+
+def looks_like_lead_in(line):
+    """Does this line introduce the list under it, rather than end a thought?
+
+    A colon is the strongest signal and is accepted at any length, because the
+    sentence that matters most on the savings page — "you just have to follow
+    either of the procedures mentioned below:" — is 99 characters and is the
+    one that tells a reader the items are alternatives.
+    """
+    line = line.strip()
+    if not line:
+        return False
+    return line.endswith(":") or (len(line) <= LEAD_IN_CHARS
+                                  and not line.endswith((".", "!", "?")))
+
+
+def group_items(lines):
+    """List lines -> top-level items, each carrying its own nested lines."""
+    items = []
+    for line in lines:
+        if TOP_LEVEL_ITEM.match(line) or not items:
+            items.append([line])
+        else:
+            items[-1].append(line)      # indented: belongs to the item above
+    return items
+
+
+def list_atoms(head, items):
+    """One atom if the list fits; otherwise split between top-level items.
+
+    A single item that is itself over-size is emitted whole and over target.
+    Splitting it would put a parent item in one chunk and its sub-steps in
+    another, which is the bug this exists to prevent.
+    """
+    def joined(chosen):
+        body = "\n".join("\n".join(item) for item in chosen)
+        return f"{head}\n{body}" if head else body
+
+    if len(joined(items)) <= MAX_ATOM:
+        return [joined(items)]
+
+    atoms, current = [], []
+    for item in items:
+        if current and len(joined(current + [item])) > MAX_ATOM:
+            atoms.append(joined(current))
+            current = [item]
+        else:
+            current.append(item)
+    if current:
+        atoms.append(joined(current))
+    return atoms
+
+
+def split_lists(text):
+    """Text -> ("prose", str) and ("list", (head, items)) parts, in order.
+
+    The lines introducing a list are moved out of the prose and into the list
+    part, so they are not emitted twice and cannot be separated from it.
+    """
+    lines = text.split("\n")
+    parts, buffer, i = [], [], 0
+    while i < len(lines):
+        if not LIST_LINE.match(lines[i]):
+            buffer.append(lines[i])
+            i += 1
+            continue
+
+        end = i
+        while end < len(lines) and LIST_LINE.match(lines[end]):
+            end += 1
+
+        while buffer and not buffer[-1].strip():
+            buffer.pop()                        # a blank never introduces a list
+        head = []
+        while (buffer and len(head) < LEAD_IN_LINES
+               and looks_like_lead_in(buffer[-1])):
+            head.insert(0, buffer.pop().strip())
+        if any(line.strip() for line in buffer):
+            parts.append(("prose", "\n".join(buffer).strip()))
+        buffer = []
+        parts.append(("list", ("\n".join(head), group_items(lines[i:end]))))
+        i = end
+
+    if any(line.strip() for line in buffer):
+        parts.append(("prose", "\n".join(buffer).strip()))
+    return parts
+
+
 def to_atoms(text):
-    """Return the page as a list of pieces, each at most MAX_ATOM chars."""
+    """Return the page as a list of pieces, each at most MAX_ATOM chars —
+    except a list item whose own sub-steps make it bigger."""
+    atoms = []
+    for kind, body in split_lists(text):
+        if kind == "list":
+            head, items = body
+            atoms.extend(list_atoms(head, items))
+        else:
+            atoms.extend(prose_atoms(body))
+    return atoms
+
+
+def prose_atoms(text):
+    """The original paragraph > sentence > hard-cut path, for non-list text."""
     atoms = []
     for paragraph in PARAGRAPH_BREAK.split(text):
         paragraph = paragraph.strip()
