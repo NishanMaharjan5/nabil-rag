@@ -2717,3 +2717,77 @@ schema-constrained generation stops at the stop token. It bounds the case
 where the model fails to stop, and in that case a truncated object fails to
 parse and the gate abstains, which is the direction that costs an answer
 rather than inventing one.
+
+### Result: reverted. Both stopping conditions fired, and the latency premise failed
+
+The full frozen 50, run twice on the same 768-chunk index with `rerank_b` and
+the Phase 7j changes: once with the current prompts, once with the shared
+prefix.
+
+| | before | after | rule |
+|---|---:|---:|---|
+| correct abstentions, 4 unanswerable | **4 / 4** | **2 / 4** | lose none |
+| gate decisions changed | — | **11 / 50** | ≤ 2 |
+| false abstentions, 46 answerable | 10 / 46 (21.7%) | 1 / 46 (2.2%) | — |
+| gate JSON parse failures | 0 / 50 | 0 / 50 | — |
+| median total latency, 25 sheet questions | 29.46s | 29.27s | predicted −15% |
+
+**Reverted** (`f31177f`), with the change committed as tested immediately
+before it (`2cb04a8`) so the history shows what was measured.
+
+**All eleven changed decisions moved the same way — from refusing to
+answering.** Nine are answerable questions the gate used to refuse; two are
+the unanswerable ones it must refuse:
+
+- **q47 "can i buy bitcoin through nabil"** — now answered. Its own reason:
+  "Passage 1 mentions prepaid cards for travelers, but does not specifically
+  address the ability to buy Bitcoin."
+- **q49 "will nabil tell me my credit score"** — now answered, on "Passage 2
+  mentions the use of customer information for product and service related
+  activities, which implies…"
+
+The 2.2% false abstention rate is therefore not an improvement. A gate that
+has stopped refusing also stops refusing *correctly*; the falling number and
+the lost abstentions are the same event seen from two sides.
+
+**This is the risk the pre-registration named.** The gate's discipline lived
+in the system prompt — in particular the paragraph about the asymmetry between
+refusing wrongly and answering wrongly. Moved to the end of a ~1,000-token user
+message, it weakened, and the clearest evidence is internal: **two after-run
+verdicts are `true` while their own reason begins "None of the passages
+explicitly state…"** (q08, q21). There were none before. The verdict and the
+reasoning came apart.
+
+**The latency premise failed for a mechanical reason: prefix reuse never
+engaged.** Ollama reports how many prompt tokens it actually evaluated, and the
+answer call's median stayed at **1,264** — its whole prompt, not the tail that
+follows a shared prefix. Meanwhile the gate's evaluated prompt grew from 966 to
+1,026 tokens, because the rules now sat in the user message, and its median
+time rose from 14.5s to 16.3s. Net: −0.7%, outside the predicted −5% to −35%,
+reported as a failed prediction rather than a wash. Why reuse did not engage
+was not established; plausible causes are the gate call's JSON-schema grammar,
+the differing `num_predict` between the two calls, or Ollama placing them in
+different cache slots. Finding out would mean testing reuse in isolation
+before touching prompts again — the order this experiment should have used.
+
+### What the baseline run showed that was not the question
+
+The "before" run is also **the first full 50-question gate measurement on the
+pipeline as it actually ships** — 768 chunks, `rerank_b`, the passage-number
+citation prompt, `keep_alive`. The README had been quoting the Phase 5b run
+on the 743-chunk index with dense retrieval.
+
+| | Phase 5b (743, dense) | now (768, rerank_b) |
+|---|---:|---:|
+| correct abstentions | 4 / 4 | 4 / 4 |
+| false abstentions | 7 / 46 — 15.2% | **10 / 46 — 21.7%** |
+
+Four questions are newly refused — q02, q06, q24, q41 — and one, q33, is no
+longer refused. Two of the four are already explained. **q41** "can i rent a
+vault for my jewellery" is the known Phase 7d reranker regression: the
+safe-deposit-locker page falls out of the top 5, so the gate is right that the
+passages it was given do not answer it. **q02** "cost of getting a card swipe
+machine" was hand-graded *correct* as a refusal in round 2 — the POS passages
+confirm the service and give no price, so the eval set's label and the hand
+grade disagree about whether it is answerable. The README now quotes the
+current figure.

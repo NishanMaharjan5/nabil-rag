@@ -55,14 +55,19 @@ frozen before any of them were taken.
 | dense only (767-chunk index) | 33/46 0.717 | 42/46 0.913 | 44/46 0.957 | 0.825 |
 | **dense + BM25 + reranker** | **34/46 0.739** | **41/46 0.891** | **43/46 0.935** | **0.819** |
 
-**Abstention** — 50 questions, last full gate measurement (743-chunk index,
-dense retrieval):
+**Abstention** — all 50 questions, the pipeline as it ships (768-chunk index,
+reranked retrieval):
 
 | | |
 |---|---|
 | unanswerable questions correctly refused | **4 / 4** |
-| answerable questions wrongly refused | 7 / 46 — **15.2%** |
+| answerable questions wrongly refused | 10 / 46 — **21.7%** |
 | gate JSON failing its schema | **0 / 50** |
+
+That refusal rate was 15.2% on an earlier configuration. Of the four questions
+newly refused, one is a known reranker regression and one was hand-graded a
+*correct* refusal — the page confirms the product and gives no price. Details
+in [the experiments log](docs/EXPERIMENTS.md).
 
 **Answer correctness** — 25 questions hand-graded by the author
 (767-chunk index):

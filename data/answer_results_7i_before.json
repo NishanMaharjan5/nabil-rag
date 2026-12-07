@@ -1,0 +1,3005 @@
+{
+ "model": "ollama:qwen2.5:7b",
+ "results": [
+  {
+   "question": "how much do i pay to put a nabil qr at my shop",
+   "best_score": 0.6496650576591492,
+   "retrieved": [
+    {
+     "score": 0.6496650576591492,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d13c88ce-9805-4339-a661-033a2baa9813",
+     "source": "faq"
+    },
+    {
+     "score": 0.5122536420822144,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#079625fb-dd64-4080-b52d-9614be034780",
+     "source": "faq"
+    },
+    {
+     "score": 0.5839306116104126,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#cbce636a-5257-47ba-a46f-2a092e93eb6e",
+     "source": "faq"
+    },
+    {
+     "score": 0.5222774744033813,
+     "url": "https://www.nabilbank.com/service/nabil-qr-code",
+     "chunk_id": "service-nabil-qr-code#2",
+     "source": "page"
+    },
+    {
+     "score": 0.5196391344070435,
+     "url": "https://www.nabilbank.com/service/nabil-qr-code",
+     "chunk_id": "service-nabil-qr-code#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 clearly states the registration fee for Nabil QR merchantship is NPR 200, which directly answers the customer's question about the cost to put a Nabil QR at their shop.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 3.4350299169309437,
+   "gate_seconds": 28.09418233402539,
+   "gate_tokens": [
+    906,
+    56
+   ],
+   "answer_seconds": 18.12198954098858,
+   "answer_tokens": [
+    1150,
+    133
+   ],
+   "answer": "Based on the information provided, you need to pay a registration fee of NPR 200 to get enrolled into Nabil QR merchantship [1].\n\nFor NABIL POS merchantship, the fees are subject to negotiation between the bank and the merchant, and include a transaction fee of 1.00% for US On, 2.00% for US Domestic, and 3.00% for US International [2].\n\nThe passages do not provide specific details on the exact fees for setting up a NABIL QR at a shop, but the registration fee for NABIL QR is NPR 200 [1].",
+   "abstained": false,
+   "total_seconds": 49.651201791944914,
+   "total_tokens": 2245,
+   "cost_usd": 0.0,
+   "qid": "q01",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "cost of getting a card swipe machine for my store",
+   "best_score": 0.36729055643081665,
+   "retrieved": [
+    {
+     "score": 0.36729055643081665,
+     "url": "https://www.nabilbank.com/service/pos",
+     "chunk_id": "service-pos#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3601527214050293,
+     "url": "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
+     "chunk_id": "service-nabil-visa-international-prepaid-card#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4046604037284851,
+     "url": "https://www.nabilbank.com/service/nabil-icard",
+     "chunk_id": "service-nabil-icard#0",
+     "source": "page"
+    },
+    {
+     "score": 0.356121301651001,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+     "chunk_id": "service-nabil-visa-domestic-prepaid-card#2",
+     "source": "page"
+    },
+    {
+     "score": 0.3643017113208771,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+     "chunk_id": "service-nabil-visa-domestic-prepaid-card#3",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages mention the cost of getting a card swipe machine for a store.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.44526520906947553,
+   "gate_seconds": 15.077375374967232,
+   "gate_tokens": [
+    1361,
+    31
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 15.522640584036708,
+   "total_tokens": 1392,
+   "cost_usd": 0.0,
+   "qid": "q02",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "does foneloan cost anything extra",
+   "best_score": 0.4027162790298462,
+   "retrieved": [
+    {
+     "score": 0.4027162790298462,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    },
+    {
+     "score": 0.413601815700531,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+     "source": "faq"
+    },
+    {
+     "score": 0.4519915282726288,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+     "source": "faq"
+    },
+    {
+     "score": 0.3888201415538788,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.462588369846344,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ed237d7d-dd62-470d-8902-6739001a8d04",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 5 explicitly states the charges involved in availing Nabil FoneLoan Service, which includes processing fees, interest, and late fee charges. This passage directly addresses the question of whether there are any extra costs.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.619044917053543,
+   "gate_seconds": 11.443716416019015,
+   "gate_tokens": [
+    889,
+    61
+   ],
+   "answer_seconds": 11.958809291943908,
+   "answer_tokens": [
+    1133,
+    66
+   ],
+   "answer": "Yes, there are charges involved in availing Nabil FoneLoan Service. You will have to pay a processing fee, interest on the principal until the maturity date, daily interest on the remaining payable after the maturity date until the loan is settled in full, and late fee charges in case the loan is overdue [5].",
+   "abstained": false,
+   "total_seconds": 24.021570625016466,
+   "total_tokens": 2149,
+   "cost_usd": 0.0,
+   "qid": "q03",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "how much per payment on corporatepay",
+   "best_score": 0.5805737972259521,
+   "retrieved": [
+    {
+     "score": 0.5805737972259521,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#395f65e0-f488-4b22-8f8e-936a0d692bdc",
+     "source": "faq"
+    },
+    {
+     "score": 0.5716969966888428,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#091acf9b-d854-4f55-a6a1-17aac6da11c5",
+     "source": "faq"
+    },
+    {
+     "score": 0.6578263640403748,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5680167078971863,
+     "url": "https://www.nabilbank.com/service/corporatepay",
+     "chunk_id": "service-corporatepay#1",
+     "source": "page"
+    },
+    {
+     "score": 0.49123337864875793,
+     "url": "https://www.nabilbank.com/service/corporatepaysole-user",
+     "chunk_id": "service-corporatepaysole-user#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages provide information about the amount per payment on corporatePAY.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3529674579622224,
+   "gate_seconds": 12.104794958024286,
+   "gate_tokens": [
+    1007,
+    29
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 12.457762415986508,
+   "total_tokens": 1036,
+   "cost_usd": 0.0,
+   "qid": "q04",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "do i need to keep money sitting in the account at all times",
+   "best_score": 0.5064283609390259,
+   "retrieved": [
+    {
+     "score": 0.5064283609390259,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.3920567035675049,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+     "source": "faq"
+    },
+    {
+     "score": 0.24651563167572021,
+     "url": "https://www.nabilbank.com/product/personal-overdraft",
+     "chunk_id": "product-personal-overdraft#2",
+     "source": "page"
+    },
+    {
+     "score": 0.3482653498649597,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+     "source": "faq"
+    },
+    {
+     "score": 0.3387901186943054,
+     "url": "https://www.nabilbank.com/product/standing-instructions",
+     "chunk_id": "product-standing-instructions#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 explicitly states that a minimum balance of Rs. 500 is required to be maintained at all times in both checking and savings accounts, directly addressing the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4328676670556888,
+   "gate_seconds": 14.532518708030693,
+   "gate_tokens": [
+    964,
+    53
+   ],
+   "answer_seconds": 16.25472158298362,
+   "answer_tokens": [
+    1208,
+    65
+   ],
+   "answer": "Yes, you need to maintain a minimum balance of Rs. 500/- at any point of time in both Checking and Savings accounts to avoid account closure [1]. However, maintaining a higher balance is beneficial as it can qualify you for certain benefits, such as interest on your savings account [2][4].",
+   "abstained": false,
+   "total_seconds": 31.220107958070002,
+   "total_tokens": 2290,
+   "cost_usd": 0.0,
+   "qid": "q05",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "when does interest get added to my savings",
+   "best_score": 0.6138588190078735,
+   "retrieved": [
+    {
+     "score": 0.6138588190078735,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
+     "source": "faq"
+    },
+    {
+     "score": 0.40211135149002075,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.4156821072101593,
+     "url": "https://www.nabilbank.com/product/regular-fixed-deposit",
+     "chunk_id": "product-regular-fixed-deposit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.2345380187034607,
+     "url": "https://www.nabilbank.com/product/nabil-premium-payroll-savings",
+     "chunk_id": "product-nabil-premium-payroll-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.33427873253822327,
+     "url": "https://www.nabilbank.com/product/savings-account",
+     "chunk_id": "product-savings-account#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages directly state when interest is added to the savings account. Passage 1 mentions that interest begins once the account is open, active, and funded, but it does not specify the timing of when interest is added after the account is open.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4337687910301611,
+   "gate_seconds": 13.824972749920562,
+   "gate_tokens": [
+    773,
+    65
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 14.258741540950723,
+   "total_tokens": 838,
+   "cost_usd": 0.0,
+   "qid": "q06",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "do i pay anything to apply for the sse course",
+   "best_score": 0.6135778427124023,
+   "retrieved": [
+    {
+     "score": 0.6135778427124023,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d6eafb47-db19-4125-a0d9-b7bd3f6b6197",
+     "source": "faq"
+    },
+    {
+     "score": 0.5976983308792114,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#351da980-1578-49d3-85a4-7f48bb7437d6",
+     "source": "faq"
+    },
+    {
+     "score": 0.5494793057441711,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f835154d-6bd3-40f0-8f72-4e7cf543d3ac",
+     "source": "faq"
+    },
+    {
+     "score": 0.5006377696990967,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3c44ec2f-2c0e-4ee6-9a75-c2d7ab6470ac",
+     "source": "faq"
+    },
+    {
+     "score": 0.5003363490104675,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3a56f48a-23b7-4101-a3c1-489367106083",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 states that there is an enrollment fee of NPR 1000 to join the certificate course, which implies that there is a cost associated with applying for the SSE course.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.24356883391737938,
+   "gate_seconds": 8.319879665970802,
+   "gate_tokens": [
+    625,
+    53
+   ],
+   "answer_seconds": 7.8529417080571875,
+   "answer_tokens": [
+    869,
+    51
+   ],
+   "answer": "No, there is no application fee for applying for the Certificate Course. However, there is an enrollment fee of NPR 1000 that you need to pay to join the certificate course, which is charged by the partnering college. [1]",
+   "abstained": false,
+   "total_seconds": 16.41639020794537,
+   "total_tokens": 1598,
+   "cost_usd": 0.0,
+   "qid": "q07",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "will nabil take a cut on top of my convera transfer",
+   "best_score": 0.4355683922767639,
+   "retrieved": [
+    {
+     "score": 0.4355683922767639,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4732702374458313,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#1",
+     "source": "page"
+    },
+    {
+     "score": 0.49031683802604675,
+     "url": "https://www.nabilbank.com/content/remittance",
+     "chunk_id": "content-remittance#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4223283529281616,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6598a2bd-1272-48b3-b842-93237bf37ad5",
+     "source": "faq"
+    },
+    {
+     "score": 0.427695095539093,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages explicitly state whether Nabil will take a cut on top of the Convera transfer. While some passages provide information about the process and benefits, they do not address the specific fee structure or additional charges.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4304586669895798,
+   "gate_seconds": 12.997698916937225,
+   "gate_tokens": [
+    1107,
+    59
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 13.428157583926804,
+   "total_tokens": 1166,
+   "cost_usd": 0.0,
+   "qid": "q08",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "what id do i need to bring to start a new acc",
+   "best_score": 0.41115671396255493,
+   "retrieved": [
+    {
+     "score": 0.41115671396255493,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
+     "source": "faq"
+    },
+    {
+     "score": 0.2406919151544571,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#0",
+     "source": "page"
+    },
+    {
+     "score": 0.28079473972320557,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
+     "source": "faq"
+    },
+    {
+     "score": 0.3711472749710083,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b98dfcf8-5dd8-4c31-ae1f-5b2365eb8eba",
+     "source": "faq"
+    },
+    {
+     "score": 0.3955381512641907,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#5e8e5cf8-0a91-4716-9f94-1117017fa30c",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 4 mentions the documents required after completing the online opening process, which implies the types of ID and documents needed to start a new account.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.8192436669487506,
+   "gate_seconds": 9.390196374966763,
+   "gate_tokens": [
+    846,
+    44
+   ],
+   "answer_seconds": 12.210316249984317,
+   "answer_tokens": [
+    1090,
+    83
+   ],
+   "answer": "Based on the information provided, the passages do not specify which ID you need to bring to start a new account. However, typically, when opening a new account, you would need to provide identification documents such as a passport, national identity card, or any other government-issued ID that is accepted by Nabil Bank [4]. Please bring the required documents as specified by the bank during the account opening process.",
+   "abstained": false,
+   "total_seconds": 22.41975629189983,
+   "total_tokens": 2063,
+   "cost_usd": 0.0,
+   "qid": "q09",
+   "category": "documents",
+   "answerable": true
+  },
+  {
+   "question": "what papers to submit for a swipe machine signup",
+   "best_score": 0.287133127450943,
+   "retrieved": [
+    {
+     "score": 0.287133127450943,
+     "url": "https://www.nabilbank.com/service/pos",
+     "chunk_id": "service-pos#0",
+     "source": "page"
+    },
+    {
+     "score": 0.31987738609313965,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#496b6a9f-be91-45c4-aafe-fdb2511274c8",
+     "source": "faq"
+    },
+    {
+     "score": 0.3195342421531677,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    },
+    {
+     "score": 0.27969685196876526,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c6a0f5c0-69fd-4b97-b9ac-7b882ef84d7a",
+     "source": "faq"
+    },
+    {
+     "score": 0.35605552792549133,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages explicitly mention the specific documents required for signing up for a swipe machine. Passage 2 mentions an agreement paper but does not specify other documents.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3446886671008542,
+   "gate_seconds": 10.655444792006165,
+   "gate_tokens": [
+    942,
+    46
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 11.000133459107019,
+   "total_tokens": 988,
+   "cost_usd": 0.0,
+   "qid": "q10",
+   "category": "documents",
+   "answerable": true
+  },
+  {
+   "question": "what do i need to bring for a gen n acount",
+   "best_score": 0.46572351455688477,
+   "retrieved": [
+    {
+     "score": 0.46572351455688477,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2d00234d-5505-49c6-88a2-4ab794144b26",
+     "source": "faq"
+    },
+    {
+     "score": 0.3940090239048004,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d0ec4752-0f65-4a1f-b133-c0e36cf27e90",
+     "source": "faq"
+    },
+    {
+     "score": 0.31613683700561523,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3277600407600403,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6bebf79c-2283-4141-bd8b-b52d26733fcc",
+     "source": "faq"
+    },
+    {
+     "score": 0.27972978353500366,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#2",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 explicitly lists the documents required to open a Nabil Gen-N account, which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3937245000852272,
+   "gate_seconds": 9.450067832949571,
+   "gate_tokens": [
+    731,
+    42
+   ],
+   "answer_seconds": 10.068486167001538,
+   "answer_tokens": [
+    975,
+    67
+   ],
+   "answer": "To open a Nabil Gen-N account, you need to bring the following documents:\n- Application form [1]\n- PP size Photograph [1]\n- Citizenship/Passport [1]\n- National ID card [5]\n- Signature Specimen [1]\n\nThese documents are required to open the account. [1][5]",
+   "abstained": false,
+   "total_seconds": 19.912278500036336,
+   "total_tokens": 1815,
+   "cost_usd": 0.0,
+   "qid": "q11",
+   "category": "documents",
+   "answerable": true
+  },
+  {
+   "question": "what paperwork for paying my university fees thru convera",
+   "best_score": 0.5795658826828003,
+   "retrieved": [
+    {
+     "score": 0.5795658826828003,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78",
+     "source": "faq"
+    },
+    {
+     "score": 0.5287331342697144,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
+     "source": "faq"
+    },
+    {
+     "score": 0.5365998148918152,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a894f407-c7f6-4e4c-93c3-6a8df9561e84",
+     "source": "faq"
+    },
+    {
+     "score": 0.4878830313682556,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#4",
+     "source": "page"
+    },
+    {
+     "score": 0.6302863955497742,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#e7f8e7c9-f474-4cea-9e98-c776a3cab203",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 lists the required documents for paying university fees through Convera, which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.34898533299565315,
+   "gate_seconds": 10.786578541970812,
+   "gate_tokens": [
+    1003,
+    39
+   ],
+   "answer_seconds": 17.77195004199166,
+   "answer_tokens": [
+    1247,
+    127
+   ],
+   "answer": "The customer needs to provide the following documents for paying university fees through Convera:\n\n- Convera Payment Instructions (Valid)\n- Student\u2019s Offer Letter\n- No Objection Certificate (NOC) \u2013 Both Bank Copy and Customer Copy (In case of second payment, obtain a No objection letter from the bank where the previous payment was processed)\n- Student\u2019s Valid Passport copy\n- Student or family member\u2019s PAN card (if payment amount > USD 5,000 or equivalent)\n- Copy of Student\u2019s valid University ID (if student is already enrolled at school)\n- Valid Visa of the student [1]",
+   "abstained": false,
+   "total_seconds": 28.907513916958123,
+   "total_tokens": 2416,
+   "cost_usd": 0.0,
+   "qid": "q12",
+   "category": "documents",
+   "answerable": true
+  },
+  {
+   "question": "what things can i do on the smartbank app",
+   "best_score": 0.5496559143066406,
+   "retrieved": [
+    {
+     "score": 0.5496559143066406,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#929ff7ec-8ded-4878-af40-8a0123b86e9a",
+     "source": "faq"
+    },
+    {
+     "score": 0.5470171570777893,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fc7ad7ce-966e-4e0a-bb27-1b115f2ef0f2",
+     "source": "faq"
+    },
+    {
+     "score": 0.4960170388221741,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+     "source": "faq"
+    },
+    {
+     "score": 0.43592870235443115,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+     "source": "faq"
+    },
+    {
+     "score": 0.5903021097183228,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#6",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 lists several services available on the Nabil SmartBank app, such as account information access, QR scanning, fund transfers, utility bill payments, and more. These details answer the customer's question about what can be done on the app.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.6574311670847237,
+   "gate_seconds": 16.249821708071977,
+   "gate_tokens": [
+    1120,
+    65
+   ],
+   "answer_seconds": 29.667318624909967,
+   "answer_tokens": [
+    1364,
+    248
+   ],
+   "answer": "You can access and manage your Nabil Bank account/cards to perform the following services using the Nabil SmartBank application:\n- Easy access to your account information (current, savings, or fixed deposit accounts)\n- Scan and pay using your QR code or share your QR code to receive payments\n- Intra & inter bank fund transfer\n- Top-up facility for various services like NTC Prepaid, Postpaid, ADSL, CDMA, Landline, Ncell Prepaid, SmartCell, Dish Home, and Sim TV accounts\n- Merchant payments for services like electricity, internet, TV, insurance, Khanepani, domestic airlines, bus tickets, capitals, movies, travels & tours, events, and education fees\n- Utility bill payments, including credit card bill payments, NT & Ncell Postpaid, and recharge cards of NTC, Ncell, and SmartCell\n- Easy access to your card with functionalities of transaction history, deactivation/activation\n- Biometric login using fingerprint/face recognition\n- Reset your password if forgotten\n- Access to the location of ATMs and branches with route navigation\n- View the latest foreign exchange rates issued by the bank and stock market value of the bank [1]",
+   "abstained": false,
+   "total_seconds": 46.57457150006667,
+   "total_tokens": 2797,
+   "cost_usd": 0.0,
+   "qid": "q13",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "how to set up banking on viber",
+   "best_score": 0.8555827140808105,
+   "retrieved": [
+    {
+     "score": 0.8555827140808105,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#46a37938-927c-42fc-9b83-7c97a3010acb",
+     "source": "faq"
+    },
+    {
+     "score": 0.7990193367004395,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#71b55cb8-4258-4974-92e5-83f71c0f282f",
+     "source": "faq"
+    },
+    {
+     "score": 0.7884132862091064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
+     "source": "faq"
+    },
+    {
+     "score": 0.7930976152420044,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fd842749-6db0-4983-b499-cd1246811f1c",
+     "source": "faq"
+    },
+    {
+     "score": 0.7314982414245605,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ee3dbf7d-261b-470e-a661-6a9f1f8292d3",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "All passages provide steps on how to set up or use ViberBanking, including starting a conversation, subscribing to the bank's public account, and using the Viber app. While some passages contain more detailed steps, any of them, when read together, provide enough information to answer the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.689070374937728,
+   "gate_seconds": 14.54097729199566,
+   "gate_tokens": [
+    848,
+    76
+   ],
+   "answer_seconds": 23.34768783301115,
+   "answer_tokens": [
+    1092,
+    213
+   ],
+   "answer": "To set up banking on Viber, you need to follow these steps:\n\n1. Start up the Viber app on your device [4].\n2. Go to Public Accounts and tap the icon to search for Nabil Bank by entering 'Nabil Bank' in the search space [2].\n3. Tap the icon to subscribe to Nabil Bank\u2019s public account. Once subscribed, you will receive a welcome notification in-app [2].\n4. Start a conversation with the bank by tapping the icon and sending a 'Hi' or 'Hello' message [1].\n5. Tap the Register button to send the registration request to the bank. Enter your registered mobile number and send it when prompted. You will receive a 6-digit registration token via SMS. Send this token when prompted [3].\n6. The bank will confirm your registration, and you will be able to use the account-related services through Viber Banking [3].\n\nMake sure you are already subscribed to Nabil Bank\u2019s Mobile Banking Service before attempting to register for Viber Banking [5].",
+   "abstained": false,
+   "total_seconds": 38.57773549994454,
+   "total_tokens": 2229,
+   "cost_usd": 0.0,
+   "qid": "q14",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "steps to confirm my own acount in the app",
+   "best_score": 0.4096561074256897,
+   "retrieved": [
+    {
+     "score": 0.4096561074256897,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+     "source": "faq"
+    },
+    {
+     "score": 0.4798390567302704,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#2",
+     "source": "page"
+    },
+    {
+     "score": 0.35787510871887207,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b88e39b1-7b17-4a0a-92f4-f3a5992b8a63",
+     "source": "faq"
+    },
+    {
+     "score": 0.356479287147522,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#4",
+     "source": "page"
+    },
+    {
+     "score": 0.23818257451057434,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passages 1 and 2 provide detailed steps for self-verifying an account, which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4211742499610409,
+   "gate_seconds": 15.328985417028889,
+   "gate_tokens": [
+    1260,
+    39
+   ],
+   "answer_seconds": 27.411124959005974,
+   "answer_tokens": [
+    1504,
+    212
+   ],
+   "answer": "To confirm your own account in the app, follow these steps:\n\n- Go to the \"link bank account\" under \"Bank Account > Manage Account\" to link your account [1].\n- In the pending bank accounts list, click on the pending bank account and go to the \"self-verify account\" option [1][2].\n- Based on the input information and automated process for self-verification, an OTP will be sent to the verified mobile number and email address that is registered at Nabil [1][2].\n- After the successful verification of One Time Password, the status of the linked account will change as \u2018AUTOACCEPTAPPROVAL\u2019 [1][2].\n- The system will then generate two micro-deposit amounts that will be credited on the customer\u2019s linked bank account [1].\n- You will now have to check your account and input the two micro-deposit amounts. Once both micro-deposit amounts are verified, the linked account will be verified automatically and the status of the account will change as \u2018ACCEPTED\u2019 [1].",
+   "abstained": false,
+   "total_seconds": 43.161284625995904,
+   "total_tokens": 3015,
+   "cost_usd": 0.0,
+   "qid": "q15",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "my sending cap is small after verifying myself how to increase",
+   "best_score": 0.3010029196739197,
+   "retrieved": [
+    {
+     "score": 0.3010029196739197,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#5",
+     "source": "page"
+    },
+    {
+     "score": 0.29525476694107056,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+     "source": "faq"
+    },
+    {
+     "score": 0.4055342674255371,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ed318a45-8851-4dae-bdb2-d39e21464fc4",
+     "source": "faq"
+    },
+    {
+     "score": 0.2305937111377716,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#2",
+     "source": "page"
+    },
+    {
+     "score": 0.2002842128276825,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#4",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passages 1 and 3 both mention the process to increase the transaction limit for a self-verified Nabil account, which is to go to the 'update limit' option available inside 'manage account' and visit the bank with a downloaded form.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4662163339089602,
+   "gate_seconds": 16.88777020899579,
+   "gate_tokens": [
+    1044,
+    65
+   ],
+   "answer_seconds": 12.104247542098165,
+   "answer_tokens": [
+    1288,
+    50
+   ],
+   "answer": "To increase the transaction limit for your self-verified Nabil account, you will need to visit a Nabil branch along with the downloaded form and update the limit through the 'update limit' option available inside manage account. [3][1]",
+   "abstained": false,
+   "total_seconds": 29.458234085002914,
+   "total_tokens": 2447,
+   "cost_usd": 0.0,
+   "qid": "q16",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "how much can foneloan give me and for how many months",
+   "best_score": 0.5485173463821411,
+   "retrieved": [
+    {
+     "score": 0.5485173463821411,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#18dff22c-83de-4e53-85f7-d5901975c69d",
+     "source": "faq"
+    },
+    {
+     "score": 0.4252825379371643,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+     "source": "faq"
+    },
+    {
+     "score": 0.3315925598144531,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#92f42813-8e88-4957-b9e9-bab4c1ca1d21",
+     "source": "faq"
+    },
+    {
+     "score": 0.35862743854522705,
+     "url": "https://www.nabilbank.com/service/nabil-foneloan",
+     "chunk_id": "service-nabil-foneloan#0",
+     "source": "page"
+    },
+    {
+     "score": 0.36086583137512207,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 explicitly states the range for loan amount (up to NPR 1, 00,000) and loan tenure (1 day to 30 days), which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.7224922910099849,
+   "gate_seconds": 13.78907125000842,
+   "gate_tokens": [
+    837,
+    60
+   ],
+   "answer_seconds": 9.956248666974716,
+   "answer_tokens": [
+    1081,
+    44
+   ],
+   "answer": "The loan amount range for Nabil FoneLoan is up to NPR 1, 00,000/-, and the loan tenure is from 1 day to 30 days [1].",
+   "abstained": false,
+   "total_seconds": 24.46781220799312,
+   "total_tokens": 2022,
+   "cost_usd": 0.0,
+   "qid": "q17",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "am i qualified for foneloan how to check",
+   "best_score": 0.553158164024353,
+   "retrieved": [
+    {
+     "score": 0.553158164024353,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+     "source": "faq"
+    },
+    {
+     "score": 0.32945775985717773,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+     "source": "faq"
+    },
+    {
+     "score": 0.4906778931617737,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.3505403399467468,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c2aa2761-1789-4763-9d34-a93501978f82",
+     "source": "faq"
+    },
+    {
+     "score": 0.4491838216781616,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 provides the steps to check eligibility for Nabil FoneLoan, including logging into NabilSmartBank and looking for the FoneLoan icon. This passage directly addresses how to check if the customer is qualified for the loan.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.7845250830287114,
+   "gate_seconds": 14.356335291988216,
+   "gate_tokens": [
+    917,
+    63
+   ],
+   "answer_seconds": 16.112374000018463,
+   "answer_tokens": [
+    1161,
+    112
+   ],
+   "answer": "To check if you are eligible for Nabil FoneLoan, you need to log in to your NabilSmartBank (mobile banking application). If you are eligible, the FoneLoan icon will be visible on the landing page of your mobile banking application. Click on the FoneLoan icon, register for the service, and then you can apply for Nabil FoneLoan [1]. If you are not registered for mobile banking, you can download the Nabil SmartBank app from Google Play Store or Apple App Store and self-register [2].",
+   "abstained": false,
+   "total_seconds": 31.25323437503539,
+   "total_tokens": 2253,
+   "cost_usd": 0.0,
+   "qid": "q18",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "is any security needed for foneloan",
+   "best_score": 0.45396602153778076,
+   "retrieved": [
+    {
+     "score": 0.45396602153778076,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    },
+    {
+     "score": 0.44043418765068054,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.37144607305526733,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+     "source": "faq"
+    },
+    {
+     "score": 0.5100208520889282,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
+     "source": "faq"
+    },
+    {
+     "score": 0.34788429737091064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 states that no additional documents are needed to avail the Nabil FoneLoan service if the customer already has a bank account, which implies no security is needed beyond the bank account itself. While the passages discuss other requirements, they do not explicitly mention security, but the context of the document requirement suggests no additional security is needed.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.6058165000285953,
+   "gate_seconds": 16.273677209042944,
+   "gate_tokens": [
+    911,
+    83
+   ],
+   "answer_seconds": 7.807442916906439,
+   "answer_tokens": [
+    1155,
+    16
+   ],
+   "answer": "No. Nabil FoneLoan is a collateral-free loan [4].",
+   "abstained": false,
+   "total_seconds": 24.686936625977978,
+   "total_tokens": 2165,
+   "cost_usd": 0.0,
+   "qid": "q19",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "can i clear the loan before time",
+   "best_score": 0.5575721263885498,
+   "retrieved": [
+    {
+     "score": 0.5575721263885498,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+     "source": "faq"
+    },
+    {
+     "score": 0.5505202412605286,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
+     "source": "faq"
+    },
+    {
+     "score": 0.44265830516815186,
+     "url": "https://www.nabilbank.com/product/education-loan",
+     "chunk_id": "product-education-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.5039346218109131,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#862d3d73-00f1-4e5d-bebb-8b256b6788d2",
+     "source": "faq"
+    },
+    {
+     "score": 0.3960798978805542,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#203c6229-3c68-414d-9ffb-62ab1674bcbe",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 explicitly states that prepayment of the loan before the maturity date is not allowed for Nabil FoneLoan, which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.40434104099404067,
+   "gate_seconds": 12.336126291076653,
+   "gate_tokens": [
+    857,
+    48
+   ],
+   "answer_seconds": 9.981955708935857,
+   "answer_tokens": [
+    1101,
+    46
+   ],
+   "answer": "No, you cannot clear the loan before the maturity date for Nabil FoneLoan, as the loan tenure is limited to a maximum of 30 days and prepayment before the maturity date is not allowed [1].",
+   "abstained": false,
+   "total_seconds": 22.72242304100655,
+   "total_tokens": 2052,
+   "cost_usd": 0.0,
+   "qid": "q20",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "i missed my instalment what now",
+   "best_score": -0.01967542991042137,
+   "retrieved": [
+    {
+     "score": -0.01967542991042137,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b866c12a-1f86-4a49-9395-65e545607024",
+     "source": "faq"
+    },
+    {
+     "score": 0.053932931274175644,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#e0caca67-2e05-4192-8780-b3c44d02061e",
+     "source": "faq"
+    },
+    {
+     "score": 0.16495433449745178,
+     "url": "https://www.nabilbank.com/product/AppleBNPL",
+     "chunk_id": "product-applebnpl#3",
+     "source": "page"
+    },
+    {
+     "score": -0.013615023344755173,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
+     "source": "faq"
+    },
+    {
+     "score": 0.146965891122818,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages directly address what to do if a customer misses an installment payment.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4510388750350103,
+   "gate_seconds": 11.656492791953497,
+   "gate_tokens": [
+    902,
+    31
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 12.107531666988507,
+   "total_tokens": 933,
+   "cost_usd": 0.0,
+   "qid": "q21",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "whats the point of foneloan if i already carry a credit card",
+   "best_score": 0.5853884220123291,
+   "retrieved": [
+    {
+     "score": 0.5853884220123291,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+     "source": "faq"
+    },
+    {
+     "score": 0.5421798229217529,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8a23eca9-09d3-4b05-bf38-ed1d39f554d8",
+     "source": "faq"
+    },
+    {
+     "score": 0.45935070514678955,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+     "source": "faq"
+    },
+    {
+     "score": 0.5243990421295166,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+     "source": "faq"
+    },
+    {
+     "score": 0.4465198516845703,
+     "url": "https://www.nabilbank.com/service/nabil-foneloan",
+     "chunk_id": "service-nabil-foneloan#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 and Passage 2 explain the differences between Nabil FoneLoan and a credit card, which directly addresses the customer's question about the point of Nabil FoneLoan if they already have a credit card.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.348786500049755,
+   "gate_seconds": 13.409414624911733,
+   "gate_tokens": [
+    1031,
+    62
+   ],
+   "answer_seconds": 20.847977124969475,
+   "answer_tokens": [
+    1275,
+    121
+   ],
+   "answer": "Nabil FoneLoan offers a few key differences compared to a traditional credit card:\n\n- It is a virtual credit card service, meaning you don't receive a physical card [1].\n- You don't need to visit the bank or submit a salary certificate to avail it [1].\n- It allows for single, one-time loans that need to be fully settled before another can be applied for, unlike a credit card which allows multiple transactions within a credit limit [1].\n\nThese features make Nabil FoneLoan more convenient for specific needs, especially if you prefer a contactless and paper-free service.",
+   "abstained": false,
+   "total_seconds": 34.60617824993096,
+   "total_tokens": 2489,
+   "cost_usd": 0.0,
+   "qid": "q22",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "which acounts dont need a branch visit",
+   "best_score": 0.20042969286441803,
+   "retrieved": [
+    {
+     "score": 0.20042969286441803,
+     "url": "https://www.nabilbank.com/product/standing-instructions",
+     "chunk_id": "product-standing-instructions#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3386995792388916,
+     "url": "https://www.nabilbank.com/content/priority-banking",
+     "chunk_id": "content-priority-banking#3",
+     "source": "page"
+    },
+    {
+     "score": 0.2049705684185028,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
+     "source": "faq"
+    },
+    {
+     "score": 0.22966128587722778,
+     "url": "https://www.nabilbank.com/service/connect-ips",
+     "chunk_id": "service-connect-ips#4",
+     "source": "page"
+    },
+    {
+     "score": 0.13750216364860535,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#5",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 4 states that the Connect IPS service allows for normal transactions without the need to visit a branch, indicating that certain accounts can operate without a branch visit.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4878002079203725,
+   "gate_seconds": 14.80129766697064,
+   "gate_tokens": [
+    1036,
+    49
+   ],
+   "answer_seconds": 15.311865166993812,
+   "answer_tokens": [
+    1280,
+    87
+   ],
+   "answer": "Based on the information provided, the account that does not require a branch visit is the Nabil account linked through the Connect IPS service [4]. Specifically, the \"self-verify account\" option allows customers to self-verify the linked account and conduct transactions without visiting a branch [4]. \n\nHowever, for Payments for Convera, a branch visit is still required to deposit the NPR amount and provide required documents [5].",
+   "abstained": false,
+   "total_seconds": 30.600963041884825,
+   "total_tokens": 2452,
+   "cost_usd": 0.0,
+   "qid": "q23",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "requirements for starting an acc on the website",
+   "best_score": 0.30892494320869446,
+   "retrieved": [
+    {
+     "score": 0.30892494320869446,
+     "url": "https://www.nabilbank.com/service/nabil-electronic-payment-gateway-epg",
+     "chunk_id": "service-nabil-electronic-payment-gateway-epg#3",
+     "source": "page"
+    },
+    {
+     "score": 0.3825526237487793,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#872f7790-e89f-4c03-a379-1c2e17ddfca1",
+     "source": "faq"
+    },
+    {
+     "score": 0.4378370940685272,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
+     "source": "faq"
+    },
+    {
+     "score": 0.296639621257782,
+     "url": "https://www.nabilbank.com/service/nabil-electronic-payment-gateway-epg",
+     "chunk_id": "service-nabil-electronic-payment-gateway-epg#1",
+     "source": "page"
+    },
+    {
+     "score": 0.19672122597694397,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2e12b13c-013c-4b2a-b94b-f7cd8ae99350",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages directly address the specific requirements for starting an account on the website. They discuss other services and requirements such as KYC documents, EPG, and other services, but not the specific requirements for opening an account online.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.7597292501013726,
+   "gate_seconds": 13.160810749977827,
+   "gate_tokens": [
+    817,
+    61
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 13.9205400000792,
+   "total_tokens": 878,
+   "cost_usd": 0.0,
+   "qid": "q24",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "im not nepali can i still bank with nabil",
+   "best_score": 0.6859904527664185,
+   "retrieved": [
+    {
+     "score": 0.6859904527664185,
+     "url": "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
+     "chunk_id": "service-nabil-visa-international-prepaid-card#5",
+     "source": "page"
+    },
+    {
+     "score": 0.6952984929084778,
+     "url": "https://www.nabilbank.com/product/nabil-sahuliyat-khata",
+     "chunk_id": "product-nabil-sahuliyat-khata#1",
+     "source": "page"
+    },
+    {
+     "score": 0.7048255205154419,
+     "url": "https://www.nabilbank.com/product/nabil-sahuliyat-khata",
+     "chunk_id": "product-nabil-sahuliyat-khata#0",
+     "source": "page"
+    },
+    {
+     "score": 0.7006131410598755,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
+     "source": "faq"
+    },
+    {
+     "score": 0.6780006885528564,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b7001d0a-ea9b-4223-8cdb-f4386c8d3c3e",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 states that non-Nepali individuals can purchase the Nabil International Prepaid Card without having an account with Nabil Bank, even though it is not explicitly stated for regular banking services.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3721987078897655,
+   "gate_seconds": 11.53611774998717,
+   "gate_tokens": [
+    917,
+    55
+   ],
+   "answer_seconds": 12.855168042005971,
+   "answer_tokens": [
+    1161,
+    76
+   ],
+   "answer": "No, Nabil Sahuliyat Khata is specifically designed for Nepalese citizens who have not maintained a bank account previously with any bank in Nepal [2][3]. If you are not a Nepalese citizen, you would need to explore other banking options available for non-Nepalese individuals, such as the Nabil Visa International Travel Card [1].",
+   "abstained": false,
+   "total_seconds": 24.763484499882907,
+   "total_tokens": 2209,
+   "cost_usd": 0.0,
+   "qid": "q25",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "is a usd account possible",
+   "best_score": 0.4710460603237152,
+   "retrieved": [
+    {
+     "score": 0.4710460603237152,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#7",
+     "source": "page"
+    },
+    {
+     "score": 0.5439976453781128,
+     "url": "https://www.nabilbank.com/product/nabil-usd-special-savings-account",
+     "chunk_id": "product-nabil-usd-special-savings-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5239956378936768,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#6",
+     "source": "page"
+    },
+    {
+     "score": 0.5645847320556641,
+     "url": "https://www.nabilbank.com/product/nabil-usd-elite-savings-account",
+     "chunk_id": "product-nabil-usd-elite-savings-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.49990320205688477,
+     "url": "https://www.nabilbank.com/product/nabil-usd-special-savings-account",
+     "chunk_id": "product-nabil-usd-special-savings-account#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 2 and Passage 5 explicitly mention the USD Special Savings Account, indicating that a USD account is possible.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.43126341607421637,
+   "gate_seconds": 14.509238708997145,
+   "gate_tokens": [
+    1045,
+    40
+   ],
+   "answer_seconds": 11.4558469170006,
+   "answer_tokens": [
+    1289,
+    42
+   ],
+   "answer": "Yes, a USD account is possible. Nabil Bank offers the USD Special Savings Account, which is targeted at individuals with foreign currency income and is eligible for maintaining FCY accounts. [2][4]",
+   "abstained": false,
+   "total_seconds": 26.39634904207196,
+   "total_tokens": 2416,
+   "cost_usd": 0.0,
+   "qid": "q26",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "sending money home to my nabil acount from overseas",
+   "best_score": 0.49571266770362854,
+   "retrieved": [
+    {
+     "score": 0.49571266770362854,
+     "url": "https://www.nabilbank.com/service/nabil-icard",
+     "chunk_id": "service-nabil-icard#0",
+     "source": "page"
+    },
+    {
+     "score": 0.553268551826477,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
+     "source": "faq"
+    },
+    {
+     "score": 0.5996334552764893,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#0",
+     "source": "page"
+    },
+    {
+     "score": 0.6070531606674194,
+     "url": "https://www.nabilbank.com/content/remittance",
+     "chunk_id": "content-remittance#0",
+     "source": "page"
+    },
+    {
+     "score": 0.6557772159576416,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#2",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 3 provides detailed steps on how to send money domestically, which includes sending money to a Nabil account. While the passages do not explicitly mention sending money to a specific Nabil account like 'Nabil acount', the context and process described are relevant to the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.45212966692633927,
+   "gate_seconds": 15.682921209023334,
+   "gate_tokens": [
+    968,
+    75
+   ],
+   "answer_seconds": 17.653815916972235,
+   "answer_tokens": [
+    1212,
+    126
+   ],
+   "answer": "To send money home to your Nabil account from overseas, you can use Nabil Remit or Western Union services. Here are the steps:\n\n- Use the Nabil Remit service or Western Union to send the money.\n- Follow the instructions provided by the service for sending money from overseas.\n- Provide the necessary identification document (Citizenship, Passport, Driving License, or any valid Government ID) for verification [5].\n\nIf you are a Nabil Bank account holder, you can deposit the received money directly into your Nabil account. For more detailed instructions, please contact your nearest Nabil Bank branch [5].",
+   "abstained": false,
+   "total_seconds": 33.78886679292191,
+   "total_tokens": 2381,
+   "cost_usd": 0.0,
+   "qid": "q27",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "how long before i can start using a fresh acc",
+   "best_score": 0.2897661030292511,
+   "retrieved": [
+    {
+     "score": 0.2897661030292511,
+     "url": "https://www.nabilbank.com/service/nabil-electronic-payment-gateway-epg",
+     "chunk_id": "service-nabil-electronic-payment-gateway-epg#3",
+     "source": "page"
+    },
+    {
+     "score": 0.4776895046234131,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#48be023d-d734-43d0-92f0-4a25ee8e48ff",
+     "source": "faq"
+    },
+    {
+     "score": 0.35427552461624146,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#203c6229-3c68-414d-9ffb-62ab1674bcbe",
+     "source": "faq"
+    },
+    {
+     "score": 0.44209492206573486,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#91ce420b-d68a-4705-8b4a-4aa4261b7238",
+     "source": "faq"
+    },
+    {
+     "score": 0.272198885679245,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#e45fcf76-bff9-4bf3-852e-3b5f113d5c05",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 2 and Passage 4 provide information on how long it will take to have a new account available for use. Passage 2 states it will be available by one/two business days, and Passage 4 states you can operate your account after submission of required papers to the bank, which implies you can start using the account shortly after the confirmation email.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3223155830055475,
+   "gate_seconds": 13.942440834012814,
+   "gate_tokens": [
+    654,
+    87
+   ],
+   "answer_seconds": 8.919162290985696,
+   "answer_tokens": [
+    898,
+    55
+   ],
+   "answer": "Based on the information provided, you can start operating your account online approximately 1-2 business days after submitting the required papers to the bank [4]. An email confirming the successful opening of your account will be sent to you by the Online Account Team within this timeframe.",
+   "abstained": false,
+   "total_seconds": 23.183918708004057,
+   "total_tokens": 1694,
+   "cost_usd": 0.0,
+   "qid": "q28",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "why do banks need all my personal details",
+   "best_score": 0.4046441316604614,
+   "retrieved": [
+    {
+     "score": 0.4046441316604614,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#8",
+     "source": "page"
+    },
+    {
+     "score": 0.4732520580291748,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#4189559c-ee49-480c-8e4b-6b51edf34978",
+     "source": "faq"
+    },
+    {
+     "score": 0.5279861092567444,
+     "url": "https://www.nabilbank.com/content/privacy-policy",
+     "chunk_id": "content-privacy-policy#19",
+     "source": "page"
+    },
+    {
+     "score": 0.5426092743873596,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#01d5eb93-9781-4c0f-93ac-982bdac5a9ff",
+     "source": "faq"
+    },
+    {
+     "score": 0.5458715558052063,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#6",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 and Passage 4 provide information about why banks need personal details. Passage 1 explains that fraudsters may attempt to trick customers into providing personal and financial details over the phone, while Passage 4 explains that banks ask for proof of identity and proof of residence to safeguard the bank and its customers from risks such as financial crime, money laundering, and fraud.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.6542371669784188,
+   "gate_seconds": 13.976551749976352,
+   "gate_tokens": [
+    875,
+    89
+   ],
+   "answer_seconds": 15.546026665950194,
+   "answer_tokens": [
+    1119,
+    110
+   ],
+   "answer": "Banks need your personal details to comply with Know Your Customer (KYC) and Anti-Money Laundering/Combating the Financing of Terrorism (AML/CFT) regulations [4]. These regulations require banks to verify your identity and address to prevent financial crimes such as money laundering and fraud [4][5]. Additionally, banks need your personal information to ensure the security and privacy of your online banking transactions and to maintain strict security standards [2][3]. This information is also necessary for account opening and deletion processes [3][4].",
+   "abstained": false,
+   "total_seconds": 30.176815582904965,
+   "total_tokens": 2193,
+   "cost_usd": 0.0,
+   "qid": "q29",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "what happens if i ignore the kyc request",
+   "best_score": 0.6036624908447266,
+   "retrieved": [
+    {
+     "score": 0.6036624908447266,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
+     "source": "faq"
+    },
+    {
+     "score": 0.5603324770927429,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a97c742b-c332-4c6c-a2d8-4524f2f53118",
+     "source": "faq"
+    },
+    {
+     "score": 0.5293744802474976,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#975aaf39-927f-4f70-a3cf-7c2b7861109f",
+     "source": "faq"
+    },
+    {
+     "score": 0.4916219115257263,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#682a4ad6-af74-48af-8a48-06e7792b4935",
+     "source": "faq"
+    },
+    {
+     "score": 0.295646607875824,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#3",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 states the potential consequences of ignoring a KYC request, including the bank refusing to open an account or discontinuing the relationship with an existing customer.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.5350849160458893,
+   "gate_seconds": 12.801418957998976,
+   "gate_tokens": [
+    922,
+    47
+   ],
+   "answer_seconds": 11.07652858295478,
+   "answer_tokens": [
+    1166,
+    53
+   ],
+   "answer": "If you ignore the KYC request, the bank may refuse to open your account if you are a prospective customer, or it can discontinue its relationship with you if you are an existing customer, citing the reason as not providing KYC information/documents [1].",
+   "abstained": false,
+   "total_seconds": 24.413032456999645,
+   "total_tokens": 2188,
+   "cost_usd": 0.0,
+   "qid": "q30",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "do i get free life cover with my savings",
+   "best_score": 0.35442665219306946,
+   "retrieved": [
+    {
+     "score": 0.35442665219306946,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#642e62ad-e550-4dd0-8ac0-e2a4f91b122e",
+     "source": "faq"
+    },
+    {
+     "score": 0.342343270778656,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+     "source": "faq"
+    },
+    {
+     "score": 0.34461089968681335,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+     "source": "faq"
+    },
+    {
+     "score": 0.2673714756965637,
+     "url": "https://www.nabilbank.com/product/nabil-corporate-staff-savings",
+     "chunk_id": "product-nabil-corporate-staff-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.2871165871620178,
+     "url": "https://www.nabilbank.com/product/nabil-bal-bachat-khata",
+     "chunk_id": "product-nabil-bal-bachat-khata#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages explicitly state whether life cover is included with savings accounts or not. Passage 4 mentions life insurance benefits under a specific savings account (Nabil Corporate Staff Savings), but it does not indicate if this is a general policy for all savings accounts or if it applies to the other accounts mentioned. ",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3393576249945909,
+   "gate_seconds": 15.652319166925736,
+   "gate_tokens": [
+    953,
+    76
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 15.991676791920327,
+   "total_tokens": 1029,
+   "cost_usd": 0.0,
+   "qid": "q31",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "balance went under 25k does the cover stop",
+   "best_score": 0.26815593242645264,
+   "retrieved": [
+    {
+     "score": 0.26815593242645264,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+     "source": "faq"
+    },
+    {
+     "score": 0.27526670694351196,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+     "source": "faq"
+    },
+    {
+     "score": 0.4646589159965515,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6b04fe1b-506e-4674-aacb-ee510bd6b698",
+     "source": "faq"
+    },
+    {
+     "score": 0.33953508734703064,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.39872246980667114,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b866c12a-1f86-4a49-9395-65e545607024",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 3 directly addresses what happens if the savings account balance falls below NPR 25,000, stating that the insurance coverage will not be provided for that Nepali month if the balance falls below the required amount.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.42475508293136954,
+   "gate_seconds": 11.606188707984984,
+   "gate_tokens": [
+    871,
+    60
+   ],
+   "answer_seconds": 12.231848667026497,
+   "answer_tokens": [
+    1115,
+    73
+   ],
+   "answer": "If your saving account balance falls below NPR 25,000 at any point in a month, you will not be insured for that Nepali month. You can re-enroll into the scheme by maintaining a balance of NPR 25,000 or above for the entire month of any Nepali month in the future. [3]",
+   "abstained": false,
+   "total_seconds": 24.26279245794285,
+   "total_tokens": 2119,
+   "cost_usd": 0.0,
+   "qid": "q32",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "if the acount owner passes away who is paid",
+   "best_score": 0.4515267610549927,
+   "retrieved": [
+    {
+     "score": 0.4515267610549927,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8d3013b3-7ca3-46a1-be6e-e4ef7b47efd1",
+     "source": "faq"
+    },
+    {
+     "score": 0.49925294518470764,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2ea128fc-ad75-452b-bc71-42c99aeb2ddd",
+     "source": "faq"
+    },
+    {
+     "score": 0.12698929011821747,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.1597304344177246,
+     "url": "https://www.nabilbank.com/product/nabil-smart-nari-ghar-karja",
+     "chunk_id": "product-nabil-smart-nari-ghar-karja#6",
+     "source": "page"
+    },
+    {
+     "score": 0.3536481261253357,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 2 directly states that in case of the account owner's death, the claim amount will be paid to the insured's beneficiary.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.34624191699549556,
+   "gate_seconds": 13.40237908391282,
+   "gate_tokens": [
+    1007,
+    42
+   ],
+   "answer_seconds": 10.25861962500494,
+   "answer_tokens": [
+    1251,
+    34
+   ],
+   "answer": "In case of the account owner's death, the insured amount under Term Life Insurance will be paid in lump-sum to the insured's beneficiary [2]. [2]",
+   "abstained": false,
+   "total_seconds": 24.007240625913255,
+   "total_tokens": 2334,
+   "cost_usd": 0.0,
+   "qid": "q33",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "who is allowed to take nabil qr for business",
+   "best_score": 0.7768873572349548,
+   "retrieved": [
+    {
+     "score": 0.7768873572349548,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a294a8c8-2249-4e13-91cb-7a4038389761",
+     "source": "faq"
+    },
+    {
+     "score": 0.6511085033416748,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d6acd893-981a-4861-86f3-4eae0c53e9f9",
+     "source": "faq"
+    },
+    {
+     "score": 0.44340258836746216,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#3c44ec2f-2c0e-4ee6-9a75-c2d7ab6470ac",
+     "source": "faq"
+    },
+    {
+     "score": 0.6329631805419922,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#8182001b-769d-423a-8b83-caa64e39d08d",
+     "source": "faq"
+    },
+    {
+     "score": 0.6468936204910278,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#2b047c8c-0a3e-41ef-b688-7c76a816e7a7",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 directly states that 'Any registered Firm/Company having a current account at Nabil Bank can apply for Nabil QR. Any Individual having saving account at Nabil Bank can apply for Nabil QR.' This passage provides the specific information about who is allowed to take Nabil QR for business.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.36079816601704806,
+   "gate_seconds": 12.929082500049844,
+   "gate_tokens": [
+    667,
+    76
+   ],
+   "answer_seconds": 7.748424958088435,
+   "answer_tokens": [
+    911,
+    42
+   ],
+   "answer": "Any registered Firm/Company having a current account at Nabil Bank can apply for Nabil QR. Any Individual having a saving account at Nabil Bank can also apply for Nabil QR. [1]",
+   "abstained": false,
+   "total_seconds": 21.038305624155328,
+   "total_tokens": 1696,
+   "cost_usd": 0.0,
+   "qid": "q34",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "customer says payment went wrong how is it sorted out",
+   "best_score": 0.3720301389694214,
+   "retrieved": [
+    {
+     "score": 0.3720301389694214,
+     "url": "https://www.nabilbank.com/service/nabil-qr-code",
+     "chunk_id": "service-nabil-qr-code#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4036905765533447,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#5",
+     "source": "page"
+    },
+    {
+     "score": 0.3534478545188904,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
+     "source": "faq"
+    },
+    {
+     "score": 0.4606058597564697,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#44a8e96d-a0f6-4b58-8ee6-8d1d6460ddea",
+     "source": "faq"
+    },
+    {
+     "score": 0.2560097575187683,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 mentions that it can generally take 2-3 working days for the dispute to be resolved, which implies a process for sorting out payment issues.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3273094170726836,
+   "gate_seconds": 16.6198828330962,
+   "gate_tokens": [
+    1098,
+    49
+   ],
+   "answer_seconds": 21.06456266704481,
+   "answer_tokens": [
+    1342,
+    136
+   ],
+   "answer": "If a payment goes wrong, it depends on the specific issue. For disputes, it generally takes 2-3 working days for the dispute to be resolved, but this can vary based on the details and supporting documents provided by the merchant or customer [1][3]. Contact Nabil Bank's Remittance Department directly at +977 01 5971856, +977 01 5971858, or use the toll-free number 16600190000 or +977 01 5970015 for assistance [3].",
+   "abstained": false,
+   "total_seconds": 38.01175491721369,
+   "total_tokens": 2625,
+   "cost_usd": 0.0,
+   "qid": "q35",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "if i repay my home loan early what do they charge",
+   "best_score": 0.49122628569602966,
+   "retrieved": [
+    {
+     "score": 0.49122628569602966,
+     "url": "https://www.nabilbank.com/product/housing-loan",
+     "chunk_id": "product-housing-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.5231423377990723,
+     "url": "https://www.nabilbank.com/product/housing-loan",
+     "chunk_id": "product-housing-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.30836212635040283,
+     "url": "https://www.nabilbank.com/product/housing-loan",
+     "chunk_id": "product-housing-loan#7",
+     "source": "page"
+    },
+    {
+     "score": 0.4743509292602539,
+     "url": "https://www.nabilbank.com/product/mortgage-loan",
+     "chunk_id": "product-mortgage-loan#4",
+     "source": "page"
+    },
+    {
+     "score": 0.46281570196151733,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a7507d07-3317-4af4-8706-fce718250180",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 2 explicitly states the prepayment fee for different time periods after disbursement, which directly answers the customer's question about charges for early repayment.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4135778750060126,
+   "gate_seconds": 15.72795650002081,
+   "gate_tokens": [
+    1160,
+    45
+   ],
+   "answer_seconds": 19.43087816692423,
+   "answer_tokens": [
+    1404,
+    113
+   ],
+   "answer": "If you repay your home loan early, Nabil Bank charges a prepayment fee. The fee rate depends on the time period from the date of disbursement:\n\n- Within 2 years: 0.75% of the prepaid amount [2][4]\n- From 2 to 5 years: 0.375% of the prepaid amount [2][4]\n- After 5 years: 0.15% of the prepaid amount [2][4]\n\nThese rates are subject to change at the direction of the regulator.",
+   "abstained": false,
+   "total_seconds": 35.57241254195105,
+   "total_tokens": 2722,
+   "cost_usd": 0.0,
+   "qid": "q36",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "setup charge on a car loan",
+   "best_score": 0.5678906440734863,
+   "retrieved": [
+    {
+     "score": 0.5678906440734863,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#5",
+     "source": "page"
+    },
+    {
+     "score": 0.559786319732666,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#6",
+     "source": "page"
+    },
+    {
+     "score": 0.47111088037490845,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#1",
+     "source": "page"
+    },
+    {
+     "score": 0.48103755712509155,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#4",
+     "source": "page"
+    },
+    {
+     "score": 0.37339818477630615,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#7",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 explicitly states the Loan Administration Fee, which is a setup charge for a car loan.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3621101250173524,
+   "gate_seconds": 13.435585000086576,
+   "gate_tokens": [
+    981,
+    35
+   ],
+   "answer_seconds": 10.102101749973372,
+   "answer_tokens": [
+    1225,
+    28
+   ],
+   "answer": "The loan administration fee, which can be considered a setup charge, is 0.75% of the loan amount [1].",
+   "abstained": false,
+   "total_seconds": 23.8997968750773,
+   "total_tokens": 2269,
+   "cost_usd": 0.0,
+   "qid": "q37",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "what rate do savings accounts pay right now",
+   "best_score": 0.502400279045105,
+   "retrieved": [
+    {
+     "score": 0.502400279045105,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#7",
+     "source": "page"
+    },
+    {
+     "score": 0.4535561203956604,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+     "source": "faq"
+    },
+    {
+     "score": 0.5071312189102173,
+     "url": "https://www.nabilbank.com/product/nabil-nrn-savings-account",
+     "chunk_id": "product-nabil-nrn-savings-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.48604801297187805,
+     "url": "https://www.nabilbank.com/product/nabil-shareholders-savings",
+     "chunk_id": "product-nabil-shareholders-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4730986952781677,
+     "url": "https://www.nabilbank.com/product/nabil-premium-payroll-savings",
+     "chunk_id": "product-nabil-premium-payroll-savings#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 mentions interest rates for different savings accounts, including 'USD Special Savings Account' with an interest rate of 3.15 and 'Nabil General Savings' with an interest rate of 2.75. While the exact current rate is not explicitly stated, the passage provides information on the rates of different savings accounts.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.41873916692566127,
+   "gate_seconds": 16.89350804197602,
+   "gate_tokens": [
+    948,
+    85
+   ],
+   "answer_seconds": 12.14648191689048,
+   "answer_tokens": [
+    1192,
+    55
+   ],
+   "answer": "Nabil Bank's savings accounts pay the following interest rates:\n\n- Nabil General Savings: 2.75% [1]\n- Nabil Premium Payroll Savings: 2.77% [5]\n\nThese rates are current as per the information provided.",
+   "abstained": false,
+   "total_seconds": 29.45872912579216,
+   "total_tokens": 2280,
+   "cost_usd": 0.0,
+   "qid": "q38",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "todays dollar buying rate at nabil",
+   "best_score": 0.5962678790092468,
+   "retrieved": [
+    {
+     "score": 0.5962678790092468,
+     "url": "https://www.nabilbank.com/currency",
+     "chunk_id": "currency#0",
+     "source": "page"
+    },
+    {
+     "score": 0.517181396484375,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5348626375198364,
+     "url": "https://www.nabilbank.com/product/nabil-student-savings",
+     "chunk_id": "product-nabil-student-savings#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5431442260742188,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-deposits",
+     "chunk_id": "nabilbank-products-individual-deposits#8",
+     "source": "page"
+    },
+    {
+     "score": 0.4994243085384369,
+     "url": "https://www.nabilbank.com/product/nabil-general-savings",
+     "chunk_id": "product-nabil-general-savings#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages mention the buying rate for the US Dollar (USD) today.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4135505830636248,
+   "gate_seconds": 14.45103662495967,
+   "gate_tokens": [
+    1162,
+    31
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 14.864587208023295,
+   "total_tokens": 1193,
+   "cost_usd": 0.0,
+   "qid": "q39",
+   "category": "fees",
+   "answerable": true
+  },
+  {
+   "question": "what time do branches shut on weekdays",
+   "best_score": 0.45633411407470703,
+   "retrieved": [
+    {
+     "score": 0.45633411407470703,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#3",
+     "source": "page"
+    },
+    {
+     "score": 0.3854137659072876,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#2",
+     "source": "page"
+    },
+    {
+     "score": 0.47472280263900757,
+     "url": "https://www.nabilbank.com/content/business-hours",
+     "chunk_id": "content-business-hours#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4045620560646057,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
+     "source": "faq"
+    },
+    {
+     "score": 0.2936684489250183,
+     "url": "https://www.nabilbank.com/product/payments-for-convera",
+     "chunk_id": "product-payments-for-convera#3",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1, 2, and 3 all state that branches are open from 09:00 AM to 04:00 PM on weekdays (Monday to Friday). While the passages provide specific branch hours, they collectively answer the question about the closing time on weekdays.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4454569999361411,
+   "gate_seconds": 18.426206624950282,
+   "gate_tokens": [
+    1374,
+    76
+   ],
+   "answer_seconds": 17.56439800001681,
+   "answer_tokens": [
+    1618,
+    68
+   ],
+   "answer": "On weekdays, branches shut at 04:00 PM for Evening Counter/Extended Banking Service in most branches, and at 01:00 PM for regular counter transactions in some branches. For example, Teendhara branches have different hours compared to other branches in the same province [1][2][3].",
+   "abstained": false,
+   "total_seconds": 36.43606162490323,
+   "total_tokens": 3136,
+   "cost_usd": 0.0,
+   "qid": "q40",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "can i rent a vault for my jewellery",
+   "best_score": 0.4188007414340973,
+   "retrieved": [
+    {
+     "score": 0.4188007414340973,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#2",
+     "source": "page"
+    },
+    {
+     "score": 0.3534053862094879,
+     "url": "https://www.nabilbank.com/calculator",
+     "chunk_id": "calculator#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3997423052787781,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja",
+     "chunk_id": "product-nabil-dhukka-sun-kharid-karja#0",
+     "source": "page"
+    },
+    {
+     "score": 0.3893120288848877,
+     "url": "https://www.nabilbank.com/nabilbank/products/individual-loans",
+     "chunk_id": "nabilbank-products-individual-loans#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4062977135181427,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages mention renting a vault or storage for jewelry.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.415536499931477,
+   "gate_seconds": 14.459757667034864,
+   "gate_tokens": [
+    1193,
+    27
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 14.875294166966341,
+   "total_tokens": 1220,
+   "cost_usd": 0.0,
+   "qid": "q41",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "forgot my card pin how to make a new one at the atm",
+   "best_score": 0.5965296626091003,
+   "retrieved": [
+    {
+     "score": 0.5965296626091003,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#1",
+     "source": "page"
+    },
+    {
+     "score": 0.5052067637443542,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#0",
+     "source": "page"
+    },
+    {
+     "score": 0.33763065934181213,
+     "url": "https://www.nabilbank.com/service/nabil-visa-international-debit-card",
+     "chunk_id": "service-nabil-visa-international-debit-card#0",
+     "source": "page"
+    },
+    {
+     "score": 0.2513522803783417,
+     "url": "https://www.nabilbank.com/product/nabil-gen-n-account",
+     "chunk_id": "product-nabil-gen-n-account#3",
+     "source": "page"
+    },
+    {
+     "score": 0.1916435807943344,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#cceaddca-3d6b-4cb3-a251-2c155a9ad240",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 and 2 provide detailed steps on how to generate a new PIN at an ATM, which directly answers the customer's question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.48197179194539785,
+   "gate_seconds": 13.712787957978435,
+   "gate_tokens": [
+    1151,
+    43
+   ],
+   "answer_seconds": 22.53397141606547,
+   "answer_tokens": [
+    1395,
+    151
+   ],
+   "answer": "To generate a new PIN at an ATM, follow these steps:\n\n1. Insert the card in NABIL Bank ATM [1].\n2. Select your preferred language.\n3. Use the \"Generate OTP for PIN\" option.\n4. The ATM will push back your ATM card.\n5. Receive the OTP in your registered mobile number and re-insert your card into the ATM.\n6. Re-select your preferred language.\n7. Enter the OTP in the \"Enter OTP to change your PIN\" option.\n8. Set/Reset the desired PIN and confirm.\n9. Remove the card after the PIN change is successful.\n\nThis process is applicable for new PIN generation after receiving a new Nabil Card or for resetting an existing PIN [1][2].",
+   "abstained": false,
+   "total_seconds": 36.7287311659893,
+   "total_tokens": 2740,
+   "cost_usd": 0.0,
+   "qid": "q42",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "how fast do i get cash against gold",
+   "best_score": 0.5000331997871399,
+   "retrieved": [
+    {
+     "score": 0.5000331997871399,
+     "url": "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+     "chunk_id": "product-nabil-instant-gold-loan#0",
+     "source": "page"
+    },
+    {
+     "score": 0.45326167345046997,
+     "url": "https://www.nabilbank.com/product/nabil-instant-gold-loan",
+     "chunk_id": "product-nabil-instant-gold-loan#1",
+     "source": "page"
+    },
+    {
+     "score": 0.40497761964797974,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja",
+     "chunk_id": "product-nabil-dhukka-sun-kharid-karja#1",
+     "source": "page"
+    },
+    {
+     "score": 0.1086890920996666,
+     "url": "https://www.nabilbank.com/product/solution-for-exporters",
+     "chunk_id": "product-solution-for-exporters#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3704102039337158,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#2",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 states that the Nabil Instant Gold Loan provides funds within 1 hour of loan approval, which directly answers how fast the customer can get cash against gold.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4167613750323653,
+   "gate_seconds": 16.668237334000878,
+   "gate_tokens": [
+    1228,
+    49
+   ],
+   "answer_seconds": 13.17932779097464,
+   "answer_tokens": [
+    1472,
+    33
+   ],
+   "answer": "You can receive funds within 1 hour of loan approval, as the Nabil Instant Gold Loan process is designed to be quick and efficient [1][2].",
+   "abstained": false,
+   "total_seconds": 30.264326500007883,
+   "total_tokens": 2782,
+   "cost_usd": 0.0,
+   "qid": "q43",
+   "category": "features",
+   "answerable": true
+  },
+  {
+   "question": "what do i need to become a remit agent for my shop",
+   "best_score": 0.5665615797042847,
+   "retrieved": [
+    {
+     "score": 0.5665615797042847,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+     "source": "page"
+    },
+    {
+     "score": 0.4970993399620056,
+     "url": "https://www.nabilbank.com/content/required-documents-for-remittance-agent-western-union-nabil-remit",
+     "chunk_id": "content-required-documents-for-remittance-agent-western-union-nabil-remit#1",
+     "source": "page"
+    },
+    {
+     "score": 0.4049913287162781,
+     "url": "https://www.nabilbank.com/product/domestic-remittance",
+     "chunk_id": "product-domestic-remittance#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3801752030849457,
+     "url": "https://www.nabilbank.com/product/western-union",
+     "chunk_id": "product-western-union#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4035986065864563,
+     "url": "https://www.nabilbank.com/product/nabil-remit",
+     "chunk_id": "product-nabil-remit#6",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 and Passage 2 list the required documents for becoming a remittance agent, including documents like PAN Certificate, Registration Certificate, Owner's ID Copy, Location Map, Application Letter, and Account with Nabil Bank Limited.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3749531669309363,
+   "gate_seconds": 16.600530000054277,
+   "gate_tokens": [
+    1098,
+    61
+   ],
+   "answer_seconds": 38.67473866697401,
+   "answer_tokens": [
+    1342,
+    326
+   ],
+   "answer": "To become a remittance agent for your shop, you need to provide the following documents based on the type of firm you are:\n\n- **Sole Proprietorship Firm:**\n  - PAN Certificate\n  - Registration Certificate (Minimum Paid Up Capital of NPR 500,000/-)\n  - Owner's ID Copy\n  - Location Map\n  - Application Letter\n  - Tax Clearance Certificate (Applicable if registration date crosses one year)\n  - Account with Nabil Bank Limited. [1]\n\n- **Private Limited Firm:**\n  - PAN Certificate\n  - Registration Certificate\n  - Owner's ID Copy\n  - Location Map\n  - Minute Copy\n  - Memorandum of Association (MOA) and Article of Association (AOA)\n  - Tax Clearance Certificate (Applicable if registration date crosses one year)\n  - Audit Report (Applicable if registration date crosses one year)\n  - Account with Nabil Bank Limited. [1]\n\n- **Public Limited Firm:**\n  - Pan Certificate\n  - Registration Certificate\n  - Biniyam Copy (Article of Incorporation)\n  - Application Letter\n  - Minute Copy (Name of authorized person for signing the agreement should also be mentioned)\n  - Citizenship of BOD Members and authorized signatory\n  - Location Map\n  - Tax Clearance Certificate (Applicable if registration date crosses one year)\n  - Audit Report (Applicable if registration date crosses one year) [2]\n\nYou can contact Nabil Bank's Remittance Business Center for more information or to start the process. [5]",
+   "abstained": false,
+   "total_seconds": 55.65022183395922,
+   "total_tokens": 2827,
+   "cost_usd": 0.0,
+   "qid": "q44",
+   "category": "documents",
+   "answerable": true
+  },
+  {
+   "question": "who do i complain to if the branch messes up",
+   "best_score": 0.24823889136314392,
+   "retrieved": [
+    {
+     "score": 0.24823889136314392,
+     "url": "https://www.nabilbank.com/contactus",
+     "chunk_id": "contactus#0",
+     "source": "page"
+    },
+    {
+     "score": 0.21153928339481354,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#a65ec425-3426-44d1-9406-5a1c53584c3c",
+     "source": "faq"
+    },
+    {
+     "score": 0.24253523349761963,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6cf6e858-2317-4db4-b32d-6b592b095e7c",
+     "source": "faq"
+    },
+    {
+     "score": 0.30238375067710876,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
+     "source": "faq"
+    },
+    {
+     "score": 0.23338592052459717,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#59001004-00bc-4fe4-8baa-3939e2f585b4",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passage 1 contains a direct link to provide feedback and complaints, which answers the customer's question about who to complain to if the branch messes up.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4565098750172183,
+   "gate_seconds": 13.392681790981442,
+   "gate_tokens": [
+    881,
+    46
+   ],
+   "answer_seconds": 11.241028792108409,
+   "answer_tokens": [
+    1125,
+    54
+   ],
+   "answer": "If you have a complaint about a branch, you can contact the customer care department at +977 1 5970015 or via email at customercare@nabilbank.com [1]. They can help address your concerns.",
+   "abstained": false,
+   "total_seconds": 25.09022045810707,
+   "total_tokens": 2106,
+   "cost_usd": 0.0,
+   "qid": "q45",
+   "category": "process",
+   "answerable": true
+  },
+  {
+   "question": "whats the minimum age to get a credit card",
+   "best_score": 0.49307140707969666,
+   "retrieved": [
+    {
+     "score": 0.49307140707969666,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-credit-card",
+     "chunk_id": "service-nabil-visa-domestic-credit-card#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4710344076156616,
+     "url": "https://www.nabilbank.com/service/nabil-mastercard--domestic-credit-card",
+     "chunk_id": "service-nabil-mastercard-domestic-credit-card#1",
+     "source": "page"
+    },
+    {
+     "score": 0.3743063807487488,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#7",
+     "source": "page"
+    },
+    {
+     "score": 0.27332812547683716,
+     "url": "https://www.nabilbank.com/product/nabil-premium-nari-bachat",
+     "chunk_id": "product-nabil-premium-nari-bachat#1",
+     "source": "page"
+    },
+    {
+     "score": 0.24544468522071838,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-bachat-khata",
+     "chunk_id": "product-nabil-dhukka-bachat-khata#0",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": true,
+    "reason": "Passages 1 and 2 both explicitly state the minimum age requirement for getting a credit card, which is 21 years.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.35920900001656264,
+   "gate_seconds": 15.293736457941122,
+   "gate_tokens": [
+    1183,
+    40
+   ],
+   "answer_seconds": 11.751071083010174,
+   "answer_tokens": [
+    1427,
+    24
+   ],
+   "answer": "The minimum age requirement to get a credit card at Nabil Bank is 21 years [1][2].",
+   "abstained": false,
+   "total_seconds": 27.40401654096786,
+   "total_tokens": 2674,
+   "cost_usd": 0.0,
+   "qid": "q46",
+   "category": "eligibility",
+   "answerable": true
+  },
+  {
+   "question": "can i buy bitcoin through nabil",
+   "best_score": 0.5291436314582825,
+   "retrieved": [
+    {
+     "score": 0.5291436314582825,
+     "url": "https://www.nabilbank.com/service/nabil-visa--international-prepaid-card",
+     "chunk_id": "service-nabil-visa-international-prepaid-card#5",
+     "source": "page"
+    },
+    {
+     "score": 0.48765137791633606,
+     "url": "https://www.nabilbank.com/product/nabil-dhukka-sun-kharid-karja",
+     "chunk_id": "product-nabil-dhukka-sun-kharid-karja#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5432904958724976,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+     "source": "faq"
+    },
+    {
+     "score": 0.40198859572410583,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
+     "source": "faq"
+    },
+    {
+     "score": 0.537729799747467,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#d6acd893-981a-4861-86f3-4eae0c53e9f9",
+     "source": "faq"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages mention anything about buying Bitcoin through Nabil Bank. They discuss other financial products and services but do not provide information relevant to the question.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.5920667920727283,
+   "gate_seconds": 13.714029583032243,
+   "gate_tokens": [
+    934,
+    45
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 14.306096375104971,
+   "total_tokens": 979,
+   "cost_usd": 0.0,
+   "qid": "q47",
+   "category": "out_of_scope",
+   "answerable": false
+  },
+  {
+   "question": "does nabil insure my car",
+   "best_score": 0.45163264870643616,
+   "retrieved": [
+    {
+     "score": 0.45163264870643616,
+     "url": "https://www.nabilbank.com/product/auto-loan",
+     "chunk_id": "product-auto-loan#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5073063373565674,
+     "url": "https://www.nabilbank.com/individual",
+     "chunk_id": "individual#5",
+     "source": "page"
+    },
+    {
+     "score": 0.5304791927337646,
+     "url": "https://www.nabilbank.com/product/insurance-services",
+     "chunk_id": "product-insurance-services#0",
+     "source": "page"
+    },
+    {
+     "score": 0.5046630501747131,
+     "url": "https://www.nabilbank.com/product/insurance-benefits-of-nabil-dhukka-bachat-khata",
+     "chunk_id": "product-insurance-benefits-of-nabil-dhukka-bachat-khata#2",
+     "source": "page"
+    },
+    {
+     "score": 0.39824503660202026,
+     "url": "https://www.nabilbank.com/product/insurance-benefits-of-nabil-dhukka-bachat-khata",
+     "chunk_id": "product-insurance-benefits-of-nabil-dhukka-bachat-khata#1",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages directly state whether Nabil insures a customer's car. Passage 3 mentions insurance services but does not specify car insurance.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.4577894581016153,
+   "gate_seconds": 12.78278916690033,
+   "gate_tokens": [
+    1069,
+    45
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 13.240578625001945,
+   "total_tokens": 1114,
+   "cost_usd": 0.0,
+   "qid": "q48",
+   "category": "out_of_scope",
+   "answerable": false
+  },
+  {
+   "question": "will nabil tell me my credit score",
+   "best_score": 0.479358971118927,
+   "retrieved": [
+    {
+     "score": 0.479358971118927,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+     "source": "faq"
+    },
+    {
+     "score": 0.4966138005256653,
+     "url": "https://www.nabilbank.com/content/privacy-statement",
+     "chunk_id": "content-privacy-statement#2",
+     "source": "page"
+    },
+    {
+     "score": 0.4269654154777527,
+     "url": "https://www.nabilbank.com/faqs",
+     "chunk_id": "faqs#f48244f0-d0c3-4914-8e8f-3cdbff6fb6ae",
+     "source": "faq"
+    },
+    {
+     "score": 0.35098275542259216,
+     "url": "https://www.nabilbank.com/product/AppleBNPL",
+     "chunk_id": "product-applebnpl#2",
+     "source": "page"
+    },
+    {
+     "score": 0.47027677297592163,
+     "url": "https://www.nabilbank.com/product/-nabilnet-internet-banking",
+     "chunk_id": "product-nabilnet-internet-banking#14",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages explicitly state whether Nabil Bank will tell the customer their credit score or not.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.8246646670158952,
+   "gate_seconds": 12.55421924998518,
+   "gate_tokens": [
+    1153,
+    34
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 13.378883917001076,
+   "total_tokens": 1187,
+   "cost_usd": 0.0,
+   "qid": "q49",
+   "category": "out_of_scope",
+   "answerable": false
+  },
+  {
+   "question": "atm blocked my pin after 3 wrong tries how long till it unlocks",
+   "best_score": 0.3531893491744995,
+   "retrieved": [
+    {
+     "score": 0.3531893491744995,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#1",
+     "source": "page"
+    },
+    {
+     "score": 0.26330310106277466,
+     "url": "https://www.nabilbank.com/service/nabil-electronic-payment-gateway-epg",
+     "chunk_id": "service-nabil-electronic-payment-gateway-epg#3",
+     "source": "page"
+    },
+    {
+     "score": 0.31257906556129456,
+     "url": "https://www.nabilbank.com/service/pos",
+     "chunk_id": "service-pos#3",
+     "source": "page"
+    },
+    {
+     "score": 0.2923017144203186,
+     "url": "https://www.nabilbank.com/service/green-pin",
+     "chunk_id": "service-green-pin#0",
+     "source": "page"
+    },
+    {
+     "score": 0.24325557053089142,
+     "url": "https://www.nabilbank.com/service/nabil-visa--domestic-prepaid-card",
+     "chunk_id": "service-nabil-visa-domestic-prepaid-card#2",
+     "source": "page"
+    }
+   ],
+   "gate": {
+    "answers_question": false,
+    "reason": "None of the passages mention the time it takes for an ATM to unlock after blocking the PIN due to 3 wrong attempts.",
+    "parse_failed": false
+   },
+   "retrieval_seconds": 0.3818275829544291,
+   "gate_seconds": 12.410092250094749,
+   "gate_tokens": [
+    1095,
+    39
+   ],
+   "answer_seconds": 0.0,
+   "answer_tokens": [
+    0,
+    0
+   ],
+   "answer": "I don't have information on that on Nabil's website.",
+   "abstained": true,
+   "total_seconds": 12.791919833049178,
+   "total_tokens": 1134,
+   "cost_usd": 0.0,
+   "qid": "q50",
+   "category": "out_of_scope",
+   "answerable": false
+  }
+ ]
+}
