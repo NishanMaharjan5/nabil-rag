@@ -2510,3 +2510,62 @@ Until then this is a live defect in the demo, recorded in
 rather than papered over. The savings-account question was dropped from the
 demo video for this reason; the gold-loan answer, whose four claims all verify
 against the passage it cites, was used instead.
+
+## Phase 7h — list-aware chunking
+
+The known issue above, fixed. A list plus the lines introducing it is one
+atom, and the packer never splits an atom. A list too big to be an atom splits
+between **top-level items only**, with the heading repeated on each piece, and
+a nested sub-list never leaves the item it belongs to.
+
+The reason the prose path tore lists apart at all: these pages contain **no
+blank lines**, so `PARAGRAPH_BREAK` never matches, the whole page is one
+paragraph, and anything over `MAX_ATOM` fell through to `hard_cut()`.
+
+| page | before | after |
+|---|---|---|
+| `nabil-general-savings` | chunk 1 ended at `Download application form ( Account Opening Form (individuals) .`; the two sub-steps were in chunk 2 | chunk 1 holds the whole unit — `How To Apply`, the "either of the procedures" lead-in, all three alternatives, **and** both nested sub-steps |
+| `AppleBNPL` | one chunk held the `Non Pre Approved Customers` heading *and* a Step 4 line from the other list | each piece repeats its own heading: `How to avail Apple BNPL Scheme? Pre Approved Customers` / `… Non Pre Approved Customers`, split between top-level steps |
+
+Heading detection takes up to two lines above a list and accepts a colon
+ending at any length. That allowance is load-bearing: the sentence that tells
+a reader the savings options are *alternatives* — "you just have to follow
+either of the procedures mentioned below:" — is 99 characters, and a tighter
+limit drops it.
+
+Scope: **93 of 154 pages re-chunk, every one of them a page with lists.** All
+4 table-only pages and all 54 pages with neither lists nor tables are
+byte-identical, so the table logic and the prose path are untouched.
+556 → 557 page chunks.
+
+### Prediction, written before the eval run
+
+Incumbent is the 767-chunk index at R@1 36/46 0.783, R@3 40/46 0.870,
+R@5 43/46 0.935, MRR@5 0.841.
+
+| metric | predicted | accept range |
+|---|---:|---|
+| recall@1 | 0.783 (36/46) | 34-38 |
+| recall@3 | 0.870 (40/46) | 38-42 |
+| recall@5 | 0.935 (43/46) | 42-45 |
+| MRR@5 | 0.845 | 0.80-0.88 |
+
+**Predicting no material change, which is a weaker claim than it sounds.** 93
+of 154 pages move their chunk boundaries, so a lot is in motion; but 33 of the
+46 ground-truth hits are FAQ pairs, which bypass the chunker entirely and
+cannot move. The 13 page-answered questions are where any movement will come
+from.
+
+The honest expectation is **churn of one or two questions in each direction
+with no net gain**, exactly as Phases 7e and 7f produced. The mechanism that
+would help — a list and its heading now arriving in one piece — makes a chunk
+a better *answer*, not obviously a better *retrieval target*: a chunk that
+gained a heading and six items also gained words that dilute its embedding.
+Phase 7f is the precedent: it did precisely what it was designed to do for
+answer quality and moved recall@5 down one.
+
+The named risk is q36 again — the housing-loan prepayment question, answered
+at rank 1 from a page with both lists and a table, which is the category where
+13 of 13 pages re-chunked.
+
+**Stopping rule:** reject if recall@5 drops below 42/46.
