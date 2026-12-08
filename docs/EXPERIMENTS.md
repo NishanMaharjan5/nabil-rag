@@ -2815,3 +2815,95 @@ requirement that is in no passage (see Known issues).
 
 All six gave one identical answer across their three rounds, so the
 call-order sensitivity seen in Phase 7i did not appear here.
+
+## Phase 8 — hosted models on Groq
+
+The question this project has deferred since Phase 5 for want of a
+credential: does a free local 7B model plus good retrieval hold up against
+bigger hosted ones? A Groq key makes it testable on the free tier. Retrieval,
+the gate's prompt and the answer prompt are unchanged; only the model behind
+them moves.
+
+### What this key can use
+
+`GET /openai/v1/models` lists eleven active models. Three are general chat
+models that could do this job:
+
+| model | size | context | strict JSON schema |
+|---|---|---:|:--:|
+| `openai/gpt-oss-120b` | large | 131,072 | yes |
+| `openai/gpt-oss-20b` | mid | 131,072 | yes |
+| `qwen/qwen3.8-27b` | mid | 131,072 | yes, but see below |
+
+The rest are speech (`whisper-*`, `orpheus-*`), prompt-injection guards
+(`llama-prompt-guard-*`), a safety classifier (`gpt-oss-safeguard-20b`) and an
+Arabic-first 7B with a 4K context (`allam-2-7b`).
+
+### The free-tier limits, and how sure we are of them
+
+| model | requests/min | requests/day | tokens/min | tokens/day |
+|---|---:|---:|---:|---:|
+| `openai/gpt-oss-120b` | 30 | **1,000** ✓ | **8,000** ✓ | 200,000 |
+| `openai/gpt-oss-20b` | 30 | **1,000** ✓ | **8,000** ✓ | 200,000 |
+| `qwen/qwen3.8-27b` | 30 | **1,000** ✓ | **8,000** ✓ | 200,000 |
+
+**✓ = confirmed for this key** from Groq's response headers on a live call —
+`x-ratelimit-limit-requests` and `x-ratelimit-limit-tokens`, which Groq's docs
+say always mean per-day requests and per-minute tokens. The request bucket's
+reset of 1m26.4s is 86,400 s / 1,000, a clean per-day refill.
+
+**Tokens per day is not confirmed.** It is not in any header. Groq's
+rate-limits page was read, but the table that loaded is labelled the
+*Developer* plan's base limits and the free-tier tab did not render, so
+200,000 is the Developer figure. It matches this key everywhere it can be
+checked, which makes it likely — not established. The client is built not to
+need it: progress is saved after every question and a daily-limit 429 stops
+the run cleanly with a resume command, so a lower real figure costs a day,
+not a run.
+
+Limits are per model, so two candidates draw on two separate daily budgets.
+
+### Candidates: gpt-oss-20b and gpt-oss-120b
+
+**One mid-size, one large, from the same family**, so the comparison between
+them isolates scale. Both returned valid strict JSON for a real gate prompt at
+both the local 192-token cap and the hosted 1,024. `qwen/qwen3.8-27b` is the
+obvious alternative — it is the local model's own family, four times the size —
+and was not chosen because it returned `HTTP 400: Failed to generate JSON` on
+a real gate prompt at the 192 cap. It recovered at 1,024, but a model that
+fails structured output under a cap the others survive is the riskier gate.
+
+The gpt-oss models are reasoning models: they spend output tokens on hidden
+reasoning before writing the answer, and Groq bills those tokens against the
+limits. They run at Groq's default reasoning effort, which is the model as
+served; `low` would have cut their output tokens by about 40% and was not
+used, because that changes the model being compared.
+
+### Tokens needed, and the schedule
+
+Measured on a real question through the real prompts, at default settings:
+
+| model | gate (in/out) | answer (in/out) | answered question | refused question |
+|---|---:|---:|---:|---:|
+| `openai/gpt-oss-20b` | 1,327 / 120 | 1,451 / 192 | ~3,100 | ~1,450 |
+| `openai/gpt-oss-120b` | 1,327 / 136 | 1,451 / 488 | ~3,400 | ~1,460 |
+
+A live end-to-end question on gpt-oss-20b used **3,116 tokens**, matching.
+
+Each candidate runs the full frozen 50 once — gate plus generation — which is
+also what produces the 25 answers for the hand-grade sheet, so the sheet needs
+no separate run. Worst case, every answerable question answered:
+
+| model | 46 × answered + 4 × refused | +15% margin | already used today | vs 200K/day |
+|---|---:|---:|---:|---|
+| `openai/gpt-oss-20b` | 148,400 | 170,700 | ~9,300 | fits |
+| `openai/gpt-oss-120b` | 162,200 | 186,500 | ~7,800 | **fits, narrowly** |
+
+At 8,000 tokens per minute either run is paced to about 2.5 questions a minute
+— roughly 20 minutes each, run one after the other.
+
+**Schedule.** Day 1: gpt-oss-20b in full, then gpt-oss-120b. The 120b run is
+projected to finish inside its daily budget with ~6,000 tokens to spare. If it
+does not — the margin is thin and the daily figure is unconfirmed — it stops
+cleanly on the 429, its progress is saved, and it finishes the next day with
+`--resume`. No question is cut either way.
