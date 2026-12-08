@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import answer as pipeline                                        # noqa: E402
 import chunk as chunker                                          # noqa: E402
 import crawl                                                     # noqa: E402
+from display import clean_snippet                               # noqa: E402
 
 
 def extract_body(html):
@@ -234,3 +235,42 @@ def test_valid_and_invalid_numbers_in_one_sentence():
 def test_an_answer_citing_nothing_yields_no_sources():
     text, mapping, sources, bad = pipeline.map_citations("No citation here.", HITS)
     assert (mapping, sources, bad) == ({}, [], [])
+
+
+# --- source-card snippets (display only) -------------------------------------
+
+NL = "\n"
+
+
+def test_a_heading_the_next_line_repeats_is_dropped():
+    """The extractor emits "Nabil Instant Gold Loan" then "Nabil Instant Gold
+    Loan provides...", which a card shows as a stutter."""
+    text = "Nabil Instant Gold Loan" + NL + "Nabil Instant Gold Loan provides funds."
+    assert clean_snippet(text) == "Nabil Instant Gold Loan provides funds."
+
+
+def test_a_heading_that_is_the_subject_of_the_next_line_is_kept():
+    """Caught while writing this: the Dhukka page splits its first sentence
+    across two lines, and dropping the 'title' line left a snippet starting
+    "is a convenient gold loan facility" -- a sentence with no subject."""
+    text = ("Nabil Dhukka Sun Kharid Karja" + NL + "Nabil Dhukka Sun Kharid Karja"
+            + NL + "is a convenient gold loan facility.")
+    got = clean_snippet(text, title="Loan to Buy Gold - Nabil Dhukka Sun Kharid Karja")
+    assert got == "Nabil Dhukka Sun Kharid Karja is a convenient gold loan facility."
+
+
+def test_navigation_lines_and_parenthesised_links_are_stripped():
+    text = ("Open an account online ( Click here )" + NL + "Learn More" + NL
+            + "Quick View" + NL + "The fee is NPR 200.")
+    assert clean_snippet(text) == "Open an account online The fee is NPR 200."
+
+
+def test_navigation_words_mid_sentence_are_left_alone():
+    """Cutting "click here" out of a sentence breaks it."""
+    text = "To apply, please click here and fill the form."
+    assert clean_snippet(text) == text
+
+
+def test_snippets_are_cut_to_length_with_an_ellipsis():
+    got = clean_snippet("word " * 100, limit=40)
+    assert len(got) == 41 and got.endswith("…")

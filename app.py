@@ -42,6 +42,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 import answer as pipeline
+from display import clean_snippet
 import search as retrieval
 from embed import load_model
 from search import load_index, search
@@ -118,6 +119,9 @@ def retrieved_urls(hits):
     return urls
 
 
+# Page furniture the extractor keeps because it is real text on the page, and
+# which only wastes the two lines a card has. Display only: the passage the
+# model reads, and everything measured, are untouched.
 def source_cards(hits):
     """What the page shows per passage while the gate is still thinking.
 
@@ -128,13 +132,13 @@ def source_cards(hits):
     """
     cards = []
     for n, (score, m) in enumerate(hits, 1):
-        text = " ".join(m["text"].split())
+        title = m.get("title") or m["url"].rsplit("/", 1)[-1]
         cards.append({
             "n": n,
             "url": m["url"],
-            "title": m.get("title") or m["url"].rsplit("/", 1)[-1],
+            "title": title,
             "path": "/" + m["url"].split("//", 1)[-1].split("/", 1)[-1],
-            "snippet": text[:180] + ("…" if len(text) > 180 else ""),
+            "snippet": clean_snippet(m["text"], title),
         })
     return cards
 
