@@ -204,6 +204,11 @@ HITS = [(0.9, {"url": f"https://www.nabilbank.com/p{i}", "title": "t", "text": "
     ("According to passage 4 you need ID.", "According to [4] you need ID."),
     ("See passages 2 and 3.", "See [2][3]."),
     ("[Passage 5] says so.", "[5] says so."),
+    # gpt-oss on Groq: full-width brackets, sometimes with a locator
+    ("The fee is NPR 200【1】.", "The fee is NPR 200[1]."),
+    ("Within 1 hour【1】【2】.", "Within 1 hour[1][2]."),
+    ("Collateral-free【4†L3-L5】.", "Collateral-free[4]."),
+    ("Both【2、3】.", "Both[2][3]."),
 ])
 def test_citation_variants_normalise_to_bracketed_numbers(written, expected):
     assert pipeline.normalise_citations(written) == expected

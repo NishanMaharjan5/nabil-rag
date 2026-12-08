@@ -470,11 +470,19 @@ PROSE_VARIANT = re.compile(
 CITE_MARKER = re.compile(r"\[(\d+)\]")
 
 
+# gpt-oss on Groq cites with full-width lenticular brackets -- 【1】, and in
+# its browsing format 【1†L5-L9】 -- not [1]. Unmapped, 8 of its 23 answered
+# questions looked uncited: the API reported no sources and the page printed
+# the brackets raw. The local model never emits them.
+FULLWIDTH_CITE = re.compile(r"【\s*(\d+(?:\s*[,、]\s*\d+)*)(?:†[^】]*)?\s*】")
+
+
 def normalise_citations(text):
-    """Rewrite every citation variant the model produces into [n] form."""
+    """Rewrite every citation variant the models produce into [n] form."""
     def brackets(match):
         nums = re.findall(r"\d+", match.group(1))
         return "".join(f"[{n}]" for n in nums)
+    text = FULLWIDTH_CITE.sub(brackets, text)
     return PROSE_VARIANT.sub(brackets, CITE_VARIANT.sub(brackets, text))
 
 
