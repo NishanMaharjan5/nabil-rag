@@ -358,3 +358,16 @@ def test_other_http_errors_report_groqs_message_without_the_key(groq):
         pipeline.call_groq("qwen/qwen3.8-27b", "s", "p")
     assert "Failed to generate JSON" in str(info.value)
     assert FAKE_KEY not in str(info.value)
+
+
+def test_a_server_side_schema_failure_becomes_a_counted_abstention(groq, monkeypatch):
+    """Groq validates strict JSON itself and answers 400. That is the same
+    event as a local parse failure, so the gate abstains and counts it."""
+    groq(FakeResponse(400, {"error": {"message": "Failed to validate JSON.",
+                                      "code": "json_validate_failed",
+                                      "failed_generation": '{"answers_question": "yes"'}}))
+    monkeypatch.setattr(pipeline, "MODEL", "groq:openai/gpt-oss-20b")
+    verdict, _, _ = pipeline.gate("q", "passages")
+    assert verdict["answers_question"] is False
+    assert verdict["parse_failed"] is True
+    assert verdict["raw"].startswith('{"answers_question"')

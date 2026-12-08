@@ -256,6 +256,20 @@ GROQ_MAX_RETRIES = 6
 _groq_budget = {"remaining_tokens": None, "reset_at": 0.0}
 
 
+class StructuredOutputFailed(RuntimeError):
+    """Groq rejected the model's output for not matching the strict schema.
+
+    Locally a schema failure arrives as malformed text and json.loads fails;
+    on Groq the server validates and answers HTTP 400 instead. It is the same
+    event, so gate() treats it the same way: counted as a parse failure, never
+    retried, and the gate abstains. Carries the rejected output for the record.
+    """
+
+    def __init__(self, message, failed_generation=""):
+        super().__init__(message)
+        self.failed_generation = failed_generation
+
+
 class RateLimited(RuntimeError):
     """Groq refused with 429 and the wait is too long to sit through.
 
@@ -336,6 +350,15 @@ def call_groq(model, system, prompt, schema=None, max_tokens=None):
         time.sleep(wait)
 
     if not response.ok:
+        try:
+            err = response.json().get("error", {})
+        except ValueError:
+            err = {}
+        if schema and response.status_code == 400 and err.get("code") in (
+                "json_validate_failed", "json_generate_failed"):
+            raise StructuredOutputFailed(
+                f"{model} output failed the strict schema: {err.get('message', '')}",
+                err.get("failed_generation") or "")
         raise RuntimeError(f"Groq returned HTTP {response.status_code} for "
                            f"{model}: {_groq_error_text(response)}")
     data = response.json()
@@ -396,9 +419,16 @@ def gate(question, passages):
               f"Do these passages contain the answer?")
     cap = (GATE_MAX_TOKENS_HOSTED if MODEL.startswith("groq:")
            else GATE_MAX_TOKENS)
-    (text, usage, seconds), name = call_model(
-        GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
-        max_tokens=cap)
+    try:
+        (text, usage, seconds), name = call_model(
+            GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
+            max_tokens=cap)
+    except StructuredOutputFailed as e:
+        # same rule as a local parse failure: counted, not retried, abstain
+        return ({"answers_question": False, "parse_failed": True,
+                 "raw": e.failed_generation[:300],
+                 "reason": f"gate output failed the schema ({e})"},
+                Usage(), 0.0)
     try:
         verdict = json.loads(text)
     except json.JSONDecodeError as e:
