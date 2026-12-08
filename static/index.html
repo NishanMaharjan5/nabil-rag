@@ -248,9 +248,15 @@
 </main>
 
 <script>
+// Every chip is a question whose answer was checked fact by fact against the
+// passages it cites, three times, run round-robin so each run followed a
+// different question. "what documents do i need to open an account" was
+// removed: it drew its document list from a sibling product's page and
+// stated a requirement no passage contains. The refusal chip is deliberate --
+// declining is the behaviour this system is built around.
 const EXAMPLES = [
   "can i get a loan against my gold",
-  "what documents do i need to open an account",
+  "does foneloan cost anything extra",
   "can i buy bitcoin through nabil",
 ];
 

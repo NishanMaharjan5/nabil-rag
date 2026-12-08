@@ -2791,3 +2791,27 @@ machine" was hand-graded *correct* as a refusal in round 2 — the POS passages
 confirm the service and give no price, so the eval set's label and the hand
 grade disagree about whether it is answerable. The README now quotes the
 current figure.
+
+## Demo chips, verified
+
+The example chips on the demo page are the questions a viewer is most likely
+to click, so each one was run three times — round-robin across six
+candidates, so every run followed a different question, after Phase 7i showed
+that the preceding call can nudge a token — and every fact and citation was
+checked against the passage it cites.
+
+| candidate | answers across 3 runs | verdict |
+|---|:--:|---|
+| can i get a loan against my gold | 1 | **kept.** Instant Gold Loan, funds within 1 hour of loan approval, up to 70% of fair market value, citizenship copy, photo, and an invoice above Rs. 1 million — all on the cited page |
+| does foneloan cost anything extra | 1 | **kept.** Processing fee, interest on principal until maturity, daily interest after maturity until settled, late fee when overdue — the four charges verbatim from the cited FAQ |
+| is any security needed for foneloan | 1 | clean — "a collateral free loan", verbatim — kept as an alternate |
+| can i buy bitcoin through nabil | 1 (refused) | **kept.** Refused all three times |
+| what is the swift code of nabil bank | 1 | **rejected, strictly.** `NARBNPKA` is verbatim on the cited contact page, but the answer says "Nabil Bank **Limited**", and the cited chunk — titled "Contact Us" — never names the bank. A naming flourish rather than a wrong figure, and it fails a fully-clean bar |
+| what time do branches shut on weekdays | 1 | **rejected.** Says branches "shut at 04:00 PM for Evening Counter"; the page gives the Evening Counter as 04:30–05:30 PM, and the 01:00 PM it calls regular hours is the holiday counter |
+
+"what documents do i need to open an account" was removed from the chips: it
+draws its document list from a sibling product's page and states a
+requirement that is in no passage (see Known issues).
+
+All six gave one identical answer across their three rounds, so the
+call-order sensitivity seen in Phase 7i did not appear here.
