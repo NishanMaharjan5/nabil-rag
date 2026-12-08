@@ -18,6 +18,8 @@ data/*
 !data/hand_grade_sheet.md
 !data/hand_grade_sheet_v2.md
 !data/hand_grade_sheet_v2.json
+!data/hand_grade_sheet_v3.md
+!data/hand_grade_sheet_v3.json
 !data/hand_grades.json
 !data/hand_grades_v2.json
 !data/answers_v3_citations.json
