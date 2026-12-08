@@ -15,7 +15,7 @@ the five pages retrieval found shown as cards beneath it.](docs/demo.png)
 *Each numbered chip is a citation the server resolved to that passage's own
 URL; hovering one highlights its source card. The cards appear about a second
 in, while the model is still deciding whether they answer the question at all.
-Captured warm on the current 768-chunk index: 16.6 s. The
+Captured warm on the current 768-chunk index: 23.2 s. The
 [empty page](docs/demo-empty.png) and a [refusal](docs/demo-refusal.png) are
 captured too.*
 
