@@ -29,6 +29,7 @@ Two notes on honesty, both visible in the response:
   calls are ~25 seconds.
 """
 
+import asyncio
 import json
 import os
 import re
@@ -159,6 +160,22 @@ def hold_the_model():
             detail="The local model is still busy with another question.")
 
 
+def wait_for_model(cancel):
+    """Acquire MODEL_LOCK, giving up the moment the client has gone.
+
+    Polls rather than blocking for the whole timeout, so a queued request
+    whose browser tab was closed does not later run a full pipeline for
+    nobody while everyone behind it waits.
+    """
+    deadline = time.monotonic() + LOCK_TIMEOUT_SECONDS
+    while time.monotonic() < deadline:
+        if MODEL_LOCK.acquire(timeout=0.25):
+            return True
+        if cancel.is_set():
+            return False
+    return False
+
+
 @app.get("/health")
 def health():
     # `retrieval` is reported because dense and hybrid are both shipped and
@@ -166,7 +183,10 @@ def health():
     # running makes "confirm the mode" a matter of trusting whoever started it.
     return {"ok": bool(STATE), "model": pipeline.MODEL,
             "retrieval": retrieval.RETRIEVAL_MODE,
-            "chunks": len(STATE.get("meta", []))}
+            "chunks": len(STATE.get("meta", [])),
+            # whether a question holds the model right now; the disconnect
+            # test watches this fall after a client goes away
+            "busy": MODEL_LOCK.locked()}
 
 
 @app.get("/")
@@ -212,77 +232,134 @@ def sse(event, payload):
     return f"event: {event}\ndata: {json.dumps(payload)}\n\n"
 
 
+def run_pipeline(question, cancel, emit):
+    """One question, start to finish, on a worker thread.
+
+    This thread owns MODEL_LOCK for exactly one run and releases it in its own
+    `finally`. That is the fix. The previous version ran the pipeline inside a
+    sync generator that Starlette drove from a threadpool, and released the
+    lock in the generator's `finally` -- which only runs when the generator is
+    finished or closed. When a browser disconnected while the gate was running,
+    the generator was left suspended and never closed, the lock was never
+    released, and every later question got a 503 after 180 seconds until the
+    server was restarted. Reproduced before fixing: one stream abandoned right
+    after the "retrieved" event wedged the server permanently.
+
+    `cancel` is set when the client goes away. Generation checks it on every
+    streamed chunk and abandons the request, which closes the connection to
+    Ollama so it stops work too. The gate is not interruptible -- it keeps its
+    exact measured call -- so a client leaving during the gate is noticed when
+    the gate returns, at most GATE_MAX_TOKENS later, and generation never
+    starts.
+    """
+    if not wait_for_model(cancel):
+        if not cancel.is_set():
+            emit("error", {"message": "The local model is still busy "
+                                      "with another question."})
+        emit(None, None)
+        return
+    try:
+        t_start = time.perf_counter()
+        hits, retrieval_seconds = retrieve(question)
+        if cancel.is_set():
+            raise pipeline.Cancelled()
+        emit("retrieved", {"ms": round(retrieval_seconds * 1000),
+                           "count": len(hits),
+                           "urls": retrieved_urls(hits),
+                           "cards": source_cards(hits)})
+
+        passages = pipeline.format_passages(hits)
+        # the gate keeps its exact measured call and cannot be interrupted;
+        # a client that leaves during it is noticed the moment it returns,
+        # before any generation starts
+        verdict, _, gate_seconds = pipeline.gate(question, passages)
+        if cancel.is_set():
+            raise pipeline.Cancelled()
+        answered = bool(verdict.get("answers_question"))
+        emit("gate", {"answered": answered,
+                      "ms": round(gate_seconds * 1000),
+                      "reason": verdict.get("reason", "")})
+
+        if not answered:
+            emit("done", {
+                "answered": False, "answer": pipeline.DECLINE,
+                "sources": [], "sources_cited": False,
+                "citations": {}, "out_of_range": [],
+                "latency_ms": round((time.perf_counter() - t_start) * 1000),
+                "timings_ms": {"retrieval": round(retrieval_seconds * 1000),
+                               "gate": round(gate_seconds * 1000),
+                               "generation": 0}})
+            return
+
+        text, generation_seconds = "", 0.0
+        for event in pipeline.generate_stream(question, passages,
+                                              cancel=cancel):
+            if "delta" in event:
+                text += event["delta"]
+                emit("delta", {"text": event["delta"]})
+            else:
+                generation_seconds = event["done"]["seconds"]
+        text, sources, cited, citations, bad = resolve(text, hits)
+        emit("done", {
+            "answered": True, "answer": text.strip(),
+            "sources": sources, "sources_cited": cited,
+            "citations": citations, "out_of_range": bad,
+            "latency_ms": round((time.perf_counter() - t_start) * 1000),
+            "timings_ms": {"retrieval": round(retrieval_seconds * 1000),
+                           "gate": round(gate_seconds * 1000),
+                           "generation": round(generation_seconds * 1000)}})
+    except pipeline.Cancelled:
+        pass                        # nobody is listening any more
+    except Exception as e:          # noqa: BLE001
+        # The page needs to be told, not left spinning. For the usual failure
+        # -- Ollama not running -- the exception text says exactly that.
+        emit("error", {"message": f"{type(e).__name__}: {e}"})
+    finally:
+        MODEL_LOCK.release()
+        emit(None, None)
+
+
 @app.post("/ask/stream")
-def ask_stream(body: Question):
+async def ask_stream(body: Question):
     """The same three steps, reported as they happen.
 
-    Retrieval and the gate have to finish before a word can be written — the
-    gate's whole job is to decide whether to write one — so the page gets a
-    step-by-step status for the first ~12 seconds and the answer token by
-    token after that. Only generation streams; nothing else could.
+    Retrieval and the gate have to finish before a word can be written -- the
+    gate's whole job is to decide whether to write one -- so the page gets a
+    step-by-step status first and the answer token by token after that.
+
+    The pipeline runs on its own thread and pushes events onto a queue; this
+    coroutine only relays them. When the client disconnects, Starlette cancels
+    the coroutine, and its `finally` sets `cancel`, which stops the model call
+    on the worker at the next chunk. Because the worker never waits on the
+    client, a browser that stops reading without closing cannot hold the model
+    either: the run finishes, the lock is released, and the events are dropped.
     """
     question = body.question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="The question is empty.")
 
-    def events():
-        # Not hold_the_model(): a stream is already open, so a busy model has
-        # to be reported as an event, and the release below must not run on a
-        # lock that was never taken.
-        if not MODEL_LOCK.acquire(timeout=LOCK_TIMEOUT_SECONDS):
-            yield sse("error", {"message": "The local model is still busy "
-                                           "with another question."})
-            return
+    loop = asyncio.get_running_loop()
+    queue = asyncio.Queue()
+    cancel = threading.Event()
+
+    def emit(name, payload):
         try:
-            t_start = time.perf_counter()
-            hits, retrieval_seconds = retrieve(question)
-            # the URLs go out now, in order, so the page can resolve [n] as
-            # the answer streams instead of waiting for the done event
-            yield sse("retrieved", {"ms": round(retrieval_seconds * 1000),
-                                    "count": len(hits),
-                                    "urls": retrieved_urls(hits),
-                                    "cards": source_cards(hits)})
+            loop.call_soon_threadsafe(queue.put_nowait, (name, payload))
+        except RuntimeError:
+            pass                    # the event loop is shutting down
 
-            passages = pipeline.format_passages(hits)
-            verdict, _, gate_seconds = pipeline.gate(question, passages)
-            answered = bool(verdict.get("answers_question"))
-            yield sse("gate", {"answered": answered,
-                               "ms": round(gate_seconds * 1000),
-                               "reason": verdict.get("reason", "")})
-
-            if not answered:
-                yield sse("done", {
-                    "answered": False, "answer": pipeline.DECLINE,
-                    "sources": [], "sources_cited": False,
-                    "latency_ms": round((time.perf_counter() - t_start) * 1000),
-                    "timings_ms": {"retrieval": round(retrieval_seconds * 1000),
-                                   "gate": round(gate_seconds * 1000),
-                                   "generation": 0}})
-                return
-
-            text, generation_seconds = "", 0.0
-            for event in pipeline.generate_stream(question, passages):
-                if "delta" in event:
-                    text += event["delta"]
-                    yield sse("delta", {"text": event["delta"]})
-                else:
-                    generation_seconds = event["done"]["seconds"]
-            text, sources, cited, citations, bad = resolve(text, hits)
-            yield sse("done", {
-                "answered": True, "answer": text.strip(),
-                "sources": sources, "sources_cited": cited,
-                "citations": citations, "out_of_range": bad,
-                "latency_ms": round((time.perf_counter() - t_start) * 1000),
-                "timings_ms": {"retrieval": round(retrieval_seconds * 1000),
-                               "gate": round(gate_seconds * 1000),
-                               "generation": round(generation_seconds * 1000)}})
-        except Exception as e:                      # noqa: BLE001
-            # The page needs to be told, not left spinning. The message is the
-            # exception's class and text, which for the usual failure (Ollama
-            # not running) says exactly that.
-            yield sse("error", {"message": f"{type(e).__name__}: {e}"})
+    async def events():
+        loop.run_in_executor(None, run_pipeline, question, cancel, emit)
+        try:
+            while True:
+                name, payload = await queue.get()
+                if name is None:
+                    break
+                yield sse(name, payload)
         finally:
-            MODEL_LOCK.release()
+            # runs on normal completion, and when the client disconnects and
+            # Starlette cancels this generator -- either way, stop the worker
+            cancel.set()
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache",

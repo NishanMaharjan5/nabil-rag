@@ -251,6 +251,27 @@ def format_passages(hits):
     return "\n\n".join(blocks)
 
 
+class Cancelled(Exception):
+    """The caller went away and asked for the model call to stop.
+
+    Only generation is cancellable mid-call; it already streamed, so a check
+    between chunks cannot change a token. The gate is not cancellable: doing
+    that means streaming its request, and the gate is the measured component
+    of this pipeline, so it keeps its exact call. A client that leaves during
+    the gate waits out at most GATE_MAX_TOKENS of it before the model is
+    released.
+
+    Streaming the gate was tried and measured, and was not shown to change its
+    output: six alternating blocking and streamed calls on one question gave
+    one identical answer. An earlier comparison did show one differing phrase,
+    but it traced to call ORDER, not transport -- the blocking call had run
+    straight after a different question. Temperature 0 is reproducible for
+    back-to-back identical calls; Ollama's cache state from the preceding call
+    can still nudge a token. Keeping the exact call is the smaller change, not
+    a correction of a measured difference.
+    """
+
+
 def gate(question, passages):
     prompt = (f"Customer question: {question}\n\n"
               f"Retrieved passages:\n\n{passages}\n\n"
@@ -341,7 +362,7 @@ def generate(question, passages):
     return text.strip(), usage, seconds
 
 
-def generate_stream(question, passages):
+def generate_stream(question, passages, cancel=None):
     """Yield {"delta": text} as the answer is produced, then {"done": {...}}.
 
     Only the Ollama backend streams; any other provider falls back to the
@@ -375,6 +396,10 @@ def generate_stream(question, passages):
                        stream=True, timeout=300) as r:
         r.raise_for_status()
         for line in r.iter_lines():
+            # checked on every chunk; raising inside the with-block closes the
+            # connection, and Ollama stops generating for a client that left
+            if cancel is not None and cancel.is_set():
+                raise Cancelled()
             if not line:
                 continue
             event = json.loads(line)
