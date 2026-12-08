@@ -2960,3 +2960,82 @@ seeing the numbers: **the winner is the one with fewer false abstentions; a
 tie goes to lower median total latency.** The winner's 25 answers go to a
 fresh blind hand-grade sheet. The default model does not change until those
 grades exist.
+
+### Result: both hold every correct abstention, and the 120b wins on a technicality that matters
+
+The frozen 50, same 768-chunk index, same retrieval, same prompts:
+
+| | local qwen2.5:7b | gpt-oss-20b | gpt-oss-120b |
+|---|---:|---:|---:|
+| correct abstentions | 4 / 4 | **4 / 4** | **4 / 4** |
+| false abstentions | 10 / 46 (21.7%) | **7 / 46 (15.2%)** † | **6 / 46 (13.0%)** |
+| gate schema failures | 0 / 50 | **1 / 50** † | 0 / 50 |
+| median gate latency | 13.81 s | 0.71 s | 1.01 s |
+| median total latency | 24.44 s | **1.89 s** | 2.70 s |
+| median total, 25 sheet questions | 29.46 s | 2.02 s | 2.80 s |
+| tokens for the run | — | 128,225 | 127,474 |
+
+**Neither candidate trips the stopping rule.** Both refuse all four
+unanswerable questions, including q47 (bitcoin) and q49 (credit score), the
+two that broke in Phase 7i.
+
+† **gpt-oss-20b's q31 is counted as a schema failure, and that decides the
+winner.** Its first attempt at q31 was rejected by Groq's server-side schema
+validation (`HTTP 400: Failed to validate JSON`). The client had no path for
+that, so the run stopped with q01–q30 saved; the fix (`e2e7d4f`) maps it to
+the gate's parse-failure path, and `--resume` re-ran q31, which then parsed and
+answered. This project's rule since Phase 5 is that a gate output failing its
+schema is counted and never retried — so the first attempt is the
+measurement: a parse failure, an abstention, **7/46**. Read leniently, taking
+the re-run, it would be 6/46, a tie with the 120b, and the 20b would win on
+latency under the pre-registered tie-break. **Applying the rule strictly, the
+120b wins.** The re-run is noted rather than hidden because it is exactly the
+kind of retry the rule exists to keep out of the numbers.
+
+| prediction | gpt-oss-20b | gpt-oss-120b |
+|---|---|---|
+| 4/4 correct abstentions | **right** | **right** |
+| false abstentions: 6 (3–9) / 5 (2–8) | 7 — inside | 6 — inside |
+| median gate 0.7 s / 0.8 s (0.3–3) | 0.71 s — right | 1.01 s — inside |
+| median total 3.0 s / 3.5 s (1.5–8) | 1.89 s — inside | 2.70 s — inside |
+| floor set by retrieval: q41 and q02 stay refused | both refused | both refused |
+
+**Latency fell by about ninefold to twelvefold**, from 24.4 s to 1.9–2.7 s a
+question; most of what remains is the 0.7 s of reranking on the laptop.
+
+### Every changed decision
+
+Ten decisions changed for each candidate against the local model, and they
+are nearly the same ten. **Seven local refusals now answered, by both:**
+
+| qid | question | the hosted gate's reason |
+|---|---|---|
+| q04 | how much per payment on corporatepay | passage 2 lists the per-payment fee ranges |
+| q06 | when does interest get added to my savings | passage 1: interest accrues once open, active and funded |
+| q08 | will nabil take a cut on top of my convera transfer | passage 2: no additional charges |
+| q10 | what papers to submit for a swipe machine signup | passage 2: an account and a signed, sealed POS agreement |
+| q24 | requirements for starting an acc on the website | passage 2 lists the KYC documents |
+| q31 | do i get free life cover with my savings | "free insurance benefits" (20b, on the re-run) / "free term life insurance" on some products (120b) |
+| q39 | todays dollar buying rate at nabil | passage 1: USD cash buy 147.86 |
+
+**Local answers now refused, by both:**
+
+| qid | question | the hosted gate's reason |
+|---|---|---|
+| q09 | what id do i need to bring to start a new acount | no passage names the specific ID — the round-2 hand grade called the same refusal *correct* |
+| q23 | which acounts dont need a branch visit | no passage lists account types usable without a branch visit |
+
+**And one each, different:** gpt-oss-20b refuses q25 "im not nepali can i still
+bank with nabil" (no passage says a non-Nepali can open an account);
+gpt-oss-120b refuses q27 "sending money home to my nabil acount from overseas"
+(no passage explains it).
+
+Two cautions before reading these as wins. First, an answered question is not
+a correct one — q31's reasons already differ between the two models about what
+the passages actually say, and that is what hand grading is for. Second,
+**three of the new refusals (q09, q23, q25/q27) are on questions the local
+model answered**, and q09's refusal was hand-graded correct in round 2: the
+hosted models are not simply more willing, they are differently strict.
+
+The q02 and q41 floor held as predicted: both models refuse both, for the
+retrieval reasons named in advance.
