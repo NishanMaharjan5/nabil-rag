@@ -274,3 +274,87 @@ def test_navigation_words_mid_sentence_are_left_alone():
 def test_snippets_are_cut_to_length_with_an_ellipsis():
     got = clean_snippet("word " * 100, limit=40)
     assert len(got) == 41 and got.endswith("…")
+
+
+# --- the Groq provider: rate limits, without touching the network -----------
+
+class FakeResponse:
+    def __init__(self, status, body=None, headers=None):
+        self.status_code = status
+        self.ok = 200 <= status < 300
+        self._body = body or {}
+        self.headers = headers or {}
+        self.text = str(self._body)
+
+    def json(self):
+        return self._body
+
+
+OK_BODY = {"choices": [{"message": {"content": '{"answers_question": true, '
+                                               '"reason": "r"}'}}],
+           "usage": {"prompt_tokens": 1200, "completion_tokens": 60}}
+FAKE_KEY = "gsk_test_value_that_must_never_be_printed"
+
+
+@pytest.fixture
+def groq(monkeypatch):
+    """call_groq with a fake key, no sleeping, and a scripted requests.post."""
+    import requests
+    monkeypatch.setenv("GROQ_API_KEY", FAKE_KEY)
+    monkeypatch.setattr(pipeline.time, "sleep", lambda s: None)
+    pipeline._groq_budget.update(remaining_tokens=None, reset_at=0.0)
+    calls = []
+
+    def script(*responses):
+        queue = list(responses)
+
+        def post(url, json=None, headers=None, timeout=None):
+            calls.append({"json": json, "headers": headers})
+            return queue.pop(0)
+        monkeypatch.setattr(requests, "post", post)
+        return calls
+    return script
+
+
+def test_a_per_minute_429_is_waited_out_and_retried(groq):
+    calls = groq(FakeResponse(429, {"error": {"message": "TPM limit"}},
+                              {"retry-after": "3"}),
+                 FakeResponse(200, OK_BODY))
+    text, usage, _ = pipeline.call_groq("openai/gpt-oss-20b", "s", "p")
+    assert "answers_question" in text
+    assert (usage.input_tokens, usage.output_tokens) == (1200, 60)
+    assert len(calls) == 2
+
+
+def test_a_daily_429_stops_with_groqs_own_explanation_and_no_key(groq):
+    groq(FakeResponse(429, {"error": {"message": "Rate limit reached on "
+                                      "tokens per day (TPD): Limit 200000"}},
+                      {"retry-after": "3600"}))
+    with pytest.raises(pipeline.RateLimited) as info:
+        pipeline.call_groq("openai/gpt-oss-120b", "s", "p")
+    message = str(info.value)
+    assert "tokens per day" in message and "60 min" in message
+    assert FAKE_KEY not in message
+
+
+def test_a_schema_is_sent_as_strict_json_schema(groq):
+    calls = groq(FakeResponse(200, OK_BODY))
+    pipeline.call_groq("m", "s", "p", schema=pipeline.GATE_SCHEMA, max_tokens=1024)
+    sent = calls[0]["json"]
+    assert sent["response_format"]["type"] == "json_schema"
+    assert sent["response_format"]["json_schema"]["strict"] is True
+    assert sent["temperature"] == 0 and sent["max_completion_tokens"] == 1024
+
+
+def test_a_missing_key_names_the_variable_not_a_value(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="GROQ_API_KEY is not set"):
+        pipeline.call_groq("m", "s", "p")
+
+
+def test_other_http_errors_report_groqs_message_without_the_key(groq):
+    groq(FakeResponse(400, {"error": {"message": "Failed to generate JSON"}}))
+    with pytest.raises(RuntimeError) as info:
+        pipeline.call_groq("qwen/qwen3.8-27b", "s", "p")
+    assert "Failed to generate JSON" in str(info.value)
+    assert FAKE_KEY not in str(info.value)

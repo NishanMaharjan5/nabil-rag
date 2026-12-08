@@ -209,6 +209,9 @@ def ask(body: Question):
         prefetched = retrieve(question)
         result = pipeline.answer(question, STATE["vectors"], STATE["meta"],
                                  STATE["embedder"], prefetched=prefetched)
+    except pipeline.RateLimited as e:
+        # a hosted model's limit, said plainly -- not a 500
+        raise HTTPException(status_code=429, detail=str(e))
     finally:
         MODEL_LOCK.release()
 

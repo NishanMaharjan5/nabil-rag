@@ -29,7 +29,10 @@ import time
 #   anthropic:claude-opus-5-5     the Anthropic API (needs a credential)
 #   anthropic:claude-haiku-5-5    cheapest Anthropic model, for cost comparison
 #   ollama:qwen2.5:7b             a local model, no API key, no per-token cost
+#   groq:openai/gpt-oss-120b      a hosted model on Groq's free tier
+#                                 (needs GROQ_API_KEY in the gitignored .env)
 MODEL = "ollama:qwen2.5:7b"
+DEFAULT_MODEL = MODEL           # what --model overrides; never reassigned
 
 TOP_K = 5
 MAX_TOKENS = 1024
@@ -43,6 +46,15 @@ MAX_TOKENS = 1024
 # is the safe direction.
 GATE_MAX_TOKENS = 192
 
+# Hosted models need a larger bound, measured before setting it. On Groq,
+# qwen3.8-27b returned "HTTP 400: Failed to generate JSON" for a real gate
+# prompt at 192 and valid JSON at 1024, and the gpt-oss models spend output
+# tokens on hidden reasoning -- 103-136 of them on one easy gate call -- that
+# count against the cap. A cap that cuts the JSON off becomes a parse failure,
+# which the gate treats as an abstention, which would inflate exactly the
+# false-abstention rate being compared. The local path keeps 192 unchanged.
+GATE_MAX_TOKENS_HOSTED = 1024
+
 # Ollama unloads a model after 5 minutes idle by default, and reloading
 # qwen2.5:7b costs about 5 seconds on the next question. Holding it for 30
 # minutes spans a demo without changing a single token of output.
@@ -51,16 +63,17 @@ OLLAMA_KEEP_ALIVE = os.environ.get("OLLAMA_KEEP_ALIVE", "30m")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 
 
+KEY_NAMES = ("ANTHROPIC_API_KEY", "GROQ_API_KEY")
+
+
 def load_local_key():
-    """Read ANTHROPIC_API_KEY from a gitignored .env if it isn't in the env.
+    """Read API keys from a gitignored .env if they aren't in the environment.
 
     Needed because an `export` in one terminal doesn't reach another process.
-    The SDK also reads ~/.config/anthropic (via `ant auth login`), which is the
-    better place for a key — this is the low-friction alternative, and .env is
-    in .gitignore so the key cannot be committed by accident.
+    .env is in .gitignore so a key cannot be committed by accident, and no
+    code path in this project prints, logs or echoes a key's value -- an
+    error mentions which variable is missing, never what it contains.
     """
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
     if not os.path.exists(path):
         return
@@ -69,8 +82,9 @@ def load_local_key():
         if line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
-        if key.strip() == "ANTHROPIC_API_KEY":
-            os.environ["ANTHROPIC_API_KEY"] = value.strip().strip("\"'")
+        key = key.strip()
+        if key in KEY_NAMES and not os.environ.get(key):
+            os.environ[key] = value.strip().strip("\"'")
 
 
 load_local_key()
@@ -230,6 +244,107 @@ def call_ollama(model, system, prompt, schema=None, effort=None,
     return data["message"]["content"], usage, seconds
 
 
+GROQ_URL = os.environ.get("GROQ_URL",
+                          "https://api.groq.com/openai/v1/chat/completions")
+
+# A per-minute limit is worth waiting out mid-run; a per-day one is not.
+# Groq's retry-after on a 429 says which: seconds for tokens-per-minute, far
+# longer once the daily allowance is gone.
+GROQ_MAX_WAIT_SECONDS = 70
+GROQ_MAX_RETRIES = 6
+
+_groq_budget = {"remaining_tokens": None, "reset_at": 0.0}
+
+
+class RateLimited(RuntimeError):
+    """Groq refused with 429 and the wait is too long to sit through.
+
+    Carries Groq's own explanation -- which limit, how long until it resets --
+    so whoever sees it can act on it. Never carries the key.
+    """
+
+
+def _groq_reset_seconds(value):
+    """'7.2s', '1m26.4s', '85ms' -> seconds."""
+    total = 0.0
+    for amount, unit in re.findall(r"([\d.]+)(ms|h|m|s)", value or ""):
+        total += float(amount) * {"ms": 0.001, "s": 1, "m": 60, "h": 3600}[unit]
+    return total
+
+
+def _groq_error_text(response):
+    try:
+        return response.json().get("error", {}).get("message", "")[:300]
+    except ValueError:
+        return response.text[:300]
+
+
+def call_groq(model, system, prompt, schema=None, max_tokens=None):
+    """Groq's OpenAI-compatible chat endpoint, temperature 0.
+
+    A schema is sent as strict json_schema, which all three candidate models
+    accepted, so the gate's prompt needs no "answer in JSON" line added.
+
+    Pacing: Groq reports the tokens left in the current minute on every
+    response, and this waits for the reset rather than firing a request that
+    will be refused. A 429 anyway is waited out when its retry-after is short
+    (a per-minute limit); when it is long (the daily allowance is spent) this
+    raises RateLimited with Groq's own message instead of crashing. The time
+    reported is the successful request only -- waiting is not latency.
+    """
+    import requests
+
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("GROQ_API_KEY is not set: add it to the gitignored "
+                           ".env file, or export it")
+    body = {
+        "model": model,
+        "temperature": 0,
+        "max_completion_tokens": max_tokens or MAX_TOKENS,
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": prompt}],
+    }
+    if schema:
+        body["response_format"] = {"type": "json_schema",
+                                   "json_schema": {"name": "verdict",
+                                                   "schema": schema,
+                                                   "strict": True}}
+
+    # leave room for a ~1,500-token prompt plus its answer before asking
+    left = _groq_budget["remaining_tokens"]
+    if left is not None and left < 4000:
+        time.sleep(max(0.0, _groq_budget["reset_at"] - time.monotonic()))
+
+    for attempt in range(GROQ_MAX_RETRIES + 1):
+        t0 = time.perf_counter()
+        response = requests.post(GROQ_URL, json=body, timeout=120,
+                                 headers={"Authorization": f"Bearer {key}"})
+        seconds = time.perf_counter() - t0
+        h = response.headers
+        if "x-ratelimit-remaining-tokens" in h:
+            _groq_budget["remaining_tokens"] = int(h["x-ratelimit-remaining-tokens"])
+            _groq_budget["reset_at"] = (time.monotonic() + _groq_reset_seconds(
+                h.get("x-ratelimit-reset-tokens")))
+        if response.status_code != 429:
+            break
+        wait = float(h.get("retry-after") or 0) or 2.0
+        if wait > GROQ_MAX_WAIT_SECONDS or attempt == GROQ_MAX_RETRIES:
+            raise RateLimited(
+                f"Groq rate limit reached for {model}, and the wait is "
+                f"{wait / 60:.0f} min: {_groq_error_text(response)}")
+        time.sleep(wait)
+
+    if not response.ok:
+        raise RuntimeError(f"Groq returned HTTP {response.status_code} for "
+                           f"{model}: {_groq_error_text(response)}")
+    data = response.json()
+    text = data["choices"][0]["message"].get("content") or ""
+    u = data.get("usage", {})
+    return text, Usage(u.get("prompt_tokens", 0),
+                       u.get("completion_tokens", 0)), seconds
+
+
 def call_model(system, prompt, schema=None, effort="medium", max_tokens=None):
     provider, _, name = MODEL.partition(":")
     if provider == "anthropic":
@@ -238,6 +353,9 @@ def call_model(system, prompt, schema=None, effort="medium", max_tokens=None):
     if provider == "ollama":
         return call_ollama(name, system, prompt, schema,
                            max_tokens=max_tokens), name
+    if provider == "groq":
+        return call_groq(name, system, prompt, schema,
+                         max_tokens=max_tokens), name
     sys.exit(f"unknown provider {provider!r} in MODEL={MODEL!r}")
 
 
@@ -276,9 +394,11 @@ def gate(question, passages):
     prompt = (f"Customer question: {question}\n\n"
               f"Retrieved passages:\n\n{passages}\n\n"
               f"Do these passages contain the answer?")
+    cap = (GATE_MAX_TOKENS_HOSTED if MODEL.startswith("groq:")
+           else GATE_MAX_TOKENS)
     (text, usage, seconds), name = call_model(
         GATE_SYSTEM, prompt, schema=GATE_SCHEMA, effort="low",
-        max_tokens=GATE_MAX_TOKENS)
+        max_tokens=cap)
     try:
         verdict = json.loads(text)
     except json.JSONDecodeError as e:
@@ -476,7 +596,13 @@ def show(result):
         print(f"     {r['score']:.4f} [{r['source']}] {r['url']}")
 
 
-def run_eval():
+def eval_paths():
+    slug = MODEL.replace(":", "_").replace("/", "_")
+    final = os.path.join("data", f"answer_results_{slug}.json")
+    return final, final.replace(".json", ".partial.json")
+
+
+def run_eval(resume=False):
     from embed import load_model
     from search import load_index
 
@@ -512,13 +638,34 @@ def run_eval():
     except Exception:
         pass
 
+    # Progress is saved after every question, so a hosted model's daily
+    # limit can split one run across days without losing or redoing work.
+    final_path, partial_path = eval_paths()
     results = []
+    if resume and os.path.exists(partial_path):
+        results = json.load(open(partial_path, encoding="utf-8"))["results"]
+        print(f"resuming: {len(results)} of {len(questions)} already done")
+    done = {r["qid"] for r in results}
+
     for q, pre in zip(questions, prefetched):
-        r = answer(q["question"], vectors, meta, None, prefetched=pre)
+        if q["qid"] in done:
+            continue
+        try:
+            r = answer(q["question"], vectors, meta, None, prefetched=pre)
+        except RateLimited as e:
+            json.dump({"model": MODEL, "results": results},
+                      open(partial_path, "w"), indent=1)
+            print(f"\nSTOPPED at {q['qid']}, {len(results)} of "
+                  f"{len(questions)} done.\n{e}\n\nProgress is saved in "
+                  f"{partial_path}. When the limit resets, finish with:\n"
+                  f"  python answer.py --eval --model {MODEL} --resume")
+            return
         r["qid"] = q["qid"]
         r["category"] = q["category"]
         r["answerable"] = bool(q["expected_url"])
         results.append(r)
+        json.dump({"model": MODEL, "results": results},
+                  open(partial_path, "w"), indent=1)
         flag = "ABSTAIN" if r["abstained"] else "answer "
         print(f"  {q['qid']} [{flag}] {r['total_seconds']:>5.1f}s "
               f"{r['total_tokens']:>5}tok  {q['question'][:46]}")
@@ -569,13 +716,18 @@ def run_eval():
               f"max {max(values):{fmt}}")
     print(f"  {'total run cost':16} ${sum(r['cost_usd'] for r in results):.4f}")
 
-    # Named after the model so a three-way comparison cannot overwrite its own
-    # earlier runs. answer_results.json is also written, as the latest run.
-    slug = MODEL.replace(":", "_").replace("/", "_")
-    for out in (os.path.join("data", f"answer_results_{slug}.json"),
-                os.path.join("data", "answer_results.json")):
+    # Named after the model so a comparison cannot overwrite its own earlier
+    # runs. data/answer_results.json is the default model's run, which the
+    # README's figures cite, so a --model run must never replace it -- it did,
+    # twice, before this rule.
+    outputs = [final_path]
+    if MODEL == DEFAULT_MODEL:
+        outputs.append(os.path.join("data", "answer_results.json"))
+    for out in outputs:
         json.dump({"model": MODEL, "results": results}, open(out, "w"), indent=1)
         print(f"\nper-question detail written to {out}")
+    if os.path.exists(partial_path):
+        os.remove(partial_path)
 
 
 def main():
@@ -587,13 +739,15 @@ def main():
     parser.add_argument("--model", default=None,
                         help=f"override MODEL for this run (default {MODEL!r}); "
                              "the committed default is what the README reports")
+    parser.add_argument("--resume", action="store_true",
+                        help="with --eval: continue a run a rate limit stopped")
     args = parser.parse_args()
 
     if args.model:
         MODEL = args.model
 
     if args.eval:
-        run_eval()
+        run_eval(resume=args.resume)
         return
     if not args.question:
         parser.error("give a question, or --eval")
