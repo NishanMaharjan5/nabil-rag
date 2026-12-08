@@ -2907,3 +2907,56 @@ projected to finish inside its daily budget with ~6,000 tokens to spare. If it
 does not — the margin is thin and the daily figure is unconfirmed — it stops
 cleanly on the 429, its progress is saved, and it finishes the next day with
 `--resume`. No question is cut either way.
+
+### Prediction, written before either run
+
+Against the local baseline — `ollama:qwen2.5:7b` on the same 768-chunk index,
+the same retrieval, the same prompts — measured last round on the frozen 50:
+**4/4 correct abstentions, 10/46 false abstentions (21.7%), median 13.81 s for
+the gate and 24.44 s per question in total.**
+
+| | local qwen2.5:7b | gpt-oss-20b predicted | accept | gpt-oss-120b predicted | accept |
+|---|---:|---:|---|---:|---|
+| correct abstentions | 4 / 4 | **4 / 4** | 4 / 4 only | **4 / 4** | 4 / 4 only |
+| false abstentions | 10 / 46 | **6 / 46** (13%) | 3–9 | **5 / 46** (11%) | 2–8 |
+| median gate latency | 13.81 s | **0.7 s** | 0.3–3 s | **0.8 s** | 0.3–3 s |
+| median total latency | 24.44 s | **3.0 s** | 1.5–8 s | **3.5 s** | 1.5–8 s |
+
+**False abstentions should fall, but not to zero, and the floor is
+retrieval's, not the model's.** Some of the local model's ten refusals look
+over-cautious — Phase 7i's permissive gate showed the passages do bear on q04,
+q06 and q24 — and a stronger reader should recover several. But two should
+stay refused by any honest gate: q41, where the safe-deposit-locker page is
+not in the top five at all (the Phase 7d reranker regression), and q02, where
+the page confirms POS machines and gives no price — hand-graded a *correct*
+refusal. A larger model cannot read a passage it was not given.
+
+**The opposite risk is real and named.** The gpt-oss models are literal and
+careful, and the gate's prompt tells them in so many words that answering
+wrongly is worse than refusing. A model that takes that sentence more
+seriously than qwen2.5:7b does could abstain *more*. If false abstention rises
+for either candidate, that is the explanation to test first.
+
+**Correct abstentions are the more fragile prediction**, at roughly 70% for
+20b and 75% for 120b. The questions at risk are the two that broke in Phase
+7i: q47 "can i buy bitcoin through nabil", where a travel-card passage invited
+a stretch, and q49 "will nabil tell me my credit score", where a passage about
+using customer information did. A more capable model may be better at seeing
+those passages do not answer the question — or more fluent at constructing a
+case that they do.
+
+**Latency should fall by an order of magnitude** — on the probes both calls
+took 0.5–1.4 s against 5–15 s locally — so the total becomes mostly the ~0.7 s
+of reranking on the laptop. Time spent waiting for Groq's per-minute token
+limit is not latency and is not counted.
+
+### Stopping rule, and how the winner is chosen
+
+**A candidate is rejected if it loses any correct abstention.** Answering a
+question the bank never answered is the failure this system exists to avoid.
+
+Among candidates that pass, set in advance so it cannot be chosen after
+seeing the numbers: **the winner is the one with fewer false abstentions; a
+tie goes to lower median total latency.** The winner's 25 answers go to a
+fresh blind hand-grade sheet. The default model does not change until those
+grades exist.
