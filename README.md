@@ -5,8 +5,10 @@ website, built to be **measured** rather than demonstrated: every change was
 predicted in writing first, tested against a frozen evaluation set, and kept
 or rejected on the result.
 
-It runs entirely on a laptop — a local 7B model, no API key, no vector
-database — and it is allowed to say "I don't know".
+It is allowed to say "I don't know". The demo runs on `gpt-oss-120b`, hosted
+on Groq's free tier; the same pipeline still runs entirely on a laptop — a
+local 7B model, no API key, no vector database — with one environment
+variable (`NABIL_MODEL=ollama:qwen2.5:7b`).
 
 ![The demo answering "can i get a loan against my gold" — numbered citation
 chips in the answer, the time split into finding, checking and writing, and
@@ -15,7 +17,7 @@ the five pages retrieval found shown as cards beneath it.](docs/demo.png)
 *Each numbered chip is a citation the server resolved to that passage's own
 URL; hovering one highlights its source card. The cards appear about a second
 in, while the model is still deciding whether they answer the question at all.
-Captured warm on the current 768-chunk index: 23.2 s. The
+Captured warm on the current 768-chunk index, on the local 7B model: 23.2 s. The
 [empty page](docs/demo-empty.png) and a [refusal](docs/demo-refusal.png) are
 captured too.*
 
@@ -37,7 +39,8 @@ nabilbank.com          crawl          154 pages, raw HTML kept on disk
 
 Retrieval is a brute-force dot product over a 768×384 numpy array. There is no
 vector database because at this size there is no reason for one: the search
-takes **~9 ms**, and the two model calls take **~25 s**.
+takes **~9 ms**, and the two model calls take **~25 s** on the local model or
+**~2 s** on the hosted one.
 
 The gate exists because a similarity threshold cannot do its job. Measured on
 the frozen set, the best-match score for *unanswerable* questions (median
@@ -57,16 +60,21 @@ frozen before any of them were taken.
 | dense only (767-chunk index) | 33/46 0.717 | 42/46 0.913 | 44/46 0.957 | 0.825 |
 | **dense + BM25 + reranker** | **34/46 0.739** | **41/46 0.891** | **43/46 0.935** | **0.819** |
 
-**Abstention** — all 50 questions, the pipeline as it ships (768-chunk index,
-reranked retrieval):
+**Abstention** — all 50 questions, 768-chunk index, reranked retrieval:
 
-| | |
-|---|---|
-| unanswerable questions correctly refused | **4 / 4** |
-| answerable questions wrongly refused | 10 / 46 — **21.7%** |
-| gate JSON failing its schema | **0 / 50** |
+| | hosted `gpt-oss-120b` (the demo) | local `qwen2.5:7b` |
+|---|---:|---:|
+| unanswerable questions correctly refused | **4 / 4** | **4 / 4** |
+| answerable questions wrongly refused | **6 / 46 — 13.0%** | 10 / 46 — 21.7% |
+| gate JSON failing its schema | **0 / 50** | **0 / 50** |
+| median time per question | **2.7 s** | 24.4 s |
 
-That refusal rate was 15.2% on an earlier configuration. Of the four questions
+The hosted model was chosen on these numbers, against a stopping rule written
+before the run: it would have been rejected for losing any correct refusal.
+[Phase 8](docs/EXPERIMENTS.md#phase-8--hosted-models-on-groq) has every
+decision that changed.
+
+The local refusal rate was 15.2% on an earlier configuration. Of the four questions
 newly refused, one is a known reranker regression and one was hand-graded a
 *correct* refusal — the page confirms the product and gives no price. Details
 in [the experiments log](docs/EXPERIMENTS.md).
@@ -96,7 +104,12 @@ test, p = 1.0). [Round 3 details](docs/EXPERIMENTS.md#hand-grades-round-3--gpt-o
 | figures traceable to a passage the answer was given | **34 / 34** |
 | answers citing a page that does not contain the claim | **3 / 23** |
 
-**Latency**, per question with the model already loaded: retrieval ~9 ms ·
+**Latency, hosted (the demo's default):** a median of **2.7 s** a question
+over the frozen 50 on `gpt-oss-120b`, of which ~0.7 s is reranking on the
+server's own CPU. Groq's free tier costs nothing per token; its limits are
+what the deployment's rate limits are sized against.
+
+**Latency, local**, per question with the model already loaded: retrieval ~9 ms ·
 reranking ~719 ms · gate ~5–8 s · generation ~7–40 s depending on answer
 length. A median of **15 s** over the three demo questions, **5 s** for a
 refusal. The model is held in memory for 30 minutes, because the first
@@ -174,11 +187,11 @@ reranker later.
 - **A bigger evaluation set**, several times 46, with more table-answered and
   more lexically-keyed questions. That is the only thing that would settle
   dense versus reranked, and it is worth more than any further tuning.
-- **A hosted model for deployment.** The pipeline already switches provider on
-  one line (`MODEL = "anthropic:claude-haiku-5-5"`), and the three-way
-  comparison — local 7B against two frontier models on the same 50 questions,
-  measuring accuracy, false abstention, latency and cost — is written and
-  waiting on a credential.
+- **A frontier-model comparison.** The hosted round used Groq's free tier
+  (Phase 8: `gpt-oss-120b` kept 4/4 correct refusals and cut false refusals
+  from 10/46 to 6/46). The same comparison against an Anthropic model
+  (`NABIL_MODEL=anthropic:claude-haiku-5-5`) is written and waiting on a
+  credential.
 - Fixing the sibling-product retrieval above, and measuring citation precision
   rather than only presence.
 
@@ -196,13 +209,17 @@ python faq_extract.py
 python chunk.py
 python embed.py
 
+# the default model is gpt-oss-120b on Groq: put GROQ_API_KEY=... in a .env
+# file at the repository root (it is gitignored). Or run everything locally:
+#   export NABIL_MODEL=ollama:qwen2.5:7b      (needs Ollama: brew services start ollama)
+
 # ask one question from the terminal
 python answer.py "how do i open a savings account"
 
 # measure retrieval against the frozen eval set
 python evaluate.py
 
-# the web demo (needs Ollama: brew services start ollama)
+# the web demo; GET /health names the model it is running
 uvicorn app:app --reload        # http://127.0.0.1:8000
 ```
 
@@ -211,8 +228,9 @@ result files, because the corpus is the bank's content and should be fetched
 from the bank. `crawl.py --reextract` rebuilds `data/pages.jsonl` from saved
 HTML with no network access.
 
-Tests: `pytest tests/test_units.py` needs nothing but the index; `pytest` also
-runs the end-to-end tests, which skip themselves unless Ollama is running.
+Tests: `pytest tests/test_units.py` needs nothing but the index and never
+calls a hosted API; `pytest` also runs the end-to-end tests, which run on the
+local model and skip themselves unless Ollama is running.
 
 ## Documentation
 
@@ -229,4 +247,4 @@ runs the end-to-end tests, which skip themselves unless Ollama is running.
 
 *An independent learning project. Not affiliated with, endorsed by, or
 connected to Nabil Bank. All bank content is the bank's own, fetched from its
-public website; answers are generated by a local model and may be wrong.*
+public website; answers are generated by a language model and may be wrong.*

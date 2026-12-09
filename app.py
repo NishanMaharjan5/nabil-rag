@@ -161,7 +161,7 @@ def hold_the_model():
     if not MODEL_LOCK.acquire(timeout=LOCK_TIMEOUT_SECONDS):
         raise HTTPException(
             status_code=503,
-            detail="The local model is still busy with another question.")
+            detail="The model is still busy with another question.")
 
 
 def wait_for_model(cancel):
@@ -186,6 +186,7 @@ def health():
     # the choice changes the answers. A server that cannot say which one it is
     # running makes "confirm the mode" a matter of trusting whoever started it.
     return {"ok": bool(STATE), "model": pipeline.MODEL,
+            "model_label": pipeline.describe_model(),
             "retrieval": retrieval.RETRIEVAL_MODE,
             "chunks": len(STATE.get("meta", [])),
             # whether a question holds the model right now; the disconnect
@@ -261,7 +262,7 @@ def run_pipeline(question, cancel, emit):
     """
     if not wait_for_model(cancel):
         if not cancel.is_set():
-            emit("error", {"message": "The local model is still busy "
+            emit("error", {"message": "The model is still busy "
                                       "with another question."})
         emit(None, None)
         return

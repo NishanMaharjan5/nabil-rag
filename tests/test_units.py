@@ -376,3 +376,49 @@ def test_a_server_side_schema_failure_becomes_a_counted_abstention(groq, monkeyp
     assert verdict["answers_question"] is False
     assert verdict["parse_failed"] is True
     assert verdict["raw"].startswith('{"answers_question"')
+
+
+# --- Model selection -----------------------------------------------------------
+
+def _model_in_fresh_process(env_value):
+    import subprocess
+    import sys
+    env = {k: v for k, v in os.environ.items() if k != "NABIL_MODEL"}
+    if env_value is not None:
+        env["NABIL_MODEL"] = env_value
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = subprocess.run(
+        [sys.executable, "-c",
+         "import answer; print(answer.MODEL); print(answer.DEFAULT_MODEL)"],
+        cwd=root, env=env, capture_output=True, text=True, check=True)
+    return out.stdout.split()
+
+
+def test_default_model_is_the_hosted_one():
+    model, default = _model_in_fresh_process(None)
+    assert model == default == "groq:openai/gpt-oss-120b"
+
+
+def test_nabil_model_selects_the_local_model():
+    model, default = _model_in_fresh_process("ollama:qwen2.5:7b")
+    assert model == "ollama:qwen2.5:7b"
+    assert default == "groq:openai/gpt-oss-120b"
+
+
+def test_blank_nabil_model_falls_back_to_the_default():
+    model, _ = _model_in_fresh_process("  ")
+    assert model == "groq:openai/gpt-oss-120b"
+
+
+def test_reference_results_file_stays_with_the_local_model():
+    # judge.py and numeric_check.py read data/answer_results.json as the
+    # local run; moving the default must not let another model overwrite it
+    assert pipeline.REFERENCE_RUN_MODEL == "ollama:qwen2.5:7b"
+
+
+@pytest.mark.parametrize("model, label", [
+    ("groq:openai/gpt-oss-120b", "gpt-oss-120b, hosted on Groq"),
+    ("ollama:qwen2.5:7b", "qwen2.5:7b, running locally"),
+])
+def test_describe_model(model, label):
+    assert pipeline.describe_model(model) == label

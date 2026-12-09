@@ -211,7 +211,8 @@
     <h1>Grounded answers over a bank's public website</h1>
     <p class="lede">
       A question is matched against <b><span id="chunk-count">the</span>
-      chunks</b> of nabilbank.com, a local 7B model decides whether those pages
+      chunks</b> of nabilbank.com, a language model
+      (<span id="model-label">named by the server</span>) decides whether those pages
       actually contain the answer, and only then writes one — with a citation
       on every claim. It is allowed to say it doesn't know.
     </p>
@@ -472,10 +473,15 @@ form.onsubmit = async (e) => {
 };
 
 // The chunk count was hardcoded here once and went stale the first time the
-// index was rebuilt. Read it from the server so it cannot drift again.
+// index was rebuilt. Read it, and the model's name, from the server so
+// neither can drift again.
 fetch("/health")
   .then((r) => (r.ok ? r.json() : null))
-  .then((d) => { if (d && d.chunks) $("chunk-count").textContent = d.chunks.toLocaleString(); })
+  .then((d) => {
+    if (d && d.chunks) $("chunk-count").textContent = d.chunks.toLocaleString();
+    // the model too: the subtitle said "a local 7B model" after it wasn't one
+    if (d && d.model_label) $("model-label").textContent = d.model_label;
+  })
   .catch(() => {});
 
 // ?q=… asks on load, so a question can be linked to or captured.

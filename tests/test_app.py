@@ -58,8 +58,10 @@ pytestmark = [
                        reason=f"{VECTORS_FILE} missing — run python embed.py"),
     pytest.mark.skipif(not pipeline.MODEL.startswith("ollama:")
                        or ollama_is_up() is False,
-                       reason=f"{pipeline.MODEL} is not reachable — start "
-                              f"Ollama (brew services start ollama)"),
+                       reason=f"end-to-end tests run on the local model: "
+                              f"set NABIL_MODEL=ollama:qwen2.5:7b and start "
+                              f"Ollama (brew services start ollama); "
+                              f"now {pipeline.MODEL}"),
 ]
 
 

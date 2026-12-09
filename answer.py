@@ -25,14 +25,33 @@ import sys
 import time
 
 # --- The one config value ----------------------------------------------------
-# "<provider>:<model>" — switch providers by editing this line, nothing else.
+# "<provider>:<model>". The default is the hosted model the demo is deployed
+# with, chosen in Phase 8 and confirmed by the round-3 hand grades. Any other
+# is one environment variable away -- NABIL_MODEL=ollama:qwen2.5:7b runs the
+# whole pipeline on a laptop again -- or `--model` for a single CLI run.
+#   groq:openai/gpt-oss-120b      a hosted model on Groq's free tier
+#                                 (needs GROQ_API_KEY: the gitignored .env
+#                                 locally, a host secret when deployed)
+#   ollama:qwen2.5:7b             a local model, no API key, no per-token cost
 #   anthropic:claude-opus-5-5     the Anthropic API (needs a credential)
 #   anthropic:claude-haiku-5-5    cheapest Anthropic model, for cost comparison
-#   ollama:qwen2.5:7b             a local model, no API key, no per-token cost
-#   groq:openai/gpt-oss-120b      a hosted model on Groq's free tier
-#                                 (needs GROQ_API_KEY in the gitignored .env)
-MODEL = "ollama:qwen2.5:7b"
-DEFAULT_MODEL = MODEL           # what --model overrides; never reassigned
+DEFAULT_MODEL = "groq:openai/gpt-oss-120b"     # never reassigned
+MODEL = os.environ.get("NABIL_MODEL", "").strip() or DEFAULT_MODEL
+
+# data/answer_results.json is the local qwen2.5:7b run that judge.py,
+# numeric_check.py and the README's local-model figures read. It stays that
+# model's file after the default moved: every run writes its own
+# answer_results_<model>.json, and only this model also writes the old name.
+REFERENCE_RUN_MODEL = "ollama:qwen2.5:7b"
+
+
+def describe_model(model=None):
+    """A human label for the page: which model, and where it runs."""
+    provider, _, name = (model or MODEL).partition(":")
+    short = name.rpartition("/")[2]
+    where = {"groq": "hosted on Groq", "ollama": "running locally",
+             "anthropic": "hosted by Anthropic"}.get(provider, provider)
+    return f"{short}, {where}"
 
 TOP_K = 5
 MAX_TOKENS = 1024
@@ -755,11 +774,11 @@ def run_eval(resume=False):
     print(f"  {'total run cost':16} ${sum(r['cost_usd'] for r in results):.4f}")
 
     # Named after the model so a comparison cannot overwrite its own earlier
-    # runs. data/answer_results.json is the default model's run, which the
-    # README's figures cite, so a --model run must never replace it -- it did,
-    # twice, before this rule.
+    # runs. data/answer_results.json is the reference local run, which other
+    # scripts and the README cite, so no other model may replace it -- one
+    # did, twice, before this rule.
     outputs = [final_path]
-    if MODEL == DEFAULT_MODEL:
+    if MODEL == REFERENCE_RUN_MODEL:
         outputs.append(os.path.join("data", "answer_results.json"))
     for out in outputs:
         json.dump({"model": MODEL, "results": results}, open(out, "w"), indent=1)
@@ -775,8 +794,8 @@ def main():
     parser.add_argument("--eval", action="store_true",
                         help="run the frozen evaluation set")
     parser.add_argument("--model", default=None,
-                        help=f"override MODEL for this run (default {MODEL!r}); "
-                             "the committed default is what the README reports")
+                        help=f"override MODEL for this run (now {MODEL!r}; "
+                             f"default {DEFAULT_MODEL!r}, or set NABIL_MODEL)")
     parser.add_argument("--resume", action="store_true",
                         help="with --eval: continue a run a rate limit stopped")
     args = parser.parse_args()

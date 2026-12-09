@@ -75,7 +75,10 @@ def server():
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app:app",
          "--host", "127.0.0.1", "--port", str(port)],
-        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        # these tests are about closing the connection to Ollama, so they pin
+        # the local model whatever the default is
+        env={**os.environ, "NABIL_MODEL": "ollama:qwen2.5:7b"})
     base = f"http://127.0.0.1:{port}"
     deadline = time.monotonic() + 120          # embedder + reranker load
     while time.monotonic() < deadline:
