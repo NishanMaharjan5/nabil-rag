@@ -291,10 +291,15 @@ const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) =>
 // passage behind it is struck through rather than linked or hidden: the
 // reader should be able to see that the answer pointed at nothing.
 // Runs of an identical chip collapse, since the model cites the same passage
-// after every line of a list. Display only — the API response and every
+// after every line of a list. **Bold** is the one piece of Markdown rendered:
+// gpt-oss writes it in 17 of 61 answers measured, and it showed as literal
+// asterisks; its bullets and numbered lists read fine as plain text, and it
+// wrote no headings, tables or links. Applied after escaping, so it can only
+// ever wrap text in <strong>. Display only — the API response and every
 // measurement keep the text as the model wrote it.
 function renderAnswer(text) {
   return escapeHtml(text)
+    .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[(\d+)\]/g, (whole, n) => {
       const url = passageUrls[Number(n) - 1];
       if (!url) {
