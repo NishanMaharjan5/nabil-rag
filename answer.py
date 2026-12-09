@@ -363,9 +363,11 @@ def call_groq(model, system, prompt, schema=None, max_tokens=None):
             break
         wait = float(h.get("retry-after") or 0) or 2.0
         if wait > GROQ_MAX_WAIT_SECONDS or attempt == GROQ_MAX_RETRIES:
-            raise RateLimited(
+            limited = RateLimited(
                 f"Groq rate limit reached for {model}, and the wait is "
                 f"{wait / 60:.0f} min: {_groq_error_text(response)}")
+            limited.retry_after = wait      # so a server can stop admitting
+            raise limited
         time.sleep(wait)
 
     if not response.ok:

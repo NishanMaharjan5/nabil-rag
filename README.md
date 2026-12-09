@@ -242,6 +242,8 @@ local model and skip themselves unless Ollama is running.
   after seeing a system's output cannot measure that system.
 - [docs/SECRETS-SCAN.md](docs/SECRETS-SCAN.md) — the pre-publication scan of
   the full git history.
+- [docs/DEPLOY.md](docs/DEPLOY.md) — the container, its rate limits and
+  privacy rules, and step-by-step hosting instructions.
 
 ---
 

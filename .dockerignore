@@ -1,0 +1,23 @@
+# Secrets first: never in a build context.
+.env
+.env.*
+*.pem
+*.key
+
+# Only the two index files the server reads go in from data/.
+data/*
+!data/embeddings.npy
+!data/chunk_meta.jsonl
+
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.git/
+.claude/
+docs/
+tests/
+html/
+raw/
+*.md
+!README.md

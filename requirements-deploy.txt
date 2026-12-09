@@ -1,0 +1,14 @@
+# What the server needs at runtime, and nothing else: no crawler, no judge, no
+# Anthropic SDK, no pytest. Installed with `-c requirements.txt`, so every
+# package -- these and everything they pull in -- is the exact version the
+# measurements were taken with. torch is installed first from the CPU-only
+# index (see the Dockerfile); the default Linux wheel bundles CUDA, ~5 GB of
+# it, for a machine with no GPU.
+fastapi
+uvicorn
+pydantic
+numpy
+requests
+sentence-transformers
+transformers
+torch

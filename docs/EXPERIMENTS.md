@@ -3098,3 +3098,64 @@ Two patterns in the grades are worth naming without needing significance:
   disagreeing with itself — the second such conflict found, after the
   interest rate — and the model passing the disagreement on rather than
   picking the dated one.
+
+## Deployment preparation
+
+Not an experiment on answers — nothing about retrieval, the gate or the
+prompts changed — but three measurements decided the hosting plan, and one of
+them was a pre-condition set in advance: *if a smaller runtime is needed,
+first verify the top-5 retrieval is identical on the frozen 46.*
+
+### Hugging Face Spaces needs PRO for this
+
+Hugging Face's own documentation (checked 2026-12-09): Gradio and Docker
+Spaces on the free `cpu-basic` hardware require a subscription, and creating
+one without it fails with HTTP 402. Static Spaces are free; this server is not
+static. Whether the project's account has PRO could not be checked from here.
+
+### Memory: torch fits 1 GB, not 512 MB
+
+| runtime | after load | peak over the frozen 50 |
+|---|---:|---:|
+| torch (shipped), macOS | 377 MB | 827 MB |
+| torch, the built image on Linux (`linux/amd64`), 4 questions | 469 MiB | 712 MiB |
+| ONNX via fastembed, reranker batch 64 (its default) | 363 MB | 1,114 MB |
+| ONNX, batch 8 | 314 MB | 495 MB |
+| ONNX, batch 4 | 381 MB | 527 MB |
+| ONNX, batch 2 | 370 MB | 393 MB |
+
+macOS figures are `ps` RSS and `ru_maxrss`, and noisy by tens of MB between
+runs. The free no-card hosts found (Render, Koyeb) give 512 MB and ~0.1 vCPU.
+Torch does not fit there; ONNX at batch 2 does, narrowly.
+
+### ONNX retrieval is identical — verified, not adopted
+
+fastembed's `sentence-transformers/all-MiniLM-L6-v2` for the query and
+`Xenova/ms-marco-MiniLM-L-6-v2` for the reranker, against the shipped torch
+models, on the unchanged index (document vectors still from torch), using the
+project's own BM25 and `text_for_embedding`:
+
+| | |
+|---|---:|
+| answerable questions with the identical top 5, same order | **46 / 46** |
+| all 50, identical order | 50 / 50 |
+| identical reranker candidate pools | 50 / 50 |
+| lowest query-vector cosine, ONNX vs torch | 0.99999996 |
+| largest reranker score difference | 1.0 × 10⁻⁵ |
+
+Batch size does not change the result: 50/50 identical at batch 64, 8, 4
+and 2. Per-question detail: `data/onnx_retrieval_check.json`.
+
+The cost is speed: ONNX retrieval at batch 2 on one laptop core takes a
+median **1.6 s** (max 2.0 s), and a 0.1-vCPU host would multiply that by
+something like ten. So the switch was **not made** — it is available, proven
+equivalent, if a host ever requires it.
+
+### The limits are tighter than they look
+
+Groq's 8,000 tokens a minute is the binding constraint, not the daily figures.
+At a median 2,711 tokens a question, the whole site can answer about **two
+questions a minute**; a third inside the same minute is asked to wait. Seen
+live on the built image: two answered questions used 6,751 tokens, and the
+third got "The demo is busy … try again in about 39 seconds." Fine for a
+portfolio demo; it would not survive being posted somewhere busy.

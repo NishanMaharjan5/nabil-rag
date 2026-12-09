@@ -221,7 +221,7 @@
   <form id="form" autocomplete="off">
     <div class="field">
       <label class="sr-only" for="q" hidden>Your question</label>
-      <input id="q" type="text" required
+      <input id="q" type="text" required maxlength="300"
              placeholder="Ask about accounts, loans, cards or remittance…">
     </div>
     <button class="ask" id="go" type="submit">Ask</button>
@@ -244,7 +244,10 @@
 
   <footer>
     Answers grounded in nabilbank.com · independent learning project, not
-    affiliated with Nabil Bank
+    affiliated with Nabil Bank<br>
+    Questions are sent to the model provider to be answered. This app stores
+    no questions or IP addresses; usage limits are counted in memory
+    and forgotten daily.
   </footer>
 </main>
 
@@ -419,7 +422,13 @@ form.onsubmit = async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
-    if (!response.ok || !response.body) throw new Error("The server returned " + response.status + ".");
+    if (!response.ok || !response.body) {
+      // limits and validation answer with a sentence meant for the visitor
+      let detail = "";
+      try { detail = (await response.json()).detail; } catch (_) {}
+      throw new Error(typeof detail === "string" && detail
+                      ? detail : "The server returned " + response.status + ".");
+    }
 
     const reader = response.body.getReader();
     const decoder = new TextDecoder();

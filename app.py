@@ -37,12 +37,13 @@ import threading
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 import answer as pipeline
 from display import clean_snippet
+from limits import Limits, Refused
 import search as retrieval
 from embed import load_model
 from search import load_index, search
@@ -57,6 +58,24 @@ MODEL_LOCK = threading.Lock()
 LOCK_TIMEOUT_SECONDS = 180
 
 STATE = {}
+
+# Questions in the frozen set run to 63 characters; 300 is room for a real
+# one with context, and a bound on what a visitor can make the model read.
+MAX_QUESTION_CHARS = 300
+
+# Rate limits protect a shared, free hosted quota. A local model has none to
+# protect, so they default to on for a hosted provider and off for Ollama;
+# RATE_LIMITS=on|off overrides. Sizes and privacy rules are in limits.py.
+HOSTED = not pipeline.MODEL.startswith("ollama:")
+LIMITS_ON = os.environ.get("RATE_LIMITS", "on" if HOSTED else "off") == "on"
+LIMITS = Limits()
+
+# Behind a host's proxy the socket peer is the proxy, and the visitor is in
+# X-Forwarded-For. Only the last N entries were added by proxies we trust --
+# anything to the left of them the visitor could have written -- so the
+# visitor is the Nth from the right. 0 (the default) means no proxy: use the
+# socket peer, and ignore the header entirely, since anyone can send it.
+TRUSTED_PROXY_HOPS = int(os.environ.get("TRUSTED_PROXY_HOPS", "0") or 0)
 
 
 @asynccontextmanager
@@ -90,7 +109,63 @@ app = FastAPI(title="Nabil RAG demo", lifespan=lifespan)
 
 
 class Question(BaseModel):
-    question: str = Field(min_length=1, max_length=500)
+    question: str
+
+
+def clean_question(body):
+    """The question, or a 422 with a sentence the page can show as it is."""
+    question = body.question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="The question is empty.")
+    if len(question) > MAX_QUESTION_CHARS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Please keep questions under {MAX_QUESTION_CHARS} "
+                   f"characters (this one is {len(question)}).")
+    return question
+
+
+def client_ip(request):
+    if TRUSTED_PROXY_HOPS > 0:
+        forwarded = [p.strip() for p in
+                     request.headers.get("x-forwarded-for", "").split(",")
+                     if p.strip()]
+        if forwarded:
+            return forwarded[-min(TRUSTED_PROXY_HOPS, len(forwarded))]
+    return request.client.host if request.client else ""
+
+
+def admit(request):
+    """A limits ticket, None when limits are off, or a 429 for the visitor."""
+    if not LIMITS_ON:
+        return None
+    try:
+        return LIMITS.admit(client_ip(request))
+    except Refused as r:
+        raise HTTPException(status_code=429, detail=r.message,
+                            headers={"Retry-After": str(r.retry_after)})
+
+
+def settle(ticket, tokens):
+    if ticket is not None:
+        LIMITS.settle(ticket, tokens)
+
+
+# What a public visitor is told when something fails. Exception text can name
+# internal hosts, and a hosted provider's own error can include the account's
+# organisation id, so neither is shown when hosted. Locally the real text is
+# the useful thing -- "Ollama is not running" -- so it is shown there.
+PROVIDER_LIMIT_MESSAGE = ("The demo has reached its free allowance with the "
+                          "model provider for now. Please try again later.")
+
+
+def public_error(e):
+    if isinstance(e, pipeline.RateLimited):
+        LIMITS.block_for(getattr(e, "retry_after", 600))
+        return PROVIDER_LIMIT_MESSAGE
+    if HOSTED:
+        return "Something went wrong answering that. Please try again."
+    return f"{type(e).__name__}: {e}"
 
 
 class Answer(BaseModel):
@@ -191,7 +266,9 @@ def health():
             "chunks": len(STATE.get("meta", [])),
             # whether a question holds the model right now; the disconnect
             # test watches this fall after a client goes away
-            "busy": MODEL_LOCK.locked()}
+            "busy": MODEL_LOCK.locked(),
+            # site-wide totals only, never anything per visitor
+            "limits": LIMITS.snapshot() if LIMITS_ON else None}
 
 
 @app.get("/")
@@ -200,21 +277,23 @@ def index():
 
 
 @app.post("/ask", response_model=Answer)
-def ask(body: Question):
-    question = body.question.strip()
-    if not question:
-        raise HTTPException(status_code=422, detail="The question is empty.")
+def ask(body: Question, request: Request):
+    question = clean_question(body)
+    ticket = admit(request)
 
+    tokens = None
     hold_the_model()
     try:
         prefetched = retrieve(question)
         result = pipeline.answer(question, STATE["vectors"], STATE["meta"],
                                  STATE["embedder"], prefetched=prefetched)
+        tokens = result["total_tokens"]
     except pipeline.RateLimited as e:
         # a hosted model's limit, said plainly -- not a 500
-        raise HTTPException(status_code=429, detail=str(e))
+        raise HTTPException(status_code=429, detail=public_error(e))
     finally:
         MODEL_LOCK.release()
+        settle(ticket, tokens)
 
     answered = not result["abstained"]
     text, sources, cited, citations, bad = resolve(result["answer"], prefetched[0])
@@ -240,7 +319,7 @@ def sse(event, payload):
     return f"event: {event}\ndata: {json.dumps(payload)}\n\n"
 
 
-def run_pipeline(question, cancel, emit):
+def run_pipeline(question, cancel, emit, ticket=None):
     """One question, start to finish, on a worker thread.
 
     This thread owns MODEL_LOCK for exactly one run and releases it in its own
@@ -264,8 +343,10 @@ def run_pipeline(question, cancel, emit):
         if not cancel.is_set():
             emit("error", {"message": "The model is still busy "
                                       "with another question."})
+        settle(ticket, 0)               # nothing was sent to the model
         emit(None, None)
         return
+    tokens = None                       # unknown until the run completes
     try:
         t_start = time.perf_counter()
         hits, retrieval_seconds = retrieve(question)
@@ -280,7 +361,8 @@ def run_pipeline(question, cancel, emit):
         # the gate keeps its exact measured call and cannot be interrupted;
         # a client that leaves during it is noticed the moment it returns,
         # before any generation starts
-        verdict, _, gate_seconds = pipeline.gate(question, passages)
+        verdict, gate_usage, gate_seconds = pipeline.gate(question, passages)
+        gate_tokens = gate_usage.input_tokens + gate_usage.output_tokens
         if cancel.is_set():
             raise pipeline.Cancelled()
         answered = bool(verdict.get("answers_question"))
@@ -289,6 +371,7 @@ def run_pipeline(question, cancel, emit):
                       "reason": verdict.get("reason", "")})
 
         if not answered:
+            tokens = gate_tokens
             emit("done", {
                 "answered": False, "answer": pipeline.DECLINE,
                 "sources": [], "sources_cited": False,
@@ -307,6 +390,7 @@ def run_pipeline(question, cancel, emit):
                 emit("delta", {"text": event["delta"]})
             else:
                 generation_seconds = event["done"]["seconds"]
+                tokens = gate_tokens + sum(event["done"].get("tokens") or [0])
         text, sources, cited, citations, bad = resolve(text, hits)
         emit("done", {
             "answered": True, "answer": text.strip(),
@@ -319,16 +403,18 @@ def run_pipeline(question, cancel, emit):
     except pipeline.Cancelled:
         pass                        # nobody is listening any more
     except Exception as e:          # noqa: BLE001
-        # The page needs to be told, not left spinning. For the usual failure
-        # -- Ollama not running -- the exception text says exactly that.
-        emit("error", {"message": f"{type(e).__name__}: {e}"})
+        # The page needs to be told, not left spinning. Locally the exception
+        # text says what is wrong (Ollama not running); hosted, the visitor
+        # gets a sentence and the details stay off the page.
+        emit("error", {"message": public_error(e)})
     finally:
         MODEL_LOCK.release()
+        settle(ticket, tokens)
         emit(None, None)
 
 
 @app.post("/ask/stream")
-async def ask_stream(body: Question):
+async def ask_stream(body: Question, request: Request):
     """The same three steps, reported as they happen.
 
     Retrieval and the gate have to finish before a word can be written -- the
@@ -342,9 +428,10 @@ async def ask_stream(body: Question):
     client, a browser that stops reading without closing cannot hold the model
     either: the run finishes, the lock is released, and the events are dropped.
     """
-    question = body.question.strip()
-    if not question:
-        raise HTTPException(status_code=422, detail="The question is empty.")
+    question = clean_question(body)
+    # limits are checked before the stream opens, so a refusal is an ordinary
+    # 429 with a sentence in it rather than an event the page must parse
+    ticket = admit(request)
 
     loop = asyncio.get_running_loop()
     queue = asyncio.Queue()
@@ -357,7 +444,8 @@ async def ask_stream(body: Question):
             pass                    # the event loop is shutting down
 
     async def events():
-        loop.run_in_executor(None, run_pipeline, question, cancel, emit)
+        loop.run_in_executor(None, run_pipeline, question, cancel, emit,
+                             ticket)
         try:
             while True:
                 name, payload = await queue.get()

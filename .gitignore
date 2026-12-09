@@ -27,6 +27,7 @@ data/*
 !data/judge_grades.json
 !data/judge_grades_v2.json
 !data/demo_failures.jsonl
+!data/onnx_retrieval_check.json
 __pycache__/
 .env
 .pytest_cache/

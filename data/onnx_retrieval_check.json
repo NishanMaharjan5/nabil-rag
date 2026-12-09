@@ -1,0 +1,769 @@
+{
+ "what": "top-5 retrieval (rerank_b) with ONNX models via fastembed 0.9.1 / onnxruntime 1.32.0, compared to the shipped torch pipeline; measured only, NOT adopted",
+ "onnx_models": {
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2 (fastembed)",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2 (fastembed TextCrossEncoder)"
+ },
+ "index": "768 chunks, data/embeddings.npy unchanged (document vectors from torch)",
+ "summary": {
+  "answerable_identical_order": 46,
+  "answerable": 46,
+  "all_identical_order": 50,
+  "all": 50,
+  "identical_candidate_pools": 50,
+  "min_query_cosine": 0.9999999593325795,
+  "max_rerank_score_diff": 1.049041748046875e-05
+ },
+ "questions": [
+  {
+   "qid": "q01",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000725187173,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "faqs#d13c88ce-9805-4339-a661-033a2baa9813",
+    "faqs#079625fb-dd64-4080-b52d-9614be034780",
+    "faqs#cbce636a-5257-47ba-a46f-2a092e93eb6e",
+    "service-nabil-qr-code#2",
+    "service-nabil-qr-code#1"
+   ]
+  },
+  {
+   "qid": "q02",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000196359498,
+   "max_rerank_diff": 3.814697265625e-06,
+   "top5": [
+    "service-pos#0",
+    "service-nabil-visa-international-prepaid-card#2",
+    "service-nabil-icard#0",
+    "service-nabil-visa-domestic-prepaid-card#2",
+    "service-nabil-visa-domestic-prepaid-card#3"
+   ]
+  },
+  {
+   "qid": "q03",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000001080224414,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+    "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+    "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+    "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+    "faqs#ed237d7d-dd62-470d-8902-6739001a8d04"
+   ]
+  },
+  {
+   "qid": "q04",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999982825618,
+   "max_rerank_diff": 6.198883056640625e-06,
+   "top5": [
+    "faqs#395f65e0-f488-4b22-8f8e-936a0d692bdc",
+    "faqs#091acf9b-d854-4f55-a6a1-17aac6da11c5",
+    "service-corporatepay#0",
+    "service-corporatepay#1",
+    "service-corporatepaysole-user#1"
+   ]
+  },
+  {
+   "qid": "q05",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000862995972,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+    "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+    "product-personal-overdraft#2",
+    "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+    "product-standing-instructions#0"
+   ]
+  },
+  {
+   "qid": "q06",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.00000002322775,
+   "max_rerank_diff": 6.67572021484375e-06,
+   "top5": [
+    "faqs#2a6a9fe5-b52b-43a7-a07a-25e2253c9032",
+    "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+    "product-regular-fixed-deposit#0",
+    "product-nabil-premium-payroll-savings#0",
+    "product-savings-account#0"
+   ]
+  },
+  {
+   "qid": "q07",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000001437483335,
+   "max_rerank_diff": 7.152557373046875e-06,
+   "top5": [
+    "faqs#d6eafb47-db19-4125-a0d9-b7bd3f6b6197",
+    "faqs#351da980-1578-49d3-85a4-7f48bb7437d6",
+    "faqs#f835154d-6bd3-40f0-8f72-4e7cf543d3ac",
+    "faqs#3c44ec2f-2c0e-4ee6-9a75-c2d7ab6470ac",
+    "faqs#3a56f48a-23b7-4101-a3c1-489367106083"
+   ]
+  },
+  {
+   "qid": "q08",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000001033873804,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "product-payments-for-convera#2",
+    "product-payments-for-convera#1",
+    "content-remittance#0",
+    "faqs#6598a2bd-1272-48b3-b842-93237bf37ad5",
+    "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676"
+   ]
+  },
+  {
+   "qid": "q09",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000055544452,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
+    "service-green-pin#0",
+    "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
+    "faqs#b98dfcf8-5dd8-4c31-ae1f-5b2365eb8eba",
+    "faqs#5e8e5cf8-0a91-4716-9f94-1117017fa30c"
+   ]
+  },
+  {
+   "qid": "q10",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000063382147,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "service-pos#0",
+    "faqs#496b6a9f-be91-45c4-aafe-fdb2511274c8",
+    "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+    "faqs#c6a0f5c0-69fd-4b97-b9ac-7b882ef84d7a",
+    "content-required-documents-for-remittance-agent-western-union-nabil-remit#1"
+   ]
+  },
+  {
+   "qid": "q11",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000197009986,
+   "max_rerank_diff": 7.152557373046875e-06,
+   "top5": [
+    "faqs#2d00234d-5505-49c6-88a2-4ab794144b26",
+    "faqs#d0ec4752-0f65-4a1f-b133-c0e36cf27e90",
+    "product-nabil-gen-n-account#0",
+    "faqs#6bebf79c-2283-4141-bd8b-b52d26733fcc",
+    "product-nabil-gen-n-account#2"
+   ]
+  },
+  {
+   "qid": "q12",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.999999989345679,
+   "max_rerank_diff": 4.291534423828125e-06,
+   "top5": [
+    "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78",
+    "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
+    "faqs#a894f407-c7f6-4e4c-93c3-6a8df9561e84",
+    "product-payments-for-convera#4",
+    "faqs#e7f8e7c9-f474-4cea-9e98-c776a3cab203"
+   ]
+  },
+  {
+   "qid": "q13",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000516836245,
+   "max_rerank_diff": 9.059906005859375e-06,
+   "top5": [
+    "faqs#929ff7ec-8ded-4878-af40-8a0123b86e9a",
+    "faqs#fc7ad7ce-966e-4e0a-bb27-1b115f2ef0f2",
+    "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+    "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+    "individual#6"
+   ]
+  },
+  {
+   "qid": "q14",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999593325795,
+   "max_rerank_diff": 7.033348083496094e-06,
+   "top5": [
+    "faqs#46a37938-927c-42fc-9b83-7c97a3010acb",
+    "faqs#71b55cb8-4258-4974-92e5-83f71c0f282f",
+    "faqs#19241276-823b-4a6c-beff-c44ab0fb1e7d",
+    "faqs#fd842749-6db0-4983-b499-cd1246811f1c",
+    "faqs#ee3dbf7d-261b-470e-a661-6a9f1f8292d3"
+   ]
+  },
+  {
+   "qid": "q15",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000226699677,
+   "max_rerank_diff": 6.198883056640625e-06,
+   "top5": [
+    "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+    "service-connect-ips#2",
+    "faqs#b88e39b1-7b17-4a0a-92f4-f3a5992b8a63",
+    "product-nabilnet-internet-banking#4",
+    "service-green-pin#1"
+   ]
+  },
+  {
+   "qid": "q16",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000567534464,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "service-connect-ips#5",
+    "faqs#9c34b1e8-cbd8-4372-bc77-37cc2b30de53",
+    "faqs#ed318a45-8851-4dae-bdb2-d39e21464fc4",
+    "service-connect-ips#2",
+    "service-connect-ips#4"
+   ]
+  },
+  {
+   "qid": "q17",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000670430316,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "faqs#18dff22c-83de-4e53-85f7-d5901975c69d",
+    "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+    "faqs#92f42813-8e88-4957-b9e9-bab4c1ca1d21",
+    "service-nabil-foneloan#0",
+    "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d"
+   ]
+  },
+  {
+   "qid": "q18",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999801043383,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "faqs#b396b3f9-6fcf-4dcf-beda-817f31c05415",
+    "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+    "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+    "faqs#c2aa2761-1789-4763-9d34-a93501978f82",
+    "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d"
+   ]
+  },
+  {
+   "qid": "q19",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000106662584,
+   "max_rerank_diff": 7.510185241699219e-06,
+   "top5": [
+    "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+    "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+    "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+    "faqs#b6c5fb5a-99c7-43a3-b19d-04fe10359a69",
+    "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b"
+   ]
+  },
+  {
+   "qid": "q20",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999841564239,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "faqs#f94c54b0-ddc1-42c7-bdcc-65ae1f4fd62a",
+    "faqs#a7507d07-3317-4af4-8706-fce718250180",
+    "product-education-loan#5",
+    "faqs#862d3d73-00f1-4e5d-bebb-8b256b6788d2",
+    "faqs#203c6229-3c68-414d-9ffb-62ab1674bcbe"
+   ]
+  },
+  {
+   "qid": "q21",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000523522454,
+   "max_rerank_diff": 3.814697265625e-06,
+   "top5": [
+    "faqs#b866c12a-1f86-4a49-9395-65e545607024",
+    "faqs#e0caca67-2e05-4192-8780-b3c44d02061e",
+    "product-applebnpl#3",
+    "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
+    "faqs#0cd89d1a-c482-4760-89ce-99e37452d36d"
+   ]
+  },
+  {
+   "qid": "q22",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000397882767,
+   "max_rerank_diff": 6.67572021484375e-06,
+   "top5": [
+    "faqs#f027ab51-0726-4c68-adf4-3a03a8e5cf4b",
+    "faqs#8a23eca9-09d3-4b05-bf38-ed1d39f554d8",
+    "faqs#76bb726c-113c-4258-afa4-d6f594cbdcbd",
+    "faqs#38e20238-9720-4e1a-889e-8d70aefd03df",
+    "service-nabil-foneloan#0"
+   ]
+  },
+  {
+   "qid": "q23",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000873370891,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "product-standing-instructions#0",
+    "content-priority-banking#3",
+    "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
+    "service-connect-ips#4",
+    "product-payments-for-convera#5"
+   ]
+  },
+  {
+   "qid": "q24",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000654667047,
+   "max_rerank_diff": 8.106231689453125e-06,
+   "top5": [
+    "service-nabil-electronic-payment-gateway-epg#3",
+    "faqs#872f7790-e89f-4c03-a379-1c2e17ddfca1",
+    "faqs#be66ff91-a620-4dd5-9490-d4ab1e3a5c6b",
+    "service-nabil-electronic-payment-gateway-epg#1",
+    "faqs#2e12b13c-013c-4b2a-b94b-f7cd8ae99350"
+   ]
+  },
+  {
+   "qid": "q25",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000138839162,
+   "max_rerank_diff": 9.834766387939453e-06,
+   "top5": [
+    "service-nabil-visa-international-prepaid-card#5",
+    "product-nabil-sahuliyat-khata#1",
+    "product-nabil-sahuliyat-khata#0",
+    "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
+    "faqs#b7001d0a-ea9b-4223-8cdb-f4386c8d3c3e"
+   ]
+  },
+  {
+   "qid": "q26",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000188252496,
+   "max_rerank_diff": 6.67572021484375e-06,
+   "top5": [
+    "nabilbank-products-individual-deposits#7",
+    "product-nabil-usd-special-savings-account#0",
+    "nabilbank-products-individual-deposits#6",
+    "product-nabil-usd-elite-savings-account#0",
+    "product-nabil-usd-special-savings-account#1"
+   ]
+  },
+  {
+   "qid": "q27",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000001162381194,
+   "max_rerank_diff": 6.198883056640625e-06,
+   "top5": [
+    "service-nabil-icard#0",
+    "faqs#1ac4ceb6-dd4f-4229-9914-206ae4ad9987",
+    "product-domestic-remittance#0",
+    "content-remittance#0",
+    "product-domestic-remittance#2"
+   ]
+  },
+  {
+   "qid": "q28",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000192574539,
+   "max_rerank_diff": 6.67572021484375e-06,
+   "top5": [
+    "service-nabil-electronic-payment-gateway-epg#3",
+    "faqs#48be023d-d734-43d0-92f0-4a25ee8e48ff",
+    "faqs#203c6229-3c68-414d-9ffb-62ab1674bcbe",
+    "faqs#91ce420b-d68a-4705-8b4a-4aa4261b7238",
+    "faqs#e45fcf76-bff9-4bf3-852e-3b5f113d5c05"
+   ]
+  },
+  {
+   "qid": "q29",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000386654913,
+   "max_rerank_diff": 7.62939453125e-06,
+   "top5": [
+    "product-nabilnet-internet-banking#8",
+    "faqs#4189559c-ee49-480c-8e4b-6b51edf34978",
+    "content-privacy-policy#19",
+    "faqs#01d5eb93-9781-4c0f-93ac-982bdac5a9ff",
+    "individual#6"
+   ]
+  },
+  {
+   "qid": "q30",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000299411718,
+   "max_rerank_diff": 4.291534423828125e-06,
+   "top5": [
+    "faqs#ef542396-6f19-457f-a2c9-534be00f16ae",
+    "faqs#a97c742b-c332-4c6c-a2d8-4524f2f53118",
+    "faqs#975aaf39-927f-4f70-a3cf-7c2b7861109f",
+    "faqs#682a4ad6-af74-48af-8a48-06e7792b4935",
+    "product-payments-for-convera#3"
+   ]
+  },
+  {
+   "qid": "q31",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000482892317,
+   "max_rerank_diff": 1.049041748046875e-05,
+   "top5": [
+    "faqs#642e62ad-e550-4dd0-8ac0-e2a4f91b122e",
+    "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+    "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+    "product-nabil-corporate-staff-savings#0",
+    "product-nabil-bal-bachat-khata#0"
+   ]
+  },
+  {
+   "qid": "q32",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.999999999702357,
+   "max_rerank_diff": 7.152557373046875e-06,
+   "top5": [
+    "faqs#41ea108c-d435-4f60-b1d0-0134672779d4",
+    "faqs#60645a04-20e9-4f15-80c4-02fe9e30cddb",
+    "faqs#6b04fe1b-506e-4674-aacb-ee510bd6b698",
+    "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+    "faqs#b866c12a-1f86-4a49-9395-65e545607024"
+   ]
+  },
+  {
+   "qid": "q33",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000682836387,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "faqs#8d3013b3-7ca3-46a1-be6e-e4ef7b47efd1",
+    "faqs#2ea128fc-ad75-452b-bc71-42c99aeb2ddd",
+    "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+    "product-nabil-smart-nari-ghar-karja#6",
+    "faqs#a7507d07-3317-4af4-8706-fce718250180"
+   ]
+  },
+  {
+   "qid": "q34",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000266297722,
+   "max_rerank_diff": 3.814697265625e-06,
+   "top5": [
+    "faqs#a294a8c8-2249-4e13-91cb-7a4038389761",
+    "faqs#d6acd893-981a-4861-86f3-4eae0c53e9f9",
+    "faqs#3c44ec2f-2c0e-4ee6-9a75-c2d7ab6470ac",
+    "faqs#8182001b-769d-423a-8b83-caa64e39d08d",
+    "faqs#2b047c8c-0a3e-41ef-b688-7c76a816e7a7"
+   ]
+  },
+  {
+   "qid": "q35",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000279911772,
+   "max_rerank_diff": 5.245208740234375e-06,
+   "top5": [
+    "service-nabil-qr-code#2",
+    "product-payments-for-convera#5",
+    "faqs#fb253133-d08c-4ee1-ab60-90efc93e6676",
+    "faqs#44a8e96d-a0f6-4b58-8ee6-8d1d6460ddea",
+    "faqs#c162dd7b-b9d4-4b73-b383-29c2741f1e78"
+   ]
+  },
+  {
+   "qid": "q36",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000028222376,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "product-housing-loan#6",
+    "product-housing-loan#5",
+    "product-housing-loan#7",
+    "product-mortgage-loan#4",
+    "faqs#a7507d07-3317-4af4-8706-fce718250180"
+   ]
+  },
+  {
+   "qid": "q37",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000396815096,
+   "max_rerank_diff": 8.344650268554688e-06,
+   "top5": [
+    "product-auto-loan#5",
+    "product-auto-loan#6",
+    "product-auto-loan#1",
+    "product-auto-loan#4",
+    "product-auto-loan#7"
+   ]
+  },
+  {
+   "qid": "q38",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000351664533,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "nabilbank-products-individual-deposits#7",
+    "faqs#fe70474f-da5e-4cc6-81d2-c51bb1a246dd",
+    "product-nabil-nrn-savings-account#0",
+    "product-nabil-shareholders-savings#0",
+    "product-nabil-premium-payroll-savings#0"
+   ]
+  },
+  {
+   "qid": "q39",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000134061544,
+   "max_rerank_diff": 6.4373016357421875e-06,
+   "top5": [
+    "currency#0",
+    "product-nabil-gen-n-account#0",
+    "product-nabil-student-savings#0",
+    "nabilbank-products-individual-deposits#8",
+    "product-nabil-general-savings#0"
+   ]
+  },
+  {
+   "qid": "q40",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000092444504,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "content-business-hours#3",
+    "content-business-hours#2",
+    "content-business-hours#1",
+    "faqs#7493ca1c-3f41-4e26-9096-fd78fd043eb7",
+    "product-payments-for-convera#3"
+   ]
+  },
+  {
+   "qid": "q41",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000004179678,
+   "max_rerank_diff": 6.198883056640625e-06,
+   "top5": [
+    "individual#2",
+    "calculator#1",
+    "product-nabil-dhukka-sun-kharid-karja#0",
+    "nabilbank-products-individual-loans#2",
+    "individual#1"
+   ]
+  },
+  {
+   "qid": "q42",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999641419178,
+   "max_rerank_diff": 7.152557373046875e-06,
+   "top5": [
+    "service-green-pin#1",
+    "service-green-pin#0",
+    "service-nabil-visa-international-debit-card#0",
+    "product-nabil-gen-n-account#3",
+    "faqs#cceaddca-3d6b-4cb3-a251-2c155a9ad240"
+   ]
+  },
+  {
+   "qid": "q43",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000474870776,
+   "max_rerank_diff": 5.245208740234375e-06,
+   "top5": [
+    "product-nabil-instant-gold-loan#0",
+    "product-nabil-instant-gold-loan#1",
+    "product-nabil-dhukka-sun-kharid-karja#1",
+    "product-solution-for-exporters#1",
+    "individual#2"
+   ]
+  },
+  {
+   "qid": "q44",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000640928906,
+   "max_rerank_diff": 6.67572021484375e-06,
+   "top5": [
+    "content-required-documents-for-remittance-agent-western-union-nabil-remit#0",
+    "content-required-documents-for-remittance-agent-western-union-nabil-remit#1",
+    "product-domestic-remittance#1",
+    "product-western-union#2",
+    "product-nabil-remit#6"
+   ]
+  },
+  {
+   "qid": "q45",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000879599937,
+   "max_rerank_diff": 4.76837158203125e-06,
+   "top5": [
+    "contactus#0",
+    "faqs#a65ec425-3426-44d1-9406-5a1c53584c3c",
+    "faqs#6cf6e858-2317-4db4-b32d-6b592b095e7c",
+    "faqs#4c7cb4c1-6674-418c-8af1-0ebcd86f32e5",
+    "faqs#59001004-00bc-4fe4-8baa-3939e2f585b4"
+   ]
+  },
+  {
+   "qid": "q46",
+   "answerable": true,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000104421534,
+   "max_rerank_diff": 7.62939453125e-06,
+   "top5": [
+    "service-nabil-visa-domestic-credit-card#2",
+    "service-nabil-mastercard-domestic-credit-card#1",
+    "product-auto-loan#7",
+    "product-nabil-premium-nari-bachat#1",
+    "product-nabil-dhukka-bachat-khata#0"
+   ]
+  },
+  {
+   "qid": "q47",
+   "answerable": false,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.000000014855191,
+   "max_rerank_diff": 5.4836273193359375e-06,
+   "top5": [
+    "service-nabil-visa-international-prepaid-card#5",
+    "product-nabil-dhukka-sun-kharid-karja#0",
+    "faqs#6e2de4e9-65f7-43a7-b2d8-02997c97b212",
+    "faqs#b21794ff-4d4d-4386-9492-a6a38eb59adf",
+    "faqs#d6acd893-981a-4861-86f3-4eae0c53e9f9"
+   ]
+  },
+  {
+   "qid": "q48",
+   "answerable": false,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000336061863,
+   "max_rerank_diff": 6.198883056640625e-06,
+   "top5": [
+    "product-auto-loan#0",
+    "individual#5",
+    "product-insurance-services#0",
+    "product-insurance-benefits-of-nabil-dhukka-bachat-khata#2",
+    "product-insurance-benefits-of-nabil-dhukka-bachat-khata#1"
+   ]
+  },
+  {
+   "qid": "q49",
+   "answerable": false,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 0.9999999983083537,
+   "max_rerank_diff": 5.245208740234375e-06,
+   "top5": [
+    "faqs#b1ab81e4-74da-406d-a1b1-6b61f96801c2",
+    "content-privacy-statement#2",
+    "faqs#f48244f0-d0c3-4914-8e8f-3cdbff6fb6ae",
+    "product-applebnpl#2",
+    "product-nabilnet-internet-banking#14"
+   ]
+  },
+  {
+   "qid": "q50",
+   "answerable": false,
+   "same_candidates": true,
+   "same_top5_order": true,
+   "qcos": 1.0000000439710903,
+   "max_rerank_diff": 5.7220458984375e-06,
+   "top5": [
+    "service-green-pin#1",
+    "service-nabil-electronic-payment-gateway-epg#3",
+    "service-pos#3",
+    "service-green-pin#0",
+    "service-nabil-visa-domestic-prepaid-card#2"
+   ]
+  }
+ ]
+}
