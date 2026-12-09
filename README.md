@@ -12,16 +12,17 @@ variable (`NABIL_MODEL=ollama:qwen2.5:7b`). It is
 [deployment-ready but not deployed](#deployment-ready-not-deployed): there is
 no public instance.
 
-![The demo answering "can i get a loan against my gold" — numbered citation
-chips in the answer, the time split into finding, checking and writing, and
-the five pages retrieval found shown as cards beneath it.](docs/demo.png)
+![The demo answering "how do i get a green pin for my debit card" — nine
+steps, each with a numbered citation chip, the time split into finding,
+checking and writing, and the five pages retrieval found shown as cards
+beneath it.](docs/demo.png)
 
 *Each numbered chip is a citation the server resolved to that passage's own
-URL; hovering one highlights its source card. The cards appear about a second
+URL; hovering one highlights its source card. The cards appear under a second
 in, while the model is still deciding whether they answer the question at all.
-Captured warm on the current 768-chunk index, on the local 7B model: 23.2 s. The
-[empty page](docs/demo-empty.png) and a [refusal](docs/demo-refusal.png) are
-captured too.*
+Captured on the current 768-chunk index with `gpt-oss-120b`: 3.0 s. The
+[empty page](docs/demo-empty.png) and a [refusal](docs/demo-refusal.png) (1.4 s)
+are captured too.*
 
 ---
 
