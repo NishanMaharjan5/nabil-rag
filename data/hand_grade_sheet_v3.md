@@ -30,8 +30,8 @@ Each item gives the answer, then the full text of every page it cited. Passages 
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The answer accurately distinguishes FoneLoan, where early repayment is not allowed, from the Australia/New Zealand education-loan exception. It includes the one-year active-loan condition and the stated exception for visa rejection. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -98,8 +98,8 @@ A: The critical illness coverage for eligible new saving accountholders commence
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited FAQ states that the QR merchant registration fee is NPR 200 and the transaction fee is currently waived. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -189,8 +189,8 @@ Merchant can settle the payment manually as well which can be instant.
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited FAQ explicitly states that Nabil FoneLoan is collateral-free. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -252,8 +252,8 @@ A: Instead of receiving physical card, customer gets virtual credit card in Fone
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited Gold Loan page explicitly says customers can receive funds within one hour of loan approval. |
 
 <details><summary><b>Cited pages (2)</b> — check every fact against these</summary>
 
@@ -406,8 +406,8 @@ for your account without having to visit the Bank.
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | All nine steps and the use of Green PIN for both new PIN generation and resetting an existing PIN match the cited instructions. |
 
 <details><summary><b>Cited pages (2)</b> — check every fact against these</summary>
 
@@ -513,8 +513,8 @@ A: e- Secure is a service from NABIL Bank in association with Visa and MasterCar
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | partial |
+| **Reason** | The 1-day-to-30-day tenure and NPR 1 lakh FAQ maximum are supported, and the answer notes the separate service-page claim of up to NPR 2 lakh. However, it leaves the customer with two conflicting maximum amounts rather than clearly resolving which limit applies. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -583,8 +583,8 @@ A: You will have to settle the due amount for any FoneLoan you may avail. Once y
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | partial |
+| **Reason** | The cited FAQ supports accrual once the account is open, active, and funded, and the answer correctly says the posting interval is not stated. However, it omits the cited condition that a savings balance below NPR 15,000 receives no interest. |
 
 <details><summary><b>Cited pages (2)</b> — check every fact against these</summary>
 
@@ -671,8 +671,8 @@ Non-profit making Institutions as per the circular of Nepal Rastra Bank.
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The self-verification steps, OTP sent to the registered mobile number and email, two micro-deposits, and final ACCEPTED status are all supported by the cited FAQ. |
 
 <details><summary><b>Cited pages (2)</b> — check every fact against these</summary>
 
@@ -766,8 +766,8 @@ Step 9  -   Remove the Card after PIN change success
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited business-hours page gives standard Monday-to-Friday hours as 9:00 AM to 4:00 PM and lists selected branches with extended weekday service until 5:30 PM. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -852,8 +852,8 @@ Convera’s payment, however, the customer have to fill up an additional KYC doc
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The answer accurately reports the NPR 500 minimum balance, the no-interest threshold below NPR 15,000 for savings accounts, and the possibility of closure after three months at nil balance. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -932,8 +932,8 @@ Standing Instruction are beneficial for
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The retrieved POS page confirms what the machine is used for but gives no machine purchase, rental, or setup price. Refusing to invent a cost is appropriate based on the supplied passages. |
 
 <details><summary><b>Cited pages (0)</b> — this answer cited nothing, so every fact below is uncredited</summary>
 
@@ -1078,8 +1078,8 @@ Dispute Management Fee | NPR 500.00 per transaction
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | partial |
+| **Reason** | The Viber setup and registration steps match the cited FAQs. However, the answer omits the prerequisite that the customer must already be registered for Nabil Mobile Banking and use the same mobile number for Viber. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1141,8 +1141,8 @@ A: You will have to be already subscribed to our Mobile Banking Service before y
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | wrong |
+| **Reason** | The cited eligibility restriction applies specifically to Sahuliyat Khata. The answer generalizes this to Nabil's regular deposit accounts overall, which the cited passages do not establish. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -1236,8 +1236,8 @@ A: Nepalese citizen working in international organizations and/or a person havin
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited FoneLoan FAQ lists all four charges described: processing fee, interest until maturity, daily interest on the remaining payable amount after maturity, and late fees when overdue. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1299,8 +1299,8 @@ A: To avail Nabil FoneLoan Service, customer will have to pay following charges 
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | partial |
+| **Reason** | The comparison of FoneLoan with a credit card is supported, including paper-free processing, no salary certificate or branch visit, collateral-free lending, and the one-loan-at-a-time rule. However, it presents both NPR 1 lakh and NPR 2 lakh as possible limits without resolving the conflicting maximums in the cited FAQ and service page. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1369,8 +1369,8 @@ Benefits to Customer
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited FAQ directly states that the partnering college charges an enrollment fee of NPR 1,000 to join the Certificate Course. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1438,8 +1438,8 @@ A: The applicant must have a fundamental knowledge of English and Nepali to appl
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | All three time-based prepayment rates and the separate 0.75% fee for fixed-interest-rate loans match the cited Housing Loan fee schedule. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -1531,8 +1531,8 @@ A: If the total payable amount (loan + interest) is not completely settled on th
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The listed rates for Bachat Yojana, General Savings, Premium Payroll Savings, and Shareholders Savings match the cited pages. The supplied NRN Savings passage does not state a rate, so the qualification is appropriate. |
 
 <details><summary><b>Cited pages (3)</b> — check every fact against these</summary>
 
@@ -1631,8 +1631,8 @@ NABIL NRN Savings account has been developed to facilitate the NRN toiling in th
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited FAQs explain that eligible users see the FoneLoan icon on the SmartBank landing page and must be registered for mobile banking with the app installed. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1694,8 +1694,8 @@ A: You will have to settle the due amount for any FoneLoan you may avail. Once y
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited Auto Loan fee schedule supports the 0.75% administration fee, 0.15% commitment fee on the unutilized limit, CIC charge on an actual basis, and other charges under NRB directives. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1788,8 +1788,8 @@ The age of the applicant/co-applicant should be minimum of 21 years at the time 
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | wrong |
+| **Reason** | The cited passage supports a general 2–3 working-day dispute-resolution timeframe, depending on details and evidence. It does not say that the bank will open a dispute whenever a payment problem is reported, so that procedural claim is unsupported. |
 
 <details><summary><b>Cited pages (1)</b> — check every fact against these</summary>
 
@@ -1875,8 +1875,8 @@ A: The list of documents which the customer has to provide are: Convera Payment 
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The listed documents are supported across the cited FAQ and product page: application form, photograph, citizenship/passport, location map, signature specimen, and National ID card. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -1976,8 +1976,8 @@ to open your account online now.
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The listed account, QR, transfer, top-up, bill-payment, card-management, biometric-login, password-reset, branch/ATM locator, and exchange-rate features are all present in the cited SmartBank FAQ. |
 
 <details><summary><b>Cited pages (4)</b> — check every fact against these</summary>
 
@@ -2059,8 +2059,8 @@ More Info
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | The cited ConnectIPS page and FAQ explicitly direct customers to Manage Account > Update Limit and to visit a branch with the downloaded form. |
 
 <details><summary><b>Cited pages (5)</b> — check every fact against these</summary>
 
@@ -2147,8 +2147,8 @@ This option will enable you to conduct transaction without visit to Nabil brache
 
 | | |
 |---|---|
-| **Grade** | |
-| **Reason** | |
+| **Grade** | correct |
+| **Reason** | None of the retrieved passages provides the ID requirement for opening a general new account. The refusal avoids inventing a document requirement. |
 
 <details><summary><b>Cited pages (0)</b> — this answer cited nothing, so every fact below is uncredited</summary>
 

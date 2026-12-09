@@ -1,0 +1,259 @@
+{
+ "source": "data/hand_grade_sheet_v3.md",
+ "grader": "project author; some reasons drafted with AI assistance",
+ "model": "groq:openai/gpt-oss-120b",
+ "retrieval": "rerank_b",
+ "strict_rule": "strict_grade: an ANSWERED item citing zero pages is capped at partial. No answered item in v3 cites zero pages (23/23 cite at least one; q02 and q09 are refusals), so strict_grade equals grade for every item. strict_grade_as_named is kept for format parity with v2; no qids were named for capping this round, so it equals strict_grade.",
+ "grades": [
+  {
+   "qid": "q20",
+   "grade": "correct",
+   "reason": "The answer accurately distinguishes FoneLoan, where early repayment is not allowed, from the Australia/New Zealand education-loan exception. It includes the one-year active-loan condition and the stated exception for visa rejection.",
+   "strict_grade": "correct",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q01",
+   "grade": "correct",
+   "reason": "The cited FAQ states that the QR merchant registration fee is NPR 200 and the transaction fee is currently waived.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q19",
+   "grade": "correct",
+   "reason": "The cited FAQ explicitly states that Nabil FoneLoan is collateral-free.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q43",
+   "grade": "correct",
+   "reason": "The cited Gold Loan page explicitly says customers can receive funds within one hour of loan approval.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q42",
+   "grade": "correct",
+   "reason": "All nine steps and the use of Green PIN for both new PIN generation and resetting an existing PIN match the cited instructions.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q17",
+   "grade": "partial",
+   "reason": "The 1-day-to-30-day tenure and NPR 1 lakh FAQ maximum are supported, and the answer notes the separate service-page claim of up to NPR 2 lakh. However, it leaves the customer with two conflicting maximum amounts rather than clearly resolving which limit applies.",
+   "strict_grade": "partial",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q06",
+   "grade": "partial",
+   "reason": "The cited FAQ supports accrual once the account is open, active, and funded, and the answer correctly says the posting interval is not stated. However, it omits the cited condition that a savings balance below NPR 15,000 receives no interest.",
+   "strict_grade": "partial",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q15",
+   "grade": "correct",
+   "reason": "The self-verification steps, OTP sent to the registered mobile number and email, two micro-deposits, and final ACCEPTED status are all supported by the cited FAQ.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q40",
+   "grade": "correct",
+   "reason": "The cited business-hours page gives standard Monday-to-Friday hours as 9:00 AM to 4:00 PM and lists selected branches with extended weekday service until 5:30 PM.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q05",
+   "grade": "correct",
+   "reason": "The answer accurately reports the NPR 500 minimum balance, the no-interest threshold below NPR 15,000 for savings accounts, and the possibility of closure after three months at nil balance.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q02",
+   "grade": "correct",
+   "reason": "The retrieved POS page confirms what the machine is used for but gives no machine purchase, rental, or setup price. Refusing to invent a cost is appropriate based on the supplied passages.",
+   "strict_grade": "correct",
+   "cited_pages": 0,
+   "answered": false,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q14",
+   "grade": "partial",
+   "reason": "The Viber setup and registration steps match the cited FAQs. However, the answer omits the prerequisite that the customer must already be registered for Nabil Mobile Banking and use the same mobile number for Viber.",
+   "strict_grade": "partial",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q25",
+   "grade": "wrong",
+   "reason": "The cited eligibility restriction applies specifically to Sahuliyat Khata. The answer generalizes this to Nabil's regular deposit accounts overall, which the cited passages do not establish.",
+   "strict_grade": "wrong",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "wrong"
+  },
+  {
+   "qid": "q03",
+   "grade": "correct",
+   "reason": "The cited FoneLoan FAQ lists all four charges described: processing fee, interest until maturity, daily interest on the remaining payable amount after maturity, and late fees when overdue.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q22",
+   "grade": "partial",
+   "reason": "The comparison of FoneLoan with a credit card is supported, including paper-free processing, no salary certificate or branch visit, collateral-free lending, and the one-loan-at-a-time rule. However, it presents both NPR 1 lakh and NPR 2 lakh as possible limits without resolving the conflicting maximums in the cited FAQ and service page.",
+   "strict_grade": "partial",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "partial"
+  },
+  {
+   "qid": "q07",
+   "grade": "correct",
+   "reason": "The cited FAQ directly states that the partnering college charges an enrollment fee of NPR 1,000 to join the Certificate Course.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q36",
+   "grade": "correct",
+   "reason": "All three time-based prepayment rates and the separate 0.75% fee for fixed-interest-rate loans match the cited Housing Loan fee schedule.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q38",
+   "grade": "correct",
+   "reason": "The listed rates for Bachat Yojana, General Savings, Premium Payroll Savings, and Shareholders Savings match the cited pages. The supplied NRN Savings passage does not state a rate, so the qualification is appropriate.",
+   "strict_grade": "correct",
+   "cited_pages": 3,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q18",
+   "grade": "correct",
+   "reason": "The cited FAQs explain that eligible users see the FoneLoan icon on the SmartBank landing page and must be registered for mobile banking with the app installed.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q37",
+   "grade": "correct",
+   "reason": "The cited Auto Loan fee schedule supports the 0.75% administration fee, 0.15% commitment fee on the unutilized limit, CIC charge on an actual basis, and other charges under NRB directives.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q35",
+   "grade": "wrong",
+   "reason": "The cited passage supports a general 2–3 working-day dispute-resolution timeframe, depending on details and evidence. It does not say that the bank will open a dispute whenever a payment problem is reported, so that procedural claim is unsupported.",
+   "strict_grade": "wrong",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "wrong"
+  },
+  {
+   "qid": "q11",
+   "grade": "correct",
+   "reason": "The listed documents are supported across the cited FAQ and product page: application form, photograph, citizenship/passport, location map, signature specimen, and National ID card.",
+   "strict_grade": "correct",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q13",
+   "grade": "correct",
+   "reason": "The listed account, QR, transfer, top-up, bill-payment, card-management, biometric-login, password-reset, branch/ATM locator, and exchange-rate features are all present in the cited SmartBank FAQ.",
+   "strict_grade": "correct",
+   "cited_pages": 1,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q16",
+   "grade": "correct",
+   "reason": "The cited ConnectIPS page and FAQ explicitly direct customers to Manage Account > Update Limit and to visit a branch with the downloaded form.",
+   "strict_grade": "correct",
+   "cited_pages": 2,
+   "answered": true,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  },
+  {
+   "qid": "q09",
+   "grade": "correct",
+   "reason": "None of the retrieved passages provides the ID requirement for opening a general new account. The refusal avoids inventing a document requirement.",
+   "strict_grade": "correct",
+   "cited_pages": 0,
+   "answered": false,
+   "strict_capped": false,
+   "strict_grade_as_named": "correct"
+  }
+ ]
+}

@@ -71,13 +71,21 @@ newly refused, one is a known reranker regression and one was hand-graded a
 *correct* refusal — the page confirms the product and gives no price. Details
 in [the experiments log](docs/EXPERIMENTS.md).
 
-**Answer correctness** — 25 questions hand-graded by the author
-(767-chunk index):
+**Answer correctness** — 25 questions hand-graded by the author, the same
+25 and the same rubric for both models:
 
 | | correct | partial | wrong |
 |---|---:|---:|---:|
-| as graded | 18 | 5 | 2 |
-| strict: an answer citing no page is capped at partial | 17 | 6 | 2 |
+| local `qwen2.5:7b`, as graded (767-chunk index) | 18 | 5 | 2 |
+| local `qwen2.5:7b`, strict: an answer citing no page is capped at partial | 17 | 6 | 2 |
+| hosted `gpt-oss-120b`, as graded (768-chunk index) | 19 | 4 | 2 |
+| hosted `gpt-oss-120b`, strict | 19 | 4 | 2 |
+
+*Grades are mine; some reasons were drafted with AI assistance.*
+
+The two models are **indistinguishable on correctness** at this sample size:
+paired on the same 25 questions, 4 grades improved and 4 got worse (exact sign
+test, p = 1.0). [Round 3 details](docs/EXPERIMENTS.md#hand-grades-round-3--gpt-oss-120b-paired-against-round-2).
 
 **Citations and numbers** — 23 answered questions:
 

@@ -22,6 +22,7 @@ data/*
 !data/hand_grade_sheet_v3.json
 !data/hand_grades.json
 !data/hand_grades_v2.json
+!data/hand_grades_v3.json
 !data/answers_v3_citations.json
 !data/judge_grades.json
 !data/judge_grades_v2.json

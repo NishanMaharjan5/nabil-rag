@@ -3039,3 +3039,62 @@ hosted models are not simply more willing, they are differently strict.
 
 The q02 and q41 floor held as predicted: both models refuse both, for the
 retrieval reasons named in advance.
+
+## Hand grades, round 3 — gpt-oss-120b, paired against round 2
+
+**19 of 25 correct, 4 partial, 2 wrong** for `groq:openai/gpt-oss-120b`,
+against 18/5/2 for the local `qwen2.5:7b` in round 2. Every answered item
+cites at least one page (23/23), so the strict reading changes nothing:
+**19/4/2** strict as well, against round 2's 17/6/2 strict.
+
+*Grades are mine; some reasons were drafted with AI assistance.*
+
+The sheet (`data/hand_grade_sheet_v3.md`) was blind: the same 25 qids in a new
+order (seed 20261209), cited passages in full, and no earlier grade, reason or
+answer shown. The grades are in `data/hand_grades_v3.json`, in the same format
+as round 2's.
+
+What differs between the rounds is the **model**, plus the index going from
+767 to 768 chunks in Phase 7h. Retrieval (`rerank_b`), the prompts and the
+**rubric are the same** — the rubric text is byte-identical to round 2's —
+so, unlike round 1 → 2, the ruler did not move.
+
+| qid | round 2 (qwen2.5:7b) | round 3 (gpt-oss-120b) | what changed |
+|---|---|---|---|
+| q01 | partial | **correct** | the POS card-transaction charges mixed into a QR setup-cost answer are gone |
+| q05 | wrong | **correct** | the minimum-balance and interest rules are no longer confused |
+| q20 | partial | **correct** | now cites the FoneLoan FAQ it relies on, instead of an education-loan passage that did not support it |
+| q36 | partial | **correct** | the separate 0.75% fixed-rate prepayment fee is back |
+| q06 | correct | partial | omits the cited rule that a savings balance under NPR 15,000 earns no interest |
+| q14 | correct | partial | omits the prerequisite of being registered for mobile banking, on the same number |
+| q22 | correct | partial | gives both NPR 1 lakh and NPR 2 lakh as the maximum without resolving the conflict between the FAQ and the service page |
+| q35 | partial | **wrong** | states the bank will open a dispute whenever a payment problem is reported; the cited passage gives only the 2–3 working-day timeframe |
+
+Unchanged: 17 items — 13 correct both times, q17 partial both times, q25
+wrong both times, and q02 and q09 refused both times and graded correct.
+
+### Is this distinguishable from noise? No.
+
+8 of 25 items changed grade: **4 better, 4 worse**. An exact sign test on the 8
+discordant pairs gives **two-sided p = 1.0**. On the strict reading q40 also
+moves (partial → correct, since round 3's answer cites the business-hours
+page), making 5 better, 4 worse, and p is still 1.0.
+
+So on answer quality, at this sample size, **the hosted model is
+indistinguishable from the local one**. Its case rests on the two measured
+differences from Phase 8 — fewer false abstentions (6/46 against 10/46) and
+about nine times the speed — not on better answers.
+
+Two patterns in the grades are worth naming without needing significance:
+
+- **The four regressions are all omissions or one overreach, not wrong
+  numbers.** Three of the four lose a condition (q06, q14) or fail to resolve
+  a conflict (q22). The one `wrong` (q35) adds a procedural promise.
+- **The NPR 1 lakh / 2 lakh conflict now costs points twice.** The FoneLoan FAQ
+  says "*Currently*, the maximum loan limit … is NPR 1 lakh"; the FoneLoan
+  service page says "up to NPR 2 lakh". gpt-oss-120b reports both (q17, q22),
+  and the grades mark that partial for not saying which applies. The FAQ's
+  "currently" is the only hint at which one does, so this is the site
+  disagreeing with itself — the second such conflict found, after the
+  interest rate — and the model passing the disagreement on rather than
+  picking the dated one.
