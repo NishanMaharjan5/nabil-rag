@@ -8,7 +8,9 @@ or rejected on the result.
 It is allowed to say "I don't know". The demo runs on `gpt-oss-120b`, hosted
 on Groq's free tier; the same pipeline still runs entirely on a laptop — a
 local 7B model, no API key, no vector database — with one environment
-variable (`NABIL_MODEL=ollama:qwen2.5:7b`).
+variable (`NABIL_MODEL=ollama:qwen2.5:7b`). It is
+[deployment-ready but not deployed](#deployment-ready-not-deployed): there is
+no public instance.
 
 ![The demo answering "can i get a loan against my gold" — numbered citation
 chips in the answer, the time split into finding, checking and writing, and
@@ -107,7 +109,7 @@ test, p = 1.0). [Round 3 details](docs/EXPERIMENTS.md#hand-grades-round-3--gpt-o
 **Latency, hosted (the demo's default):** a median of **2.7 s** a question
 over the frozen 50 on `gpt-oss-120b`, of which ~0.7 s is reranking on the
 server's own CPU. Groq's free tier costs nothing per token; its limits are
-what the deployment's rate limits are sized against.
+what the container's rate limits are sized against.
 
 **Latency, local**, per question with the model already loaded: retrieval ~9 ms ·
 reranking ~719 ms · gate ~5–8 s · generation ~7–40 s depending on answer
@@ -232,12 +234,36 @@ Tests: `pytest tests/test_units.py` needs nothing but the index and never
 calls a hosted API; `pytest` also runs the end-to-end tests, which run on the
 local model and skip themselves unless Ollama is running.
 
+## Deployment-ready, not deployed
+
+There is no public instance, and no URL for one. What a deployment needs is in
+the repository, built and tested locally:
+
+- **Container** — the `Dockerfile` builds the server with CPU-only torch, both
+  retrieval models baked in, and every package pinned to `requirements.txt`.
+  Built and run as `linux/amd64`: a 611 MB image, 712 MiB peak memory.
+- **Rate limits** — `limits.py`, sized against Groq's free tier: per visitor
+  (4 questions a minute, 20 a day) and site-wide (tokens per minute, tokens
+  per day, questions per day). A limit answers with HTTP 429, a
+  `Retry-After`, and a sentence the page shows. The binding one is Groq's
+  8,000 tokens a minute: about two questions a minute for the whole site.
+- **Secrets** — the Groq key is read from the environment and nowhere else:
+  the gitignored `.env` locally, a host's secret store when deployed.
+  `.dockerignore` and `.gcloudignore` both exclude `.env`, tests check that
+  they do, and the built image was checked to contain no key.
+- **Privacy** — no IP addresses or questions are stored. Visitors are counted
+  under a keyed hash that exists only in memory, and the access log is off.
+  Questions are capped at 300 characters.
+- **[docs/DEPLOY.md](docs/DEPLOY.md)** — step-by-step instructions for Google
+  Cloud Run and Hugging Face Spaces (whose Docker Spaces need a PRO plan),
+  and the checks to run after deploying.
+
 ## Documentation
 
 - **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)** — the full phase-by-phase log:
   every prediction written before its run, every result, and the ones that
   contradicted the prediction.
-- [data/demo_failures.jsonl](data/demo_failures.jsonl) — answers the live demo
+- [data/demo_failures.jsonl](data/demo_failures.jsonl) — answers the demo
   got wrong, with diagnoses. Kept separate from the eval set: questions written
   after seeing a system's output cannot measure that system.
 - [docs/SECRETS-SCAN.md](docs/SECRETS-SCAN.md) — the pre-publication scan of
