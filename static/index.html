@@ -253,13 +253,15 @@
 
 <script>
 // Every chip is a question whose answer was checked fact by fact against the
-// passages it cites, three times, run round-robin so each run followed a
-// different question. "what documents do i need to open an account" was
-// removed: it drew its document list from a sibling product's page and
-// stated a requirement no passage contains. The refusal chip is deliberate --
-// declining is the behaviour this system is built around.
+// passages it cites, three times on gpt-oss-120b, run round-robin so each run
+// followed a different question -- and since that model does not repeat
+// itself exactly, every distinct answer had to pass, not one of them. The
+// gold-loan chip was dropped on that rule: one of its three answers claimed a
+// branch list for a product the cited page sells through jewellers. The
+// refusal chip is deliberate -- declining is the behaviour this system is
+// built around. Details: docs/EXPERIMENTS.md, "Demo chips, re-verified".
 const EXAMPLES = [
-  "can i get a loan against my gold",
+  "how do i get a green pin for my debit card",
   "does foneloan cost anything extra",
   "can i buy bitcoin through nabil",
 ];

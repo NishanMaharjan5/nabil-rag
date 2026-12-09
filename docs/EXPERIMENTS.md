@@ -3159,3 +3159,31 @@ questions a minute**; a third inside the same minute is asked to wait. Seen
 live on the built image: two answered questions used 6,751 tokens, and the
 third got "The demo is busy … try again in about 39 seconds." Fine for a
 portfolio demo; it would not survive being posted somewhere busy.
+
+## Demo chips, re-verified on gpt-oss-120b
+
+The chips were verified on the local model; the demo now runs on
+`gpt-oss-120b`, so they were verified again the same way. Each candidate was
+run three times through `app.run_pipeline` — the page's own path — round-robin
+so every run followed a different question, and every fact and citation was
+checked against the passage it cites.
+
+**The hosted model does not repeat itself.** At temperature 0 the local model
+gave one identical answer per question across three rounds; `gpt-oss-120b` on
+Groq gave up to three different answers to the same question. So a chip passes
+only if **every** distinct answer is clean — and three clean runs are evidence,
+not a guarantee, about the fourth.
+
+| candidate | distinct answers in 3 runs | verdict |
+|---|:--:|---|
+| does foneloan cost anything extra | 1 | **kept.** Processing fee, interest until maturity, daily interest after maturity until settled, late fee when overdue — the four charges as the cited FAQ lists them |
+| can i buy bitcoin through nabil | 1 (refused) | **kept.** Refused all three times |
+| how do i get a green pin for my debit card | 3 | **added.** All nine steps in the page's order, and "new card or reset" from the cited passage. One answer merges steps without changing them; "any Nabil Bank ATM" is read as supported by "a wide NABIL ATM network" |
+| what is the swift code of nabil bank | 1 (citation order differs) | clean — `NARBNPKA` on both cited pages. Last round's "Nabil Bank **Limited**" flourish is gone. Alternate |
+| is any security needed for foneloan | 2 | clean — "a collateral free loan"; one answer says "collateral or other security", read as supported, since a loan's security is its collateral. Alternate |
+| what documents do i need for a gold loan | 2 (formatting) | clean — the four documents and the Rs 1 million invoice condition, verbatim. Alternate |
+| can i get a loan against my gold | 3 | **dropped.** One answer says "**Both** options are available at Nabil Bank's branches listed in the 'Available Branches' section" — that list is the Instant Gold Loan's; the cited Dhukka Sun Kharid Karja page sells through registered jeweller merchants. Two answers also say funds arrive "**often** within 1 hour", where the page says "within 1 hour of loan approval" |
+| what time do branches shut on weekdays | 3 | **rejected.** Two answers are clean (4:00 PM, Evening Counter to 5:30 PM); the third adds the "365 Days Counter" schedule to a weekday answer, from a table the extractor garbled — the same "All branches except Teendhara" line repeated under every province |
+
+The gold-loan answer was the screenshot and the video's example; it is
+replaced by Green PIN, the richest of the clean answers.
